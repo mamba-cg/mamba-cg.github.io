@@ -467,3 +467,34 @@
     animation-duration: 0.01ms !important;
   }
 }
+
+.scatter-guide { padding-block: clamp(3rem, 6vw, 6rem); }
+.scatter-guide h3 { margin: 2.5rem 0 .5rem; font-size: clamp(1.5rem, 3vw, 2.3rem); }
+.scatter-guide p { max-width: 68ch; color: #c9c8c1; }
+.scatter-examples {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 175px), 1fr));
+  gap: 1.5rem 1rem;
+  margin-top: 1.3rem;
+}
+.scatter-examples figure { margin: 0; }
+.scatter-examples img { display: block; width: 100%; height: auto; }
+.scatter-examples strong, .scatter-examples span { display: block; }
+.scatter-examples strong { margin: .65rem 0 .25rem; }
+.scatter-examples span { color: #c9c8c1; font-size: .9rem; line-height: 1.45; }
+.pro-heading-copy a { color: var(--acid); }
+
+.hero { min-height: auto; padding-block: clamp(2.8rem, 6vw, 5rem); }
+.hero h1 { margin-bottom: 2rem; }
+.hero-bottom { grid-template-columns: minmax(0, 1fr) minmax(220px, 36%); align-items: center; }
+.garden-hero-image { position: relative; margin: 0; }
+.garden-hero-image img { width: 100%; height: auto; }
+.garden-hero-image figcaption { color: var(--muted); margin-top: .4rem; }
+.garden-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .8rem 1.4rem; margin-top: 1.5rem; }
+.garden-actions a { color: var(--paper); text-underline-offset: .25em; }
+.garden-actions .garden-shop { background: var(--acid); color: var(--black); padding: .75rem 1.2rem; font-weight: 700; text-decoration: none; }
+.garden-shop:hover { filter: brightness(1.12); }
+@media (max-width: 700px) {
+  .hero-bottom { grid-template-columns: 1fr; gap: 1.5rem; }
+  .garden-hero-image { max-width: 384px; }
+}
