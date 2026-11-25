@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One Click FireScatter — Animated fire for Blender</title>
+<meta name="description" content="Set your Blender objects alight with six fire presets, animated flames, sparks, smoke and keyframe controls. Explore real renders and animation examples.">
+<link rel="stylesheet" href="style.css">
+<script src="page.js" defer></script>
+</head>
+<body>
+<main>
+<section class="hero">
+<div class="intro"><h1>Give your scene<br>a little fire</h1><div><p>Animated fire for Blender. Choose a mesh, add a preset, and shape the burn with flames, smoke, sparks and keyframes.</p><a class="button" href="#examples">Watch it burn</a></div></div>
+<figure class="stage"><video id="showreel" autoplay muted loop playsinline controls controlslist="nodownload" preload="metadata" poster="media/showcase/bonfire.jpg" src="media/showcase/bonfire.mp4" aria-label="FireScatter demo reel"></video><figcaption>Bonfire on stacked timber, rendered in Blender with One Click FireScatter.</figcaption></figure>
+<div class="film-controls" aria-label="Choose demonstration"><button data-film="bonfire" data-caption="Bonfire on stacked timber" aria-pressed="true">Bonfire</button><button data-film="spread" data-caption="Fire moving across a timber deck" aria-pressed="false">Spreading Fire</button><button data-film="gas" data-caption="Blue flames on a brass burner ring" aria-pressed="false">Gas Burner</button><button id="play">Play film</button></div>
+</section>
+<section id="examples" class="films">
+  <div class="section-intro"><h2>Fire on real meshes</h2><p>These shots come from the Blender showcase. A fabric torch, timber deck and brass burner each carry their own fire.</p></div>
+  <div class="film-gallery">
+    <article><video autoplay controls muted loop playsinline controlslist="nodownload" poster="media/showcase/torch.jpg" src="media/showcase/torch.mp4" aria-label="Torch preset"></video><h3>Torch</h3><p>A vertex group keeps the flames on the fabric head.</p></article>
+    <article><video autoplay controls muted loop playsinline controlslist="nodownload" poster="media/showcase/camp.jpg" src="media/showcase/camp.mp4" aria-label="Campfire preset"></video><h3>Campfire</h3><p>Sparks rise from the logs while flickering lights illuminate the stone ring.</p></article>
+    <article><video autoplay controls muted loop playsinline controlslist="nodownload" poster="media/showcase/surface.jpg" src="media/showcase/surface.mp4" aria-label="Burning Surface preset"></video><h3>Burning Surface</h3><p>Flames attach to the front of the panel. The char layer reveals glowing cracks.</p></article>
+    <article><video autoplay controls muted loop playsinline controlslist="nodownload" poster="media/showcase/spread.jpg" src="media/showcase/spread.mp4" aria-label="Spreading Fire preset"></video><h3>Spreading Fire</h3><p>The fire travels from its ignition point, leaving charred wood behind.</p></article>
+    <article><video autoplay controls muted loop playsinline controlslist="nodownload" poster="media/showcase/gas.jpg" src="media/showcase/gas.mp4" aria-label="Gas Burner preset"></video><h3>Gas Burner</h3><p>Short blue flames follow the mesh of the brass ring.</p></article>
+    <article><video autoplay controls muted loop playsinline controlslist="nodownload" poster="media/showcase/look.jpg" src="media/showcase/look.mp4" aria-label="Custom violet flame material"></video><h3>Custom flame color</h3><p>A violet palette and matching fire lights change the mood of the shot.</p></article>
+  </div>
+</section>
+<section id="control" class="control"><div><h2>Direct the flare-up</h2><p>Drag through the rendered animation to see the fire build, lean with the wind and fade.</p><p>Keyframe Height, Intensity and Wind in Blender, then refine the motion in the Graph Editor.</p></div><div><video id="scrub-video" autoplay controls muted loop playsinline controlslist="nodownload" preload="metadata" poster="media/showcase/animate.jpg" src="media/showcase/animate.mp4" aria-label="Keyframed flame height, intensity and wind"></video><label for="scrub">Animation position <output id="position">0%</output></label><input id="scrub" type="range" min="0" max="100" value="0"></div></section>
+<section class="presets"><h2>From spark to burnout</h2><p>A timber deck as the flame front moves from the ignition point, burns through the surface and leaves a scorched trail.</p>
+  <div class="burn-stills">
+    <figure><img src="media/showcase/spread-early.jpg" alt="Small flames ignite at the left edge of the timber deck" loading="lazy"><figcaption>First ignition</figcaption></figure>
+    <figure><img src="media/showcase/spread.jpg" alt="Flames cross the center of the deck behind a charred area" loading="lazy"><figcaption>Fire crosses the deck</figcaption></figure>
+    <figure><img src="media/showcase/spread-late.jpg" alt="Dark scorched timber behind the last flames" loading="lazy"><figcaption>Char remains</figcaption></figure>
+  </div>
+</section>
+<section id="workflow" class="workflow"><h2>From mesh to motion</h2><ol><li><h3>Select your source</h3><p>Use your own mesh. A vertex group mask lets you choose which areas burn.</p></li><li><h3>Find the right flame</h3><p>Pick a preset, then adjust density, scale, colour, wind and turbulence.</p></li><li><h3>Set the moment</h3><p>Add keys beside the parameters. Move along the timeline and set the next value.</p></li><li><h3>Finish the shot</h3><p>Add fire lights and a char layer, then render in Eevee or Cycles.</p></li></ol></section>
+<section class="faq"><h2>Before you ignite</h2><div><details><summary>Does it need a simulation bake?</summary><p>The effect uses Geometry Nodes instances and procedural materials. Scrub directly to a frame to see the animated effect.</p></details><details><summary>What can I animate?</summary><p>Flame dimensions, density, intensity, flicker speed, wind, turbulence, spread settings, smoke, sparks and the exposed material values have keyframe controls.</p></details><details><summary>Which Blender versions?</summary><p>The extension requires Blender 4.2 or later. Keyframe behaviour was checked in Blender 4.2.11 and 5.2.1. These gallery clips were rendered in Blender 5.3 Beta.</p></details><details><summary>How is the fire rendered?</summary><p>Procedural flame planes provide a lightweight effect. Large numbers of overlapping transparent flames can increase render time. Adjust viewport density while working.</p></details><details><summary>Can every object have its own look?</summary><p>Modifier controls belong to each object. Materials can be shared, so colour and material brightness changes affect every object using that material. Duplicate a material for a separate look.</p></details></div></section>
+<section id="get" class="get"><h2>Make fire part<br> of your next shot</h2><p>One Click FireScatter by MambaCG. Six presets, surface masks, spread controls, sparks, smoke and keyframe animation.</p><a class="button" href="https://superhivemarket.com/creators/mambacg" target="_blank" rel="noopener">Visit MambaCG on Superhive</a></section>
+</main>
+</body></html>
