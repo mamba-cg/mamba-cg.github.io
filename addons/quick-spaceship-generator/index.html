@@ -1,0 +1,482 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0c121a">
+  <meta name="description" content="Generate editable starships, customize their hulls, and animate solo flights or entire fleets in Blender.">
+  <title>Quick Starship Generator — MambaCG</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="slides.js" defer></script>
+  <script src="site.js" defer></script>
+</head>
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <main id="main">
+<section class="launch" aria-labelledby="launch-title">
+ <div class="launch-inner shell">
+  <div class="launch-copy"><p class="product-name">Quick Starship Generator</p>
+  <h1 id="launch-title">Design one ship.<br><em>Direct a fleet.</em></h1>
+  <p class="pitch">Start with one of 191 editable ship designs in Blender. Detail the hero hull once, save it to My Ships, and cast it alongside its variants in a fleet flyby. Shared colors and markings tie the fleet together, while individual flight delays give each ship its own entrance.</p>
+  <div class="actions"><a class="button primary" href="#atlas">Browse 191 ships</a><a class="button secondary" href="https://superhivemarket.com/creators/mambacg">MambaCG on Superhive</a></div>
+  </div>
+  <figure class="flight-window"><div class="orbit" aria-hidden="true"></div><img class="flying-ship" src="assets/twin-wharf.webp" width="763" height="310" alt="Twin Wharf Freighter with twin outboard hulls" fetchpriority="high"><figcaption>Twin Wharf Freighter <span>Generated in Blender</span></figcaption></figure>
+ </div>
+</section>
+<section class="showcase-video-section" aria-labelledby="showcase-video-title">
+  <div class="shell showcase-video-wrap">
+    <div class="showcase-video-copy">
+      <h2 id="showcase-video-title">See the fleet come together.</h2>
+      <p>A quick look at the ships, materials, and formations you can build in Blender with Quick Starship Generator.</p>
+    </div>
+    <figure class="showcase-video">
+      <video autoplay muted loop playsinline preload="auto" poster="assets/ship-18.webp" width="1920" height="1080" aria-label="Quick Starship Generator ship models showcase">
+        <source src="assets/ship-models-showcase.mp4" type="video/mp4">
+      </video>
+      <figcaption>Quick Starship Generator · ship models showcase</figcaption>
+    </figure>
+  </div>
+</section>
+<figure class="ship-image-break ship-image-break--reverse" data-ship-reveal><img src="assets/ships/ship-02.webp" alt="Ring-drive starship crossing a dark interstellar scene" width="1638" height="718" loading="lazy" decoding="async"></figure>
+<section class="shell section" id="features"><div class="section-head"><h2>One hull, many roles.</h2><p>Keep a favorite silhouette for the hero shot. Generate related variants for its escort and reuse saved ships in later scenes.</p></div>
+      <div class="features">
+        <article class="feature feature-hull">
+          <div class="feature-copy"><p class="feature-meta">Editable mesh</p><h3>Shape the hull</h3><p>Start with a scout, interceptor, or freighter. Tune proportions, wings, and paneling on an editable mesh.</p></div>
+        </article>
+        <article class="feature feature-surface">
+          <div class="feature-copy"><p class="feature-meta">Material pass</p><h3>Set the finish</h3><p>Try brushed, weathered, or luminous surfaces. Add LED edge trim and animated exhaust for close-ups.</p></div>
+        </article>
+        <article class="feature feature-flight">
+          <div class="feature-copy"><p class="feature-meta">Animation setup</p><h3>Stage the flight</h3><p>Animate a single flyby or assemble mixed formations with your own ships and presets.</p></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="feature-ticker" aria-label="Starship designs" tabindex="0">
+      <div class="feature-ticker__track">
+        <div class="feature-ticker__group">
+          <figure><img src="assets/ship-05.webp" alt="DROU-17 courier flying past an orbital station" width="1800" height="1000" loading="lazy"><figcaption>DROU-17 Courier</figcaption></figure>
+          <figure><img src="assets/ship-06.webp" alt="Foundation Trader with a weathered hull finish on a landing pad" width="1800" height="1000" loading="lazy"><figcaption>Foundation Trader</figcaption></figure>
+          <figure><img src="assets/ship-08.webp" alt="Armored fleet in formation above a planet" width="1800" height="1000" loading="lazy"><figcaption>Fleet formation</figcaption></figure>
+        </div>
+        <div class="feature-ticker__group" aria-hidden="true">
+          <figure><img src="assets/ship-05.webp" alt="" width="1800" height="1000" loading="lazy"><figcaption>DROU-17 Courier</figcaption></figure>
+          <figure><img src="assets/ship-06.webp" alt="" width="1800" height="1000" loading="lazy"><figcaption>Foundation Trader</figcaption></figure>
+          <figure><img src="assets/ship-08.webp" alt="" width="1800" height="1000" loading="lazy"><figcaption>Fleet formation</figcaption></figure>
+        </div>
+      </div>
+    </section>
+<section class="shell section" id="ship-controls"><div class="section-head"><h2>Build the close-up.</h2><p>Choose a preset, change the frame, then tune the mesh where the camera will see it.</p></div>
+<section class="workflow-guide" aria-labelledby="workflow-title">
+  <h3 id="workflow-title">From hull to formation</h3>
+  <ol class="workflow-steps" role="list">
+    <li>
+      <div class="workflow-art"><img src="assets/ship-workflow.webp" width="1700" height="567" alt="Wireframe hull" loading="lazy"></div>
+      <strong>Build the hull</strong><span>Pick a preset and tune the frame and proportions.</span>
+    </li>
+    <li>
+      <div class="workflow-art"><img src="assets/ship-workflow.webp" width="1700" height="567" alt="Hull with a brushed metal finish" loading="lazy"></div>
+      <strong>Choose a finish</strong><span>Apply a hull material and set its pattern scale.</span>
+    </li>
+    <li>
+      <div class="workflow-art"><img src="assets/ship-workflow.webp" width="1700" height="567" alt="Ship with cyan lighting and engine exhaust" loading="lazy"></div>
+      <strong>Add effects</strong><span>Set up exhaust, edge trim, lights, windows, and decals.</span>
+    </li>
+    <li>
+      <div class="workflow-art"><img src="assets/ship-workflow.webp" width="1700" height="567" alt="Ships flying in a wedge formation" loading="lazy"></div>
+      <strong>Set the flight</strong><span>Choose the formation, route, and timing.</span>
+    </li>
+  </ol>
+  <div class="workflow-video" aria-labelledby="timeline-showcase-title">
+    <div class="showcase-video-copy">
+      <h2 id="timeline-showcase-title">See a starship in flight.</h2>
+      <p>A cinematic preview of the ships and scenes you can create with Quick Starship Generator in Blender.</p>
+    </div>
+    <figure class="showcase-video">
+      <video autoplay muted loop playsinline preload="metadata" poster="assets/timeline-showcase-poster.jpg" width="1920" height="1080" aria-label="Starship flying above a planet in a cinematic space scene">
+        <source src="assets/timeline-showcase.mp4" type="video/mp4">
+      </video>
+      <figcaption>Quick Starship Generator · starship in flight</figcaption>
+    </figure>
+  </div>
+  <h3>Inside the Blender sidebar</h3>
+  <div class="panel-captures">
+    <figure><figcaption><strong>Customize Ship</strong><span>Hull segments, frame type, and finish.</span></figcaption><img src="assets/panel-customize.webp" width="376" height="581" alt="Quick Starship Generator panel with Customize Ship open" loading="lazy"></figure>
+    <figure><figcaption><strong>Starship Effects</strong><span>Plasma exhaust, navigation lights, and LED trim.</span></figcaption><img src="assets/panel-effects.webp" width="376" height="943" alt="Starship Effects panel with exhaust and lighting controls" loading="lazy"></figure>
+    <figure><figcaption><strong>Scatter</strong><span>Choose a fleet roster and arrange the formation.</span></figcaption><img src="assets/panel-fleet.webp" width="376" height="468" alt="Scatter panel with Fleet and Wedge formation selected" loading="lazy"></figure>
+  </div>
+</section>
+
+<section class="ship-settings-guide" id="single-ship-settings" aria-labelledby="single-ship-title">
+  <h3 id="single-ship-title">Single ship settings</h3>
+  <figure class="ship-diagram">
+    <ul class="ship-diagram-labels" role="list">
+      <li><strong>Frame</strong><span>Choose the frame type and width.</span></li>
+      <li><strong>Fins</strong><span>Set the count, angle, and extension.</span></li>
+      <li><strong>Armor panels</strong><span>Change the layout, thickness, and depth.</span></li>
+    </ul>
+    <div class="ship-diagram-art">
+      <img src="assets/aster-lance-settings.webp" width="1040" height="560" alt="Three-quarter view of the Aster Lance Strikecraft, with a tapered nose, crossframe wings, tall fins, and layered hull panels." loading="lazy">
+      <svg viewBox="0 0 1040 560" aria-hidden="true" focusable="false">
+        <defs>
+          <marker id="ship-diagram-arrow" viewBox="0 0 24 24" refX="21" refY="12" markerWidth="24" markerHeight="24" markerUnits="userSpaceOnUse" orient="auto">
+            <path d="M3 3 22 12 3 21Z" class="ship-diagram-arrowhead"/>
+          </marker>
+        </defs>
+        <g class="ship-diagram-arrows" marker-end="url(#ship-diagram-arrow)">
+          <path d="M173 4V70L349 125"/>
+          <path d="M520 4V77L551 157"/>
+          <path d="M867 4V153L675 225"/>
+          <path d="M173 556V474L309 419"/>
+          <path d="M520 556V470L449 381"/>
+          <path d="M867 556V370L784 272"/>
+        </g>
+      </svg>
+    </div>
+    <ul class="ship-diagram-labels" role="list">
+      <li><strong>Nose</strong><span>Extend or narrow the nose.</span></li>
+      <li><strong>Hull</strong><span>Adjust segments, depth, and proportions.</span></li>
+      <li><strong>Tail</strong><span>Adjust the tail scale and taper.</span></li>
+    </ul>
+    <figcaption>Aster Lance Strikecraft with a customized frame and fins, rendered in Blender.</figcaption>
+  </figure>
+</section>
+<figure class="ship-image-break" data-ship-reveal><img src="assets/ships/ship-03.webp" alt="Red and white futuristic strikecraft flying above a planet" width="1672" height="781" loading="lazy" decoding="async"></figure>
+<div class="controls-infographic" aria-label="Detailed ship controls and effects">
+  <section class="controls-map" aria-labelledby="controls-map-title">
+    <h3 id="controls-map-title">Detailed ship controls</h3>
+    <p class="controls-map-intro">Shape the silhouette, refine the mesh, and keep designs ready for the next scene.</p>
+    <ul class="controls-map-list" role="list">
+      <li><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M5 25 24 9l19 16-19 14Z"/><path d="m5 25 19 7 19-7M24 9v23"/></svg><span><strong>Frame &amp; hull</strong><small><b>18</b> frame styles &middot; shape the nose, tail, and proportions</small></span></li>
+      <li><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 8h32v32H8zM8 19h32M8 30h32M19 8v32M30 8v32"/></svg><span><strong>Advanced mesh</strong><small>Panels &middot; fins &middot; relief &middot; subdivision</small></span></li>
+      <li><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 13h32v27H8zM15 8h22M14 22h20M14 29h13"/><path d="m30 34 5 3 8-10"/></svg><span><strong>Edit &amp; save</strong><small>Create variants and mesh copies &middot; My Ships</small></span></li>
+      <li><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="16"/><path d="M24 8v32M8 24h32M12.7 12.7l22.6 22.6M35.3 12.7 12.7 35.3"/></svg><span><strong>Surface finish</strong><small><b>39</b> hull materials &middot; scale supported patterns</small></span></li>
+    </ul>
+  </section>
+  <section class="effects-map" aria-labelledby="effects-map-title">
+    <h3 id="effects-map-title">Ship &amp; fleet effects</h3>
+    <p class="controls-map-intro">Add a visual pass to one ship or supported fleet variants.</p>
+    <ul class="effects-map-list" role="list">
+      <li><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 5c2 10 14 13 12 25-1 8-7 13-14 13S9 38 9 30c0-6 4-11 10-15 0 6 2 8 5 10 3-7 2-13 0-20Z"/><path d="M18 34c0-4 3-7 6-9 4 4 6 7 6 10a6 6 0 0 1-12-1Z"/></svg><span><strong>Animated exhaust</strong><small>Color &middot; flow &middot; plume shape</small></span></li>
+      <li><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="25" r="5"/><path d="M24 6v8M10 11l6 6M38 11l-6 6M7 27h8M33 27h8M24 36v6"/></svg><span><strong>Navigation lights</strong><small>Port &middot; starboard &middot; stern</small></span></li>
+      <li><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M9 20V9h11M28 9h11v11M39 28v11H28M20 39H9V28"/><path d="M9 20 20 9M28 9l11 11M39 28 28 39M20 39 9 28"/></svg><span><strong>LED edge trim</strong><small>Trace and light hull edges</small></span></li>
+      <li><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="8" y="10" width="32" height="28" rx="2"/><path d="M15 17h6v6h-6zM27 17h6v6h-6zM15 27h6v6h-6zM27 27h6v6h-6z"/></svg><span><strong>Windows</strong><small>Set placement and material</small></span></li>
+      <li><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="8" y="8" width="32" height="32" rx="2"/><circle cx="19" cy="19" r="4"/><path d="m11 35 10-10 6 6 5-5 5 6"/></svg><span><strong>Hull graphics</strong><small>Place and slide image decals</small></span></li>
+    </ul>
+  </section>
+</div>
+<section class="finish-carousel" aria-labelledby="finish-carousel-title">
+  <div class="shell finish-carousel-heading">
+    <h3 id="finish-carousel-title">Browse all 39 hull finishes</h3>
+    <p>Find the surface that sets your ship apart.</p>
+  </div>
+  <div class="finish-carousel__viewport" role="region" aria-label="Automatic scrolling gallery of hull finishes" tabindex="0">
+    <div class="finish-carousel__track">
+      <div class="finish-carousel__group">
+        <figure><img loading="lazy" width="96" height="96" src="assets/finishes/alien_brain.webp" alt=""><figcaption>Alien brain</figcaption></figure>
+      <figure><img loading="lazy" width="96" height="96" src="assets/finishes/astreoid_yellow_glow_rock.webp" alt=""><figcaption>Astreoid Yellow Glow Rock</figcaption></figure>
+      <figure><img loading="lazy" width="96" height="96" src="assets/finishes/crystalline_magma_core.webp" alt=""><figcaption>Crystalline Magma Core</figcaption></figure>
+      <figure><img loading="lazy" width="96" height="96" src="assets/finishes/dark_sci_fi_wall.webp" alt=""><figcaption>Dark sci-fi wall</figcaption></figure>
+      <figure><img loading="lazy" width="96" height="96" src="assets/finishes/dichroic_glass_01.webp" alt=""><figcaption>Dichroic Glass 01</figcaption></figure>
+      <figure><img loading="lazy" width="96" height="96" src="assets/finishes/dichroic_glass_02.webp" alt=""><figcaption>Dichroic Glass 02</figcaption></figure>
+      <figure><img loading="lazy" width="96" height="96" src="assets/finishes/ealistic_procedural_lava_texture.webp" alt=""><figcaption>Ealistic Procedural Lava Texture</figcaption></figure>
+      <figure><img loading="lazy" width="96" height="96" src="assets/finishes/eevee_x_ray_shader.webp" alt=""><figcaption>Eevee X-Ray Shader</figcaption></figure>
+      <figure><img loading="lazy" width="96" height="96" src="assets/finishes/gel.webp" alt=""><figcaption>Gel</figcaption></figure>
+      <figure><img loading="lazy" width="96" height="96" src="assets/finishes/glowing_hot_metal.webp" alt=""><figcaption>Glowing Hot Metal</figcaption></figure>
+      <figure><img loading="lazy" width="96" height="96" src="assets/finishes/glowing_metal_surface.webp" alt=""><figcaption>Glowing Metal Surface</figcaption></figure>
+      <figure><img loading="lazy" width="96" height="96" src="assets/finishes/lava_metal.webp" alt=""><figcaption>Lava metal</figcaption></figure>
+      <figure><img loading="lazy" width="96" height="96" src="assets/finishes/luminous_edge.webp" alt=""><figcaption>Luminous Edge</figcaption></figure>
+      <figure><img loading="lazy" width="96" height="96" src="assets/finishes/metal_brushed.webp" alt=""><figcaption>Metal - Brushed</figcaption></figure>
+      <figure><img loading="lazy" width="96" height="96" src="assets/finishes/metal_chrome.webp" alt=""><figcaption>Metal - Chrome</figcaption></figure>
+      <figure><img loading="lazy" width="96" height="96" src="assets/finishes/metal_galvanized.webp" alt=""><figcaption>Metal - Galvanized</figcaption></figure>
+      <figure><img loading="lazy" width="96" height="96" src="assets/finishes/metal_gold.webp" alt=""><figcaption>Metal - Gold</figcaption></figure>
+      <figure><img loading="lazy" width="96" height="96" src="assets/finishes/metal_rough.webp" alt=""><figcaption>Metal - Rough</figcaption></figure>
+      <figure><img loading="lazy" width="96" height="96" src="assets/finishes/metal_rusted.webp" alt=""><figcaption>Metal - Rusted</figcaption></figure>
+      <figure><img loading="lazy" width="96" height="96" src="assets/finishes/metal_tinged_bronze.webp" alt=""><figcaption>Metal - Tinged Bronze</figcaption></figure>
+      <figure><img loading="lazy" width="96" height="96" src="assets/finishes/metal_concrete_sci_fi_panel_wall.webp" alt=""><figcaption>Metal concrete sci-fi panel/wall</figcaption></figure>
+      <figure><img loading="lazy" width="96" height="96" src="assets/finishes/metal_old_rusty.webp" alt=""><figcaption>Metal Old Rusty</figcaption></figure>
+      <figure><img loading="lazy" width="96" height="96" src="assets/finishes/mutant_flesh_with_eyes_and_teeth.webp" alt=""><figcaption>Mutant Flesh with Eyes and Teeth</figcaption></figure>
+      <figure><img loading="lazy" width="96" height="96" src="assets/finishes/old_sci_fi_tech_wall.webp" alt=""><figcaption>Old Sci-Fi Tech Wall</figcaption></figure>
+      <figure><img loading="lazy" width="96" height="96" src="assets/finishes/painted_metal_with_rust.webp" alt=""><figcaption>Painted metal with rust</figcaption></figure>
+      <figure><img loading="lazy" width="96" height="96" src="assets/finishes/polished_chrome_metal.webp" alt=""><figcaption>Polished Chrome Metal</figcaption></figure>
+      <figure><img loading="lazy" width="96" height="96" src="assets/finishes/procedural_damaged_sci_fi_texture.webp" alt=""><figcaption>Procedural Damaged Sci-fi Texture</figcaption></figure>
+      <figure><img loading="lazy" width="96" height="96" src="assets/finishes/procedural_lava_texture.webp" alt=""><figcaption>Procedural Lava Texture</figcaption></figure>
+      <figure><img loading="lazy" width="96" height="96" src="assets/finishes/procedural_lava_veins.webp" alt=""><figcaption>Procedural lava veins</figcaption></figure>
+      <figure><img loading="lazy" width="96" height="96" src="assets/finishes/procedural_sci_fi_alien_tech_metal.webp" alt=""><figcaption>Procedural Sci Fi Alien Tech Metal</figcaption></figure>
+      <figure><img loading="lazy" width="96" height="96" src="assets/finishes/procedural_sci_fi_metal_drone.webp" alt=""><figcaption>Procedural Sci-fi Metal Drone</figcaption></figure>
+      <figure><img loading="lazy" width="96" height="96" src="assets/finishes/procedural_volcanic_lava.webp" alt=""><figcaption>Procedural Volcanic Lava</figcaption></figure>
+      <figure><img loading="lazy" width="96" height="96" src="assets/finishes/rust_iron_old_iron.webp" alt=""><figcaption>Rust Iron (Old Iron)</figcaption></figure>
+      <figure><img loading="lazy" width="96" height="96" src="assets/finishes/sci_fi_circuit.webp" alt=""><figcaption>Sci-fi Circuit</figcaption></figure>
+      <figure><img loading="lazy" width="96" height="96" src="assets/finishes/sci_fi_material.webp" alt=""><figcaption>Sci-Fi Material</figcaption></figure>
+      <figure><img loading="lazy" width="96" height="96" src="assets/finishes/scifi_panel.webp" alt=""><figcaption>Scifi panel</figcaption></figure>
+      <figure><img loading="lazy" width="96" height="96" src="assets/finishes/seamless_alien_flesh_organic_horror.webp" alt=""><figcaption>Seamless Alien Flesh Organic Horror</figcaption></figure>
+      <figure><img loading="lazy" width="96" height="96" src="assets/finishes/stylized_lava.webp" alt=""><figcaption>Stylized lava</figcaption></figure>
+      <figure><img loading="lazy" width="96" height="96" src="assets/finishes/tech_gold_metal.webp" alt=""><figcaption>Tech gold metal</figcaption></figure>
+      </div>
+    </div>
+  </div>
+</section>
+</section>
+<section class="fleet-zone" id="fleet"><div class="shell section">
+<div class="section-head"><h2>Choreograph the fleet.</h2><p>Choose your roster and spacing, then set how each ship travels through the shot.</p></div>
+<figure class="ship-image-break" data-ship-reveal><img src="assets/ships/ship-01.webp" alt="Two large futuristic spacecraft with blue-lit and warm metallic hulls" width="1920" height="608" loading="lazy" decoding="async"></figure>
+
+<div class="formation-layout"><div><h3>Formation preview</h3><p class="aside-note">Watch the six layouts in sequence, or choose a formation below.</p><label class="formation-label">Formation<select id="formation-choice"><option>Wedge</option><option>Grid</option><option>Column</option><option>Ring</option><option>Escort</option><option>Cloud</option></select></label><button type="button" class="tour-button" id="formation-tour">Pause sequence</button></div><div id="formation-map" class="formation-map" role="img" aria-label="Wedge formation"></div></div>
+<div class="flight-demo">
+ <div class="flight-demo-copy"><h3>Preview flight timing</h3><p class="aside-note">Compare a solo pass with a three-ship flight. Individual Paths staggers the launches along the same curve.</p>
+ <div class="flight-settings"><label>Source<select id="flight-source"><option>Fleet</option><option>Single ship</option></select></label><label>Flight<select id="flight-mode"><option>Straight</option><option>Group Path</option><option>Individual Paths</option></select></label>
+ <button id="flight-play" class="button secondary" type="button">Play flight</button></div></div>
+ <canvas id="flight-canvas" width="900" height="260" role="img" aria-label="Schematic flight path and ship positions"></canvas>
+</div>
+<section class="mission-infographic" aria-label="Fleet placement, identity, flight and camera workflow">
+  <article class="mission-panel fleet-panel">
+    <div class="mission-art">
+      <img src="assets/ships/ship-02.webp" alt="Generated starship ready to be configured as part of a fleet" width="1672" height="795" loading="lazy" decoding="async">
+      <span class="art-stamp">FLEET CONFIGURATION</span>
+      <span class="art-coordinate">HULL / IDENTITY / ENGINE</span>
+    </div>
+    <div class="mission-copy">
+      <h3>Build the fleet</h3>
+      <p class="mission-intro">Choose what flies, where it appears, and how each ship is recognized.</p>
+      <ol class="mission-steps">
+        <li><span class="step-mark" aria-hidden="true"></span><div><strong>Choose a source</strong><p>Use one mesh, presets, or saved ships. Set each count, up to eight hull variants per preset, scale variation, and seed.</p></div></li>
+        <li><span class="step-mark" aria-hidden="true"></span><div><strong>Place the formation</strong><p>Scatter on a mesh with offset and seed, or along a curve. Tune density, count per spline, scale, alignment, spacing, Columns, and Leader Scale.</p></div></li>
+        <li><span class="step-mark" aria-hidden="true"></span><div><strong>Set fleet identity</strong><p>Coordinate hull, accent, and window colors; variation, brightness, and seeds; then add markings, numbers, or a logo.</p></div></li>
+        <li><span class="step-mark" aria-hidden="true"></span><div><strong>Tune the engines</strong><p>Set engine color, brightness, exhaust length and offset. Enable Pulse for animated output.</p></div></li>
+      </ol>
+    </div>
+  </article>
+
+  <article class="mission-panel flight-panel">
+    <div class="mission-copy">
+      <h3>Direct the shot</h3>
+      <p class="mission-intro">Shape the route, the entrance, and the camera framing.</p>
+      <ol class="mission-steps">
+        <li><span class="step-mark" aria-hidden="true"></span><div><strong>Set a course</strong><p>Fly in a straight direction at a chosen speed, or guide ships along a curve.</p></div></li>
+        <li><span class="step-mark" aria-hidden="true"></span><div><strong>Move as a group or individually</strong><p>Keep formation around a Group Path, or stagger launches on Individual Paths with a per-ship frame delay.</p></div></li>
+        <li><span class="step-mark" aria-hidden="true"></span><div><strong>Control the entrance</strong><p>Set Speed, Acceleration Frames, Deceleration Frames, and Appearance Frames. Fine-tune flight inputs on the scatter object.</p></div></li>
+        <li><span class="step-mark" aria-hidden="true"></span><div><strong>Frame the encounter</strong><p>Create a Flyby Setup camera, or build an opposing straight-flight fleet with Fleet Encounter.</p></div></li>
+      </ol>
+    </div>
+    <figure class="route-graphic">
+      <figcaption>FLIGHT PATH / CAMERA</figcaption>
+      <svg viewBox="0 0 720 390" role="img" aria-label="Three ships following a curved path toward a flyby camera frame">
+        <path class="route-grid" d="M0 65H720M0 130H720M0 195H720M0 260H720M0 325H720M90 0V390M180 0V390M270 0V390M360 0V390M450 0V390M540 0V390M630 0V390"/>
+        <path class="route-line route-line-muted" d="M48 296C172 270 181 106 327 130S490 311 653 103"/>
+        <path class="route-line route-line-main" d="M48 296C172 270 181 106 327 130S490 311 653 103"/>
+        <path class="route-line route-line-delay" d="M48 326C175 300 204 150 344 157S500 339 670 131"/>
+        <path class="route-ship" d="M147 226l28-9-8 14 8 14-28-9-14 7 4-14-4-14z"/>
+        <path class="route-ship route-ship-alt" d="M316 111l28-9-8 14 8 14-28-9-14 7 4-14-4-14z"/>
+        <path class="route-ship route-ship-alt" d="M498 249l28-9-8 14 8 14-28-9-14 7 4-14-4-14z"/>
+        <circle class="route-node" cx="48" cy="296" r="7"/><circle class="route-node route-node-end" cx="653" cy="103" r="8"/>
+        <path class="camera-frame" d="M568 33h104v64M672 161v65M568 225h-38M530 97V33"/>
+        <path class="camera-crosshair" d="M615 49v30m-15-15h30"/>
+      </svg>
+      <div class="route-key"><span><i></i>Group path</span><span><i></i>Staggered ships</span><span class="camera-key">Camera frame</span></div>
+    </figure>
+  </article>
+</section>
+</div></section>
+
+<figure class="ship-image-break" data-ship-reveal><img src="assets/ships/ship-05.webp" alt="Sleek dark spacecraft cruising through a galaxy above a planet" width="1672" height="795" loading="lazy" decoding="async"></figure>
+
+    <section class="catalog-zone" id="atlas"><div class="shell section">
+ <div class="section-head"><h2>Ship atlas</h2><p>All 191 bundled presets, shown with the same preview images as the Blender picker.</p></div>
+ <div class="atlas-tools"><label>Find a ship<input id="ship-search" type="search" placeholder="Search by name"></label><label>Ship family<select id="ship-family"><option>All ships</option><option>Freighter</option><option>Interceptor</option><option>Other designs</option><option>Scout</option><option>Strikecraft</option></select></label></div>
+ <p id="atlas-status" role="status"></p><ul class="atlas-list" id="atlas-list"><li data-family="Other designs"><img src="assets/atlas/alien_chimera.webp" alt="" width="320" height="320" loading="lazy"><span>Alien Chimera</span></li>
+<li data-family="Other designs"><img src="assets/atlas/alien_hydra.webp" alt="" width="320" height="320" loading="lazy"><span>Alien Hydra</span></li>
+<li data-family="Other designs"><img src="assets/atlas/alien_kraken.webp" alt="" width="320" height="320" loading="lazy"><span>Alien Kraken</span></li>
+<li data-family="Other designs"><img src="assets/atlas/alien_leviathan.webp" alt="" width="320" height="320" loading="lazy"><span>Alien Leviathan</span></li>
+<li data-family="Other designs"><img src="assets/atlas/alien_manta.webp" alt="" width="320" height="320" loading="lazy"><span>Alien Manta</span></li>
+<li data-family="Other designs"><img src="assets/atlas/alien_mantis.webp" alt="" width="320" height="320" loading="lazy"><span>Alien Mantis</span></li>
+<li data-family="Other designs"><img src="assets/atlas/alien_nautilus.webp" alt="" width="320" height="320" loading="lazy"><span>Alien Nautilus</span></li>
+<li data-family="Other designs"><img src="assets/atlas/alien_scarab.webp" alt="" width="320" height="320" loading="lazy"><span>Alien Scarab</span></li>
+<li data-family="Other designs"><img src="assets/atlas/alien_sphinx.webp" alt="" width="320" height="320" loading="lazy"><span>Alien Sphinx</span></li>
+<li data-family="Other designs"><img src="assets/atlas/alien_wraith.webp" alt="" width="320" height="320" loading="lazy"><span>Alien Wraith</span></li>
+<li data-family="Freighter"><img src="assets/atlas/amber_hold_freighter.webp" alt="" width="320" height="320" loading="lazy"><span>Amber Hold Freighter</span></li>
+<li data-family="Freighter"><img src="assets/atlas/argon_ferry_freighter.webp" alt="" width="320" height="320" loading="lazy"><span>Argon Ferry Freighter</span></li>
+<li data-family="Strikecraft"><img src="assets/atlas/ash_petrel_strikecraft.webp" alt="" width="320" height="320" loading="lazy"><span>Ash Petrel Strikecraft</span></li>
+<li data-family="Other designs"><img src="assets/atlas/ashen_dominion.webp" alt="" width="320" height="320" loading="lazy"><span>Ashen Dominion</span></li>
+<li data-family="Strikecraft"><img src="assets/atlas/aster_lance_strikecraft.webp" alt="" width="320" height="320" loading="lazy"><span>Aster Lance Strikecraft</span></li>
+<li data-family="Other designs"><img src="assets/atlas/aureate_relay.webp" alt="" width="320" height="320" loading="lazy"><span>Aureate Relay</span></li>
+<li data-family="Other designs"><img src="assets/atlas/aurelian_span.webp" alt="" width="320" height="320" loading="lazy"><span>Aurelian Span</span></li>
+<li data-family="Freighter"><img src="assets/atlas/bale_runner_freighter.webp" alt="" width="320" height="320" loading="lazy"><span>Bale Runner Freighter</span></li>
+<li data-family="Freighter"><img src="assets/atlas/band_courier_freighter.webp" alt="" width="320" height="320" loading="lazy"><span>Band Courier Freighter</span></li>
+<li data-family="Freighter"><img src="assets/atlas/basalt_canister_freighter.webp" alt="" width="320" height="320" loading="lazy"><span>Basalt Canister Freighter</span></li>
+<li data-family="Other designs"><img src="assets/atlas/basalt_vanguard.webp" alt="" width="320" height="320" loading="lazy"><span>Basalt Vanguard</span></li>
+<li data-family="Freighter"><img src="assets/atlas/basin_jack_freighter.webp" alt="" width="320" height="320" loading="lazy"><span>Basin Jack Freighter</span></li>
+<li data-family="Strikecraft"><img src="assets/atlas/black_ray_strikecraft.webp" alt="" width="320" height="320" loading="lazy"><span>Black Ray Strikecraft</span></li>
+<li data-family="Freighter"><img src="assets/atlas/braided_current_freighter.webp" alt="" width="320" height="320" loading="lazy"><span>Braided Current Freighter</span></li>
+<li data-family="Freighter"><img src="assets/atlas/breakwater_freighter.webp" alt="" width="320" height="320" loading="lazy"><span>Breakwater Freighter</span></li>
+<li data-family="Other designs"><img src="assets/atlas/breon_hoy-39_dayvan.webp" alt="" width="320" height="320" loading="lazy"><span>Breon HOY-39 Dayvan</span></li>
+<li data-family="Freighter"><img src="assets/atlas/brinewater_freighter.webp" alt="" width="320" height="320" loading="lazy"><span>Brinewater Freighter</span></li>
+<li data-family="Strikecraft"><img src="assets/atlas/bristle_wing_strikecraft.webp" alt="" width="320" height="320" loading="lazy"><span>Bristle Wing Strikecraft</span></li>
+<li data-family="Other designs"><img src="assets/atlas/bronze_wayfarer.webp" alt="" width="320" height="320" loading="lazy"><span>Bronze Wayfarer</span></li>
+<li data-family="Freighter"><img src="assets/atlas/bulkhead_bell_freighter.webp" alt="" width="320" height="320" loading="lazy"><span>Bulkhead Bell Freighter</span></li>
+<li data-family="Freighter"><img src="assets/atlas/cargo_catamaran_freighter.webp" alt="" width="320" height="320" loading="lazy"><span>Cargo Catamaran Freighter</span></li>
+<li data-family="Freighter"><img src="assets/atlas/cargo_lozenge_freighter.webp" alt="" width="320" height="320" loading="lazy"><span>Cargo Lozenge Freighter</span></li>
+<li data-family="Other designs"><img src="assets/atlas/carmine_vectra.webp" alt="" width="320" height="320" loading="lazy"><span>Carmine Vectra</span></li>
+<li data-family="Other designs"><img src="assets/atlas/carrier_aegis.webp" alt="" width="320" height="320" loading="lazy"><span>Carrier Aegis</span></li>
+<li data-family="Other designs"><img src="assets/atlas/carrier_ark.webp" alt="" width="320" height="320" loading="lazy"><span>Carrier Ark</span></li>
+<li data-family="Other designs"><img src="assets/atlas/carrier_bastion.webp" alt="" width="320" height="320" loading="lazy"><span>Carrier Bastion</span></li>
+<li data-family="Other designs"><img src="assets/atlas/carrier_beacon.webp" alt="" width="320" height="320" loading="lazy"><span>Carrier Beacon</span></li>
+<li data-family="Other designs"><img src="assets/atlas/carrier_bulwark.webp" alt="" width="320" height="320" loading="lazy"><span>Carrier Bulwark</span></li>
+<li data-family="Other designs"><img src="assets/atlas/carrier_citadel.webp" alt="" width="320" height="320" loading="lazy"><span>Carrier Citadel</span></li>
+<li data-family="Other designs"><img src="assets/atlas/carrier_haven.webp" alt="" width="320" height="320" loading="lazy"><span>Carrier Haven</span></li>
+<li data-family="Other designs"><img src="assets/atlas/carrier_rampart.webp" alt="" width="320" height="320" loading="lazy"><span>Carrier Rampart</span></li>
+<li data-family="Other designs"><img src="assets/atlas/carrier_sentinel.webp" alt="" width="320" height="320" loading="lazy"><span>Carrier Sentinel</span></li>
+<li data-family="Other designs"><img src="assets/atlas/carrier_vanguard.webp" alt="" width="320" height="320" loading="lazy"><span>Carrier Vanguard</span></li>
+<li data-family="Freighter"><img src="assets/atlas/ceramic_mantle_freighter.webp" alt="" width="320" height="320" loading="lazy"><span>Ceramic Mantle Freighter</span></li>
+<li data-family="Freighter"><img src="assets/atlas/chain_tow_freighter.webp" alt="" width="320" height="320" loading="lazy"><span>Chain Tow Freighter</span></li>
+<li data-family="Other designs"><img src="assets/atlas/cinder_errand.webp" alt="" width="320" height="320" loading="lazy"><span>Cinder Errand</span></li>
+<li data-family="Other designs"><img src="assets/atlas/cinder_petal.webp" alt="" width="320" height="320" loading="lazy"><span>Cinder Petal</span></li>
+<li data-family="Strikecraft"><img src="assets/atlas/cinder_wasp_strikecraft.webp" alt="" width="320" height="320" loading="lazy"><span>Cinder Wasp Strikecraft</span></li>
+<li data-family="Freighter"><img src="assets/atlas/clamp_relay_freighter.webp" alt="" width="320" height="320" loading="lazy"><span>Clamp Relay Freighter</span></li>
+<li data-family="Strikecraft"><img src="assets/atlas/claw_finch_strikecraft.webp" alt="" width="320" height="320" loading="lazy"><span>Claw Finch Strikecraft</span></li>
+<li data-family="Freighter"><img src="assets/atlas/cobalt_ledger_freighter.webp" alt="" width="320" height="320" loading="lazy"><span>Cobalt Ledger Freighter</span></li>
+<li data-family="Strikecraft"><img src="assets/atlas/copper_javelin_strikecraft.webp" alt="" width="320" height="320" loading="lazy"><span>Copper Javelin Strikecraft</span></li>
+<li data-family="Other designs"><img src="assets/atlas/copper_ledger.webp" alt="" width="320" height="320" loading="lazy"><span>Copper Ledger</span></li>
+<li data-family="Strikecraft"><img src="assets/atlas/copper_meteor_strikecraft.webp" alt="" width="320" height="320" loading="lazy"><span>Copper Meteor Strikecraft</span></li>
+<li data-family="Freighter"><img src="assets/atlas/copper_vane_freighter.webp" alt="" width="320" height="320" loading="lazy"><span>Copper Vane Freighter</span></li>
+<li data-family="Strikecraft"><img src="assets/atlas/crescent_pike_strikecraft.webp" alt="" width="320" height="320" loading="lazy"><span>Crescent Pike Strikecraft</span></li>
+<li data-family="Strikecraft"><img src="assets/atlas/crimson_cross_strikecraft.webp" alt="" width="320" height="320" loading="lazy"><span>Crimson Cross Strikecraft</span></li>
+<li data-family="Strikecraft"><img src="assets/atlas/crossbill_strikecraft.webp" alt="" width="320" height="320" loading="lazy"><span>Crossbill Strikecraft</span></li>
+<li data-family="Other designs"><img src="assets/atlas/cruiser_atlas.webp" alt="" width="320" height="320" loading="lazy"><span>Cruiser Atlas</span></li>
+<li data-family="Other designs"><img src="assets/atlas/cruiser_aurora.webp" alt="" width="320" height="320" loading="lazy"><span>Cruiser Aurora</span></li>
+<li data-family="Other designs"><img src="assets/atlas/cruiser_eclipse.webp" alt="" width="320" height="320" loading="lazy"><span>Cruiser Eclipse</span></li>
+<li data-family="Other designs"><img src="assets/atlas/cruiser_equinox.webp" alt="" width="320" height="320" loading="lazy"><span>Cruiser Equinox</span></li>
+<li data-family="Other designs"><img src="assets/atlas/cruiser_horizon.webp" alt="" width="320" height="320" loading="lazy"><span>Cruiser Horizon</span></li>
+<li data-family="Other designs"><img src="assets/atlas/cruiser_meridian.webp" alt="" width="320" height="320" loading="lazy"><span>Cruiser Meridian</span></li>
+<li data-family="Other designs"><img src="assets/atlas/cruiser_orion.webp" alt="" width="320" height="320" loading="lazy"><span>Cruiser Orion</span></li>
+<li data-family="Other designs"><img src="assets/atlas/cruiser_polaris.webp" alt="" width="320" height="320" loading="lazy"><span>Cruiser Polaris</span></li>
+<li data-family="Other designs"><img src="assets/atlas/cruiser_solstice.webp" alt="" width="320" height="320" loading="lazy"><span>Cruiser Solstice</span></li>
+<li data-family="Other designs"><img src="assets/atlas/cruiser_zenith.webp" alt="" width="320" height="320" loading="lazy"><span>Cruiser Zenith</span></li>
+<li data-family="Other designs"><img src="assets/atlas/cryolith_barge.webp" alt="" width="320" height="320" loading="lazy"><span>Cryolith Barge</span></li>
+<li data-family="Freighter"><img src="assets/atlas/cryosiphon_freighter.webp" alt="" width="320" height="320" loading="lazy"><span>Cryosiphon Freighter</span></li>
+<li data-family="Strikecraft"><img src="assets/atlas/dawn_spur_strikecraft.webp" alt="" width="320" height="320" loading="lazy"><span>Dawn Spur Strikecraft</span></li>
+<li data-family="Freighter"><img src="assets/atlas/dockhand_freighter.webp" alt="" width="320" height="320" loading="lazy"><span>Dockhand Freighter</span></li>
+<li data-family="Freighter"><img src="assets/atlas/dual_spool_freighter.webp" alt="" width="320" height="320" loading="lazy"><span>Dual Spool Freighter</span></li>
+<li data-family="Strikecraft"><img src="assets/atlas/dusk_dart_strikecraft.webp" alt="" width="320" height="320" loading="lazy"><span>Dusk Dart Strikecraft</span></li>
+<li data-family="Other designs"><img src="assets/atlas/eclipse_shear.webp" alt="" width="320" height="320" loading="lazy"><span>Eclipse Shear</span></li>
+<li data-family="Other designs"><img src="assets/atlas/ember_parallax.webp" alt="" width="320" height="320" loading="lazy"><span>Ember Parallax</span></li>
+<li data-family="Other designs"><img src="assets/atlas/ember_traverse.webp" alt="" width="320" height="320" loading="lazy"><span>Ember Traverse</span></li>
+<li data-family="Strikecraft"><img src="assets/atlas/finback_strikecraft.webp" alt="" width="320" height="320" loading="lazy"><span>Finback Strikecraft</span></li>
+<li data-family="Strikecraft"><img src="assets/atlas/flint_wedge_strikecraft.webp" alt="" width="320" height="320" loading="lazy"><span>Flint Wedge Strikecraft</span></li>
+<li data-family="Freighter"><img src="assets/atlas/forge_mule_freighter.webp" alt="" width="320" height="320" loading="lazy"><span>Forge Mule Freighter</span></li>
+<li data-family="Freighter"><img src="assets/atlas/gantry_bell_freighter.webp" alt="" width="320" height="320" loading="lazy"><span>Gantry Bell Freighter</span></li>
+<li data-family="Other designs"><img src="assets/atlas/gilded_longwake.webp" alt="" width="320" height="320" loading="lazy"><span>Gilded Longwake</span></li>
+<li data-family="Other designs"><img src="assets/atlas/gilded_vesper.webp" alt="" width="320" height="320" loading="lazy"><span>Gilded Vesper</span></li>
+<li data-family="Strikecraft"><img src="assets/atlas/glass_talon_strikecraft.webp" alt="" width="320" height="320" loading="lazy"><span>Glass Talon Strikecraft</span></li>
+<li data-family="Freighter"><img src="assets/atlas/gnomon_freighter.webp" alt="" width="320" height="320" loading="lazy"><span>Gnomon Freighter</span></li>
+<li data-family="Freighter"><img src="assets/atlas/granite_cask_freighter.webp" alt="" width="320" height="320" loading="lazy"><span>Granite Cask Freighter</span></li>
+<li data-family="Other designs"><img src="assets/atlas/graphite_bastille.webp" alt="" width="320" height="320" loading="lazy"><span>Graphite Bastille</span></li>
+<li data-family="Freighter"><img src="assets/atlas/grapple_wake_freighter.webp" alt="" width="320" height="320" loading="lazy"><span>Grapple Wake Freighter</span></li>
+<li data-family="Freighter"><img src="assets/atlas/halo_hopper_freighter.webp" alt="" width="320" height="320" loading="lazy"><span>Halo Hopper Freighter</span></li>
+<li data-family="Freighter"><img src="assets/atlas/hawser_freighter.webp" alt="" width="320" height="320" loading="lazy"><span>Hawser Freighter</span></li>
+<li data-family="Freighter"><img src="assets/atlas/heat_exchange_freighter.webp" alt="" width="320" height="320" loading="lazy"><span>Heat Exchange Freighter</span></li>
+<li data-family="Other designs"><img src="assets/atlas/heliograph_arc.webp" alt="" width="320" height="320" loading="lazy"><span>Heliograph Arc</span></li>
+<li data-family="Freighter"><img src="assets/atlas/high_keel_freighter.webp" alt="" width="320" height="320" loading="lazy"><span>High Keel Freighter</span></li>
+<li data-family="Strikecraft"><img src="assets/atlas/hooked_wren_strikecraft.webp" alt="" width="320" height="320" loading="lazy"><span>Hooked Wren Strikecraft</span></li>
+<li data-family="Interceptor"><img src="assets/atlas/interceptor_arrow.webp" alt="" width="320" height="320" loading="lazy"><span>Interceptor Arrow</span></li>
+<li data-family="Interceptor"><img src="assets/atlas/interceptor_comet.webp" alt="" width="320" height="320" loading="lazy"><span>Interceptor Comet</span></li>
+<li data-family="Interceptor"><img src="assets/atlas/interceptor_falcon.webp" alt="" width="320" height="320" loading="lazy"><span>Interceptor Falcon</span></li>
+<li data-family="Interceptor"><img src="assets/atlas/interceptor_lance.webp" alt="" width="320" height="320" loading="lazy"><span>Interceptor Lance</span></li>
+<li data-family="Interceptor"><img src="assets/atlas/interceptor_raptor.webp" alt="" width="320" height="320" loading="lazy"><span>Interceptor Raptor</span></li>
+<li data-family="Interceptor"><img src="assets/atlas/interceptor_razor.webp" alt="" width="320" height="320" loading="lazy"><span>Interceptor Razor</span></li>
+<li data-family="Interceptor"><img src="assets/atlas/interceptor_sabre.webp" alt="" width="320" height="320" loading="lazy"><span>Interceptor Sabre</span></li>
+<li data-family="Interceptor"><img src="assets/atlas/interceptor_talon.webp" alt="" width="320" height="320" loading="lazy"><span>Interceptor Talon</span></li>
+<li data-family="Interceptor"><img src="assets/atlas/interceptor_vector.webp" alt="" width="320" height="320" loading="lazy"><span>Interceptor Vector</span></li>
+<li data-family="Interceptor"><img src="assets/atlas/interceptor_viper.webp" alt="" width="320" height="320" loading="lazy"><span>Interceptor Viper</span></li>
+<li data-family="Other designs"><img src="assets/atlas/ion_yoke.webp" alt="" width="320" height="320" loading="lazy"><span>Ion Yoke</span></li>
+<li data-family="Strikecraft"><img src="assets/atlas/iron_cicada_strikecraft.webp" alt="" width="320" height="320" loading="lazy"><span>Iron Cicada Strikecraft</span></li>
+<li data-family="Strikecraft"><img src="assets/atlas/iron_pinion_strikecraft.webp" alt="" width="320" height="320" loading="lazy"><span>Iron Pinion Strikecraft</span></li>
+<li data-family="Freighter"><img src="assets/atlas/iron_silo_freighter.webp" alt="" width="320" height="320" loading="lazy"><span>Iron Silo Freighter</span></li>
+<li data-family="Freighter"><img src="assets/atlas/ironmanifest_freighter.webp" alt="" width="320" height="320" loading="lazy"><span>Ironmanifest Freighter</span></li>
+<li data-family="Other designs"><img src="assets/atlas/j-type_diplomatic_barge.webp" alt="" width="320" height="320" loading="lazy"><span>J-type diplomatic barge</span></li>
+<li data-family="Freighter"><img src="assets/atlas/jetty_span_freighter.webp" alt="" width="320" height="320" loading="lazy"><span>Jetty Span Freighter</span></li>
+<li data-family="Strikecraft"><img src="assets/atlas/kestrel_fang_strikecraft.webp" alt="" width="320" height="320" loading="lazy"><span>Kestrel Fang Strikecraft</span></li>
+<li data-family="Freighter"><img src="assets/atlas/kiln_brick_freighter.webp" alt="" width="320" height="320" loading="lazy"><span>Kiln Brick Freighter</span></li>
+<li data-family="Freighter"><img src="assets/atlas/kite_hopper_freighter.webp" alt="" width="320" height="320" loading="lazy"><span>Kite Hopper Freighter</span></li>
+<li data-family="Strikecraft"><img src="assets/atlas/knife_fin_strikecraft.webp" alt="" width="320" height="320" loading="lazy"><span>Knife Fin Strikecraft</span></li>
+<li data-family="Freighter"><img src="assets/atlas/lock_tender_freighter.webp" alt="" width="320" height="320" loading="lazy"><span>Lock Tender Freighter</span></li>
+<li data-family="Freighter"><img src="assets/atlas/loop_tonnage_freighter.webp" alt="" width="320" height="320" loading="lazy"><span>Loop Tonnage Freighter</span></li>
+<li data-family="Other designs"><img src="assets/atlas/makoma_ko_personnel_carrier.webp" alt="" width="320" height="320" loading="lazy"><span>Makoma Ko personnel carrier</span></li>
+<li data-family="Freighter"><img src="assets/atlas/methane_gull_freighter.webp" alt="" width="320" height="320" loading="lazy"><span>Methane Gull Freighter</span></li>
+<li data-family="Freighter"><img src="assets/atlas/mica_hold_freighter.webp" alt="" width="320" height="320" loading="lazy"><span>Mica Hold Freighter</span></li>
+<li data-family="Freighter"><img src="assets/atlas/mooring_hook_freighter.webp" alt="" width="320" height="320" loading="lazy"><span>Mooring Hook Freighter</span></li>
+<li data-family="Other designs"><img src="assets/atlas/moss_atrium.webp" alt="" width="320" height="320" loading="lazy"><span>Moss Atrium</span></li>
+<li data-family="Other designs"><img src="assets/atlas/nebula_crusher.webp" alt="" width="320" height="320" loading="lazy"><span>Nebula Crusher</span></li>
+<li data-family="Strikecraft"><img src="assets/atlas/needle_hook_strikecraft.webp" alt="" width="320" height="320" loading="lazy"><span>Needle Hook Strikecraft</span></li>
+<li data-family="Other designs"><img src="assets/atlas/nocturne_lattice.webp" alt="" width="320" height="320" loading="lazy"><span>Nocturne Lattice</span></li>
+<li data-family="Freighter"><img src="assets/atlas/north_beacon_freighter.webp" alt="" width="320" height="320" loading="lazy"><span>North Beacon Freighter</span></li>
+<li data-family="Other designs"><img src="assets/atlas/ochre_meridian.webp" alt="" width="320" height="320" loading="lazy"><span>Ochre Meridian</span></li>
+<li data-family="Other designs"><img src="assets/atlas/opal_horizon.webp" alt="" width="320" height="320" loading="lazy"><span>Opal Horizon</span></li>
+<li data-family="Freighter"><img src="assets/atlas/orbit_parcel_freighter.webp" alt="" width="320" height="320" loading="lazy"><span>Orbit Parcel Freighter</span></li>
+<li data-family="Freighter"><img src="assets/atlas/outrigger_mail_freighter.webp" alt="" width="320" height="320" loading="lazy"><span>Outrigger Mail Freighter</span></li>
+<li data-family="Other designs"><img src="assets/atlas/pale_zenith.webp" alt="" width="320" height="320" loading="lazy"><span>Pale Zenith</span></li>
+<li data-family="Freighter"><img src="assets/atlas/pallet_bridge_freighter.webp" alt="" width="320" height="320" loading="lazy"><span>Pallet Bridge Freighter</span></li>
+<li data-family="Other designs"><img src="assets/atlas/pelagic_keel.webp" alt="" width="320" height="320" loading="lazy"><span>Pelagic Keel</span></li>
+<li data-family="Freighter"><img src="assets/atlas/pilgrim_yoke_freighter.webp" alt="" width="320" height="320" loading="lazy"><span>Pilgrim Yoke Freighter</span></li>
+<li data-family="Other designs"><img src="assets/atlas/porcelain_veil.webp" alt="" width="320" height="320" loading="lazy"><span>Porcelain Veil</span></li>
+<li data-family="Strikecraft"><img src="assets/atlas/prong_viper_strikecraft.webp" alt="" width="320" height="320" loading="lazy"><span>Prong Viper Strikecraft</span></li>
+<li data-family="Other designs"><img src="assets/atlas/quartz_dispatch.webp" alt="" width="320" height="320" loading="lazy"><span>Quartz Dispatch</span></li>
+<li data-family="Other designs"><img src="assets/atlas/razor_cascade.webp" alt="" width="320" height="320" loading="lazy"><span>Razor Cascade</span></li>
+<li data-family="Strikecraft"><img src="assets/atlas/razor_kite_strikecraft.webp" alt="" width="320" height="320" loading="lazy"><span>Razor Kite Strikecraft</span></li>
+<li data-family="Strikecraft"><img src="assets/atlas/reef_needle_strikecraft.webp" alt="" width="320" height="320" loading="lazy"><span>Reef Needle Strikecraft</span></li>
+<li data-family="Strikecraft"><img src="assets/atlas/rime_falcon_strikecraft.webp" alt="" width="320" height="320" loading="lazy"><span>Rime Falcon Strikecraft</span></li>
+<li data-family="Freighter"><img src="assets/atlas/rivet_train_freighter.webp" alt="" width="320" height="320" loading="lazy"><span>Rivet Train Freighter</span></li>
+<li data-family="Other designs"><img src="assets/atlas/rust_marrow.webp" alt="" width="320" height="320" loading="lazy"><span>Rust Marrow</span></li>
+<li data-family="Other designs"><img src="assets/atlas/sable_crosswind.webp" alt="" width="320" height="320" loading="lazy"><span>Sable Crosswind</span></li>
+<li data-family="Freighter"><img src="assets/atlas/sail_register_freighter.webp" alt="" width="320" height="320" loading="lazy"><span>Sail Register Freighter</span></li>
+<li data-family="Freighter"><img src="assets/atlas/salt_pearl_freighter.webp" alt="" width="320" height="320" loading="lazy"><span>Salt Pearl Freighter</span></li>
+<li data-family="Freighter"><img src="assets/atlas/satin_deck_freighter.webp" alt="" width="320" height="320" loading="lazy"><span>Satin Deck Freighter</span></li>
+<li data-family="Strikecraft"><img src="assets/atlas/scarlet_quill_strikecraft.webp" alt="" width="320" height="320" loading="lazy"><span>Scarlet Quill Strikecraft</span></li>
+<li data-family="Scout"><img src="assets/atlas/scout_dart.webp" alt="" width="320" height="320" loading="lazy"><span>Scout Dart</span></li>
+<li data-family="Scout"><img src="assets/atlas/scout_finch.webp" alt="" width="320" height="320" loading="lazy"><span>Scout Finch</span></li>
+<li data-family="Scout"><img src="assets/atlas/scout_heron.webp" alt="" width="320" height="320" loading="lazy"><span>Scout Heron</span></li>
+<li data-family="Scout"><img src="assets/atlas/scout_kestrel.webp" alt="" width="320" height="320" loading="lazy"><span>Scout Kestrel</span></li>
+<li data-family="Scout"><img src="assets/atlas/scout_lark.webp" alt="" width="320" height="320" loading="lazy"><span>Scout Lark</span></li>
+<li data-family="Scout"><img src="assets/atlas/scout_piper.webp" alt="" width="320" height="320" loading="lazy"><span>Scout Piper</span></li>
+<li data-family="Scout"><img src="assets/atlas/scout_sparrow.webp" alt="" width="320" height="320" loading="lazy"><span>Scout Sparrow</span></li>
+<li data-family="Scout"><img src="assets/atlas/scout_swift.webp" alt="" width="320" height="320" loading="lazy"><span>Scout Swift</span></li>
+<li data-family="Scout"><img src="assets/atlas/scout_tern.webp" alt="" width="320" height="320" loading="lazy"><span>Scout Tern</span></li>
+<li data-family="Scout"><img src="assets/atlas/scout_wren.webp" alt="" width="320" height="320" loading="lazy"><span>Scout Wren</span></li>
+<li data-family="Strikecraft"><img src="assets/atlas/searing_delta_strikecraft.webp" alt="" width="320" height="320" loading="lazy"><span>Searing Delta Strikecraft</span></li>
+<li data-family="Strikecraft"><img src="assets/atlas/shade_moth_strikecraft.webp" alt="" width="320" height="320" loading="lazy"><span>Shade Moth Strikecraft</span></li>
+<li data-family="Freighter"><img src="assets/atlas/sheet_current_freighter.webp" alt="" width="320" height="320" loading="lazy"><span>Sheet Current Freighter</span></li>
+<li data-family="Freighter"><img src="assets/atlas/shore_crane_freighter.webp" alt="" width="320" height="320" loading="lazy"><span>Shore Crane Freighter</span></li>
+<li data-family="Strikecraft"><img src="assets/atlas/signal_beetle_strikecraft.webp" alt="" width="320" height="320" loading="lazy"><span>Signal Beetle Strikecraft</span></li>
+<li data-family="Strikecraft"><img src="assets/atlas/skylark_sting_strikecraft.webp" alt="" width="320" height="320" loading="lazy"><span>Skylark Sting Strikecraft</span></li>
+<li data-family="Other designs"><img src="assets/atlas/slate_borealis.webp" alt="" width="320" height="320" loading="lazy"><span>Slate Borealis</span></li>
+<li data-family="Strikecraft"><img src="assets/atlas/slate_hornet_strikecraft.webp" alt="" width="320" height="320" loading="lazy"><span>Slate Hornet Strikecraft</span></li>
+<li data-family="Strikecraft"><img src="assets/atlas/slip_arrow_strikecraft.webp" alt="" width="320" height="320" loading="lazy"><span>Slip Arrow Strikecraft</span></li>
+<li data-family="Freighter"><img src="assets/atlas/slipfoil_freighter.webp" alt="" width="320" height="320" loading="lazy"><span>Slipfoil Freighter</span></li>
+<li data-family="Strikecraft"><img src="assets/atlas/sparrow_lance_strikecraft.webp" alt="" width="320" height="320" loading="lazy"><span>Sparrow Lance Strikecraft</span></li>
+<li data-family="Freighter"><img src="assets/atlas/spindle_exchange_freighter.webp" alt="" width="320" height="320" loading="lazy"><span>Spindle Exchange Freighter</span></li>
+<li data-family="Freighter"><img src="assets/atlas/spreader_beam_freighter.webp" alt="" width="320" height="320" loading="lazy"><span>Spreader Beam Freighter</span></li>
+<li data-family="Strikecraft"><img src="assets/atlas/starpoint_strikecraft.webp" alt="" width="320" height="320" loading="lazy"><span>Starpoint Strikecraft</span></li>
+<li data-family="Strikecraft"><img src="assets/atlas/steel_marlin_strikecraft.webp" alt="" width="320" height="320" loading="lazy"><span>Steel Marlin Strikecraft</span></li>
+<li data-family="Other designs"><img src="assets/atlas/sundial_runabout.webp" alt="" width="320" height="320" loading="lazy"><span>Sundial Runabout</span></li>
+<li data-family="Freighter"><img src="assets/atlas/sunpan_freighter.webp" alt="" width="320" height="320" loading="lazy"><span>Sunpan Freighter</span></li>
+<li data-family="Freighter"><img src="assets/atlas/sunward_liner_freighter.webp" alt="" width="320" height="320" loading="lazy"><span>Sunward Liner Freighter</span></li>
+<li data-family="Strikecraft"><img src="assets/atlas/swift_barb_strikecraft.webp" alt="" width="320" height="320" loading="lazy"><span>Swift Barb Strikecraft</span></li>
+<li data-family="Strikecraft"><img src="assets/atlas/talon_split_strikecraft.webp" alt="" width="320" height="320" loading="lazy"><span>Talon Split Strikecraft</span></li>
+<li data-family="Freighter"><img src="assets/atlas/tern_convoy_freighter.webp" alt="" width="320" height="320" loading="lazy"><span>Tern Convoy Freighter</span></li>
+<li data-family="Freighter"><img src="assets/atlas/third_channel_freighter.webp" alt="" width="320" height="320" loading="lazy"><span>Third Channel Freighter</span></li>
+<li data-family="Strikecraft"><img src="assets/atlas/thorn_compass_strikecraft.webp" alt="" width="320" height="320" loading="lazy"><span>Thorn Compass Strikecraft</span></li>
+<li data-family="Freighter"><img src="assets/atlas/trading_mast_freighter.webp" alt="" width="320" height="320" loading="lazy"><span>Trading Mast Freighter</span></li>
+<li data-family="Freighter"><img src="assets/atlas/triple_wake_freighter.webp" alt="" width="320" height="320" loading="lazy"><span>Triple Wake Freighter</span></li>
+<li data-family="Freighter"><img src="assets/atlas/twin_wharf_freighter.webp" alt="" width="320" height="320" loading="lazy"><span>Twin Wharf Freighter</span></li>
+<li data-family="Other designs"><img src="assets/atlas/umbra_watch.webp" alt="" width="320" height="320" loading="lazy"><span>Umbra Watch</span></li>
+<li data-family="Strikecraft"><img src="assets/atlas/vector_spike_strikecraft.webp" alt="" width="320" height="320" loading="lazy"><span>Vector Spike Strikecraft</span></li>
+<li data-family="Other designs"><img src="assets/atlas/velvet_comet.webp" alt="" width="320" height="320" loading="lazy"><span>Velvet Comet</span></li>
+<li data-family="Other designs"><img src="assets/atlas/verdant_arboretum.webp" alt="" width="320" height="320" loading="lazy"><span>Verdant Arboretum</span></li>
+<li data-family="Other designs"><img src="assets/atlas/vermilion_sirocco.webp" alt="" width="320" height="320" loading="lazy"><span>Vermilion Sirocco</span></li>
+<li data-family="Other designs"><img src="assets/atlas/violet_pursuit.webp" alt="" width="320" height="320" loading="lazy"><span>Violet Pursuit</span></li>
+<li data-family="Other designs"><img src="assets/atlas/zenith_dial.webp" alt="" width="320" height="320" loading="lazy"><span>Zenith Dial</span></li></ul>
+ 
+</div></section>
+<figure class="ship-image-break ship-image-break--reverse" data-ship-reveal><img src="assets/ships/ship-04.webp" alt="Dark saucer-shaped spacecraft surrounded by a glowing energy field in deep space" width="1672" height="683" loading="lazy" decoding="async"></figure>
+  </main>
+</body>
+</html>
