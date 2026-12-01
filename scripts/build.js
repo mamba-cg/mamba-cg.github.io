@@ -125,10 +125,10 @@ function build() {
     outputPath: "index.html",
     productSchema,
     seo: {
-      title: "Blender Add-ons for Animation, Wildlife & Environments | Mamba CG",
-      description: "Explore Blender add-ons for audio-reactive animation, bird flocks, garden plants and stylized water. See features, examples and product links from Mamba CG.",
-      ogTitle: "Blender Add-ons for Animation, Wildlife & Environments | Mamba CG",
-      ogDescription: "Explore Blender add-ons for audio-reactive animation, bird flocks, garden plants and stylized water.",
+      title: "Blender Add-ons for Animation, VFX & Environments | Mamba CG",
+      description: "Explore Mamba CG Blender add-ons for starships, wind, skin effects, fire, audio animation, wildlife, garden scenes and stylized water.",
+      ogTitle: "Blender Add-ons for Animation, VFX & Environments | Mamba CG",
+      ogDescription: "Explore eight Blender add-ons for animation, VFX and scene building.",
       canonicalUrl: "https://mamba-cg.github.io/"
     },
     mainContent: indexContent
@@ -144,7 +144,11 @@ function build() {
       ogDescription: "Learn about the creator behind Mamba CG's Blender add-ons for animation and scene building.",
       canonicalUrl: "https://mamba-cg.github.io/about-me.html"
     },
-    mainContent: readProjectFile("templates/about-me-content.html")
+    mainContent: render(readProjectFile("templates/about-me-content.html"), {
+      CREATOR_LINKS: products.map(product =>
+        `<a href="${escapeHtml(product.detailUrl)}"><strong>${escapeHtml(product.name)}</strong><span>${escapeHtml(product.type)}</span></a>`
+      ).join("\n")
+    })
   });
 }
 

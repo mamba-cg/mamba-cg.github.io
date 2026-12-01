@@ -3,13 +3,19 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-T2SMR6WS"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
   <meta name="robots" content="index, follow, max-image-preview:large" />
   <meta name="googlebot" content="index, follow, max-image-preview:large" />
   <meta name="author" content="Mamba CG" />
   <meta name="description" content="Meet Mamba CG, a Blender creator making add-ons for audio animation, procedural flocks, garden scenes and stylized water." />
   <meta name="keywords" content="Blender add-ons, Blender animation add-on, audio visualizer Blender, flock generator Blender, garden plants Blender, stylized water Blender, Mamba CG" />
-  <meta name="theme-color" content="#f8f9f5" />
-  <meta name="color-scheme" content="light" />
+  <meta name="theme-color" content="#080f19" />
+  <meta name="color-scheme" content="dark" />
   <link rel="canonical" href="https://mamba-cg.github.io/about-me.html" />
   
   <title>About Mamba CG | Blender Add-on Creator</title>
@@ -103,6 +109,54 @@
           "url": "https://superhivemarket.com/products/stylized-water-shader",
           "description": "Blender stylized water add-on with procedural shading, Geometry Nodes waves, foam, ripples and floating object controls."
         }
+      },
+      {
+        "@type": "ListItem",
+        "position": 5,
+        "item": {
+          "@type": "SoftwareApplication",
+          "name": "Quick Starship Generator",
+          "applicationCategory": "DesignApplication",
+          "operatingSystem": "Blender",
+          "url": "https://mamba-cg.github.io/addons/quick-spaceship-generator/",
+          "description": "Build and customize sci-fi starships for Blender scenes, animation and fleet shots."
+        }
+      },
+      {
+        "@type": "ListItem",
+        "position": 6,
+        "item": {
+          "@type": "SoftwareApplication",
+          "name": "Quick Wind",
+          "applicationCategory": "DesignApplication",
+          "operatingSystem": "Blender",
+          "url": "https://mamba-cg.github.io/addons/quick-wind/",
+          "description": "Animate trees and plants with adjustable wind motion and seamless loops."
+        }
+      },
+      {
+        "@type": "ListItem",
+        "position": 7,
+        "item": {
+          "@type": "SoftwareApplication",
+          "name": "Quick Human Skin",
+          "applicationCategory": "DesignApplication",
+          "operatingSystem": "Blender",
+          "url": "https://mamba-cg.github.io/addons/quick-skin-effects/",
+          "description": "Create animated human skin effects for character and VFX shots."
+        }
+      },
+      {
+        "@type": "ListItem",
+        "position": 8,
+        "item": {
+          "@type": "SoftwareApplication",
+          "name": "One Click FireScatter",
+          "applicationCategory": "DesignApplication",
+          "operatingSystem": "Blender",
+          "url": "https://mamba-cg.github.io/addons/one-click-fire-scatter/",
+          "description": "Add procedural flames, smoke and sparks to Blender meshes with editable controls."
+        }
       }
     ]
   }
@@ -112,7 +166,7 @@
     "@context": "https://schema.org",
     "@type": "FAQPage",
     "mainEntity": [
-      {"@type":"Question","name":"Which Blender add-ons does Mamba CG feature?","acceptedAnswer":{"@type":"Answer","text":"The collection includes Quick Audio Visualizer, Quick Birds & Insects, Quick Garden Billboards and Stylized Water Pro."}},
+      {"@type":"Question","name":"Which Blender add-ons does Mamba CG feature?","acceptedAnswer":{"@type":"Answer","text":"The collection includes eight Blender add-ons for ships, wind, skin effects, fire, audio animation, wildlife, garden scenes and stylized water."}},
       {"@type":"Question","name":"Where can I find product details?","acceptedAnswer":{"@type":"Answer","text":"Each add-on has a feature page on the Mamba CG website. Available Superhive listings are linked from the product cards."}}
     ]
   }
@@ -120,6 +174,7 @@
   
   <link rel="stylesheet" href="css/styles.css" />
   <link rel="stylesheet" href="css/brand-system.css" />
+  <link rel="stylesheet" href="css/home-starship.css" />
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -130,19 +185,20 @@
         <span>Mamba CG</span>
       </a>
   
-      <button class="menu-button" type="button" aria-label="Open menu" aria-expanded="false">
+      <button class="menu-button" type="button" aria-label="Navigation menu" aria-expanded="false" aria-controls="primary-navigation">
         <span></span>
         <span></span>
       </button>
   
-      <nav class="nav-links" aria-label="Main navigation">
+      <nav id="primary-navigation" class="nav-links" aria-label="Main navigation">
         <a href="index.html#addons">Add-ons</a>
         <a href="index.html#workflow">How it works</a>
         <a href="index.html#faq">FAQ</a>
-        <a href="about-me.html">About</a>
+        <a class="mobile-catalog" href="catalog.html">Catalog</a>
+          <a href="about-me.html">About</a>
       </nav>
   
-      <a class="nav-cta" href="index.html#addons">Explore add-ons</a>
+      <a class="nav-cta" href="catalog.html">Full catalog</a>
     </div>
   </header>
   
@@ -150,7 +206,7 @@
     <section id="top" class="hero section-space about-hero">
       <div class="container hero-grid">
         <div class="hero-copy reveal is-visible">
-          <span class="section-kicker">About the creator</span>
+          
           <h1>Hi, I’m Mamba CG.</h1>
           <p class="hero-text">I make Blender add-ons and 3D assets for artists who want to spend less time setting up a scene and more time making it their own.</p>
           <div class="hero-actions">
@@ -158,37 +214,29 @@
             <a class="btn btn-secondary" href="https://superhivemarket.com/creators/mambacg" target="_blank" rel="noopener noreferrer">Visit my Superhive profile</a>
           </div>
         </div>
-        <div class="about-profile-card reveal is-visible">
-          <img src="assets/logo/mambacg-logo.png" alt="Mamba CG creator logo" width="120" height="120" />
-          <span class="section-kicker">Blender creator</span>
-          <h2>Ideas into useful tools.</h2>
-          <p>I build scene-ready tools for animation, environment art and everyday Blender workflows.</p>
-          <div class="about-tags"><span>Blender</span><span>3D art</span><span>Add-ons</span><span>Scene building</span></div>
-        </div>
+        <figure class="creator-photo">
+          <img src="addons/quick-garden-billboards/assets/photos/mambacg-qgb-05-1200.jpg" width="1200" alt="Flowering plants photographed for the garden billboard library">
+          <figcaption>Original garden photography &middot; Quick Garden Billboards</figcaption>
+        </figure>
       </div>
     </section>
     <section class="section-space">
       <div class="container split-section">
-        <div class="section-heading"><span class="section-kicker">How I work</span><h2>Useful tools start with real creative needs.</h2></div>
+        <div class="section-heading"><h2>Useful tools start with real creative needs.</h2></div>
         <div class="about-card"><p>I build and use Blender tools as part of the creative process. Each add-on focuses on a specific task, with controls that help you get started and room to shape the result around your own scene.</p><p>The collection covers audio animation, procedural wildlife, photographed garden plants and stylized water. I also create visual assets and examples to help artists understand how the tools fit into a Blender project.</p></div>
       </div>
     </section>
     <section class="section-space addons-section">
       <div class="container">
-        <div class="section-heading"><div><span class="section-kicker">The collection</span><h2>Four Blender add-ons.<br>Four ways to build.</h2></div><p>Explore the tools currently featured on this site.</p></div>
-        <div class="about-feature-grid">
-          <a class="metric-card" href="addons/quick-audio-visualizer/"><strong>Quick Audio Visualizer</strong><span>Animate objects, lights and materials to music.</span></a>
-          <a class="metric-card" href="addons/quick-birds-insects/"><strong>Quick Birds &amp; Insects</strong><span>Create procedural flocks and insect swarms.</span></a>
-          <a class="metric-card" href="addons/quick-garden-billboards/"><strong>Quick Garden Billboards</strong><span>Dress outdoor scenes with original plant photography.</span></a>
-          <a class="metric-card" href="addons/stylized-water-pro/"><strong>Stylized Water Pro</strong><span>Build animated stylized water with nodes and presets.</span></a>
-        </div>
-      </div>
-    </section>
-    <section class="section-space cta-section">
-      <div class="container cta-card">
-        <span class="section-kicker">See the tools</span><h2>Find an add-on for your next project.</h2>
-        <p>Browse the collection or visit my creator page for product details.</p>
-        <div class="hero-actions centered-actions"><a class="btn btn-primary" href="index.html#addons">Explore the add-ons</a><a class="btn btn-secondary" href="https://superhivemarket.com/creators/mambacg" target="_blank" rel="noopener noreferrer">Mamba CG on Superhive</a></div>
+        <div class="section-heading"><h2>Explore my Blender tools</h2></div>
+        <div class="creator-tools"><a href="addons/quick-audio-visualizer/"><strong>Quick Audio Visualizer</strong><span>Audio-reactive animation</span></a>
+  <a href="addons/quick-birds-insects/"><strong>Quick Birds &amp; Insects</strong><span>Flock &amp; swarm animation</span></a>
+  <a href="addons/quick-garden-billboards/"><strong>Quick Garden Billboards</strong><span>Plant library &amp; scene dressing</span></a>
+  <a href="addons/stylized-water-pro/"><strong>Stylized Water Pro</strong><span>Stylized water system</span></a>
+  <a href="addons/quick-spaceship-generator/"><strong>Quick Starship Generator</strong><span>Ship generator</span></a>
+  <a href="addons/quick-wind/"><strong>Quick Wind</strong><span>Tree and plant animation</span></a>
+  <a href="addons/quick-skin-effects/"><strong>Quick Human Skin</strong><span>VFX skin effects</span></a>
+  <a href="addons/one-click-fire-scatter/"><strong>One Click FireScatter</strong><span>Fire and smoke effects</span></a></div>
       </div>
     </section>
   </main>
@@ -199,7 +247,7 @@
         <img src="assets/logo/mambacg-logo.png" alt="Mamba CG logo" width="42" height="42" />
         <span>Mamba CG</span>
       </a>
-      <p>Blender add-ons for animation, wildlife, garden scenes and stylized water.</p>
+      <p>Blender tools for animation, environments and visual effects.</p>
       <nav aria-label="Footer navigation"><a href="index.html#addons">Add-ons</a><a href="about-me.html">About Mamba CG</a><a href="https://superhivemarket.com/creators/mambacg" target="_blank" rel="noopener noreferrer">Superhive profile</a></nav>
     </div>
   </footer>

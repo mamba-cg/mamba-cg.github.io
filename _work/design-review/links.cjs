@@ -1,0 +1,5 @@
+const {chromium}=require('playwright-core');
+const fs=require('node:fs'),path=require('node:path');
+const {pathToFileURL}=require('node:url');
+(async()=>{const browser=await chromium.launch({channel:'chrome'});const page=await browser.newPage({viewport:{width:390,height:844},reducedMotion:'reduce'});await page.route(/^https?:/,r=>r.abort());await page.goto(pathToFileURL(path.resolve('index.html')).href);await page.click('.menu-button');await page.locator('#primary-navigation').getByText('About',{exact:true}).click();if(await page.locator('.creator-tools a').count()!==8)throw Error('Creator links');for(const d of fs.readdirSync('addons')){await page.goto(pathToFileURL(path.resolve('addons',d,'index.html')).href,{waitUntil:'domcontentloaded'});const nav=page.locator('nav.collection-nav');console.log(d,await nav.count()); await nav.scrollIntoViewIfNeeded({timeout:2000});if(!await nav.isVisible()||await nav.locator('a').count()!==3)throw Error(d);if(d==='one-click-fire-scatter')await nav.screenshot({path:path.join(__dirname,'collection-nav.png')});}await browser.close();console.log('Mobile menu, About and eight product navigation blocks passed');})();
+

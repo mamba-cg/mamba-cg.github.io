@@ -6,11 +6,15 @@
     "url": "addons/quick-audio-visualizer/",
     "schemaUrl": "https://mamba-cg.github.io/addons/quick-audio-visualizer/",
     "detailUrl": "addons/quick-audio-visualizer/",
-    "image": "addons/quick-audio-visualizer/assets/signal-city.webp",
-    "fallback": "addons/quick-audio-visualizer/assets/neon-stage.webp",
+    "image": "assets/catalog/quick-audio-visualizer.jpeg",
+    "fallback": "assets/catalog/quick-audio-visualizer.jpeg",
     "description": "Turn music into editable Blender animation. Make objects, lights and materials react to frequencies, beats and custom audio ranges.",
     "schemaDescription": "Blender audio visualizer add-on for audio-reactive object, light and material animation with editable keyframes.",
-    "tags": ["Audio animation", "Editable keyframes", "Blender 5.2+"]
+    "tags": [
+      "Audio animation",
+      "Editable keyframes",
+      "Blender 5.2+"
+    ]
   },
   {
     "name": "Quick Birds & Insects",
@@ -18,11 +22,15 @@
     "type": "Flock & swarm animation",
     "url": "https://superhivemarket.com/products/quick-birds-insects-flock-swarm-generator",
     "detailUrl": "addons/quick-birds-insects/",
-    "image": "addons/quick-audio-visualizer/assets/related-addons/birds-superhive-cover.jpg",
-    "fallback": "addons/quick-birds-insects/assets/birds-insects-atlas.png",
+    "image": "assets/catalog/quick-birds-insects-flock-swarm-generator.png",
+    "fallback": "assets/catalog/quick-birds-insects-flock-swarm-generator.png",
     "description": "Create animated bird flocks and insect swarms with 17 flying variants, eight editable flight paths and flexible formations.",
     "schemaDescription": "Blender flock and swarm add-on with 17 bird, bat and insect variants and editable flight paths.",
-    "tags": ["17 variants", "8 flight paths", "Geometry Nodes"]
+    "tags": [
+      "17 variants",
+      "8 flight paths",
+      "Geometry Nodes"
+    ]
   },
   {
     "name": "Quick Garden Billboards",
@@ -30,11 +38,15 @@
     "type": "Plant library & scene dressing",
     "url": "https://superhivemarket.com/products/quick_garden_plants",
     "detailUrl": "addons/quick-garden-billboards/",
-    "image": "addons/quick-audio-visualizer/assets/related-addons/garden-superhive-cover.jpg",
-    "fallback": "addons/quick-garden-billboards/assets/photos/mambacg-qgb-05-1200.jpg",
+    "image": "assets/catalog/quick_garden_plants.jpeg",
+    "fallback": "assets/catalog/quick_garden_plants.jpeg",
     "description": "Add lightweight garden plants made from original photography. Browse the library, vary assets and face billboards toward the camera.",
     "schemaDescription": "Blender plant library add-on with original garden photography and lightweight camera-facing billboards.",
-    "tags": ["Original photography", "Plant library", "Lightweight scenes"]
+    "tags": [
+      "Original photography",
+      "Plant library",
+      "Lightweight scenes"
+    ]
   },
   {
     "name": "Stylized Water Pro",
@@ -42,10 +54,70 @@
     "type": "Stylized water system",
     "url": "https://superhivemarket.com/products/stylized-water-shader",
     "detailUrl": "addons/stylized-water-pro/",
-    "image": "addons/quick-audio-visualizer/assets/related-addons/water-superhive-cover.jpg",
-    "fallback": "addons/stylized-water-pro/images/presets/1.jpg",
+    "image": "assets/catalog/stylized-water-shader.jpeg",
+    "fallback": "assets/catalog/stylized-water-shader.jpeg",
     "description": "Create animated stylized water with a procedural shader, Geometry Nodes waves, foam, ripples, floating objects and presets.",
     "schemaDescription": "Blender stylized water add-on with procedural shading, Geometry Nodes waves, foam, ripples and floating object controls.",
-    "tags": ["Procedural shader", "Geometry Nodes", "Foam & ripples"]
+    "tags": [
+      "Procedural shader",
+      "Geometry Nodes",
+      "Foam & ripples"
+    ]
+  },
+  {
+    "name": "Quick Starship Generator",
+    "shortName": "Explore add-on",
+    "type": "Ship generator",
+    "url": "addons/quick-spaceship-generator/",
+    "schemaUrl": "https://mamba-cg.github.io/addons/quick-spaceship-generator/",
+    "detailUrl": "addons/quick-spaceship-generator/",
+    "image": "assets/catalog/quick-starship-generator-blender.jpeg",
+    "fallback": "assets/catalog/quick-starship-generator-blender.jpeg",
+    "description": "Build and customize sci-fi starships for Blender scenes, animation and fleet shots.",
+    "tags": [
+      "Blender add-on"
+    ]
+  },
+  {
+    "name": "Quick Wind",
+    "shortName": "Explore add-on",
+    "type": "Tree and plant animation",
+    "url": "addons/quick-wind/",
+    "schemaUrl": "https://mamba-cg.github.io/addons/quick-wind/",
+    "detailUrl": "addons/quick-wind/",
+    "image": "assets/catalog/quick-wind.jpeg",
+    "fallback": "assets/catalog/quick-wind.jpeg",
+    "description": "Animate trees and plants with adjustable wind motion and seamless loops.",
+    "tags": [
+      "Blender add-on"
+    ]
+  },
+  {
+    "name": "Quick Human Skin",
+    "shortName": "Explore add-on",
+    "type": "VFX skin effects",
+    "url": "addons/quick-skin-effects/",
+    "schemaUrl": "https://mamba-cg.github.io/addons/quick-skin-effects/",
+    "detailUrl": "addons/quick-skin-effects/",
+    "image": "assets/catalog/human-skin-animated-effects.jpeg",
+    "fallback": "assets/catalog/human-skin-animated-effects.jpeg",
+    "description": "Create animated human skin effects for character and VFX shots.",
+    "tags": [
+      "Blender add-on"
+    ]
+  },
+  {
+    "name": "One Click FireScatter",
+    "shortName": "Explore add-on",
+    "type": "Fire and smoke effects",
+    "url": "addons/one-click-fire-scatter/",
+    "schemaUrl": "https://mamba-cg.github.io/addons/one-click-fire-scatter/",
+    "detailUrl": "addons/one-click-fire-scatter/",
+    "image": "assets/catalog/oneclick-fire-scatter.jpg",
+    "fallback": "assets/catalog/oneclick-fire-scatter.jpg",
+    "description": "Add procedural flames, smoke and sparks to Blender meshes with editable controls.",
+    "tags": [
+      "Blender add-on"
+    ]
   }
 ]
