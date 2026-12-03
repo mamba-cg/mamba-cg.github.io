@@ -1,0 +1,100 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quick Fabric Tear — Animate fabric tears in Blender</title>
+<meta name="description" content="Grab, stretch and tear fabric in Blender. Quick Fabric Tear records the pull and release and leaves a geometry opening with editable edge fibers.">
+<meta property="og:title" content="Quick Fabric Tear — Animate fabric tears in Blender">
+<meta property="og:image" content="https://quick-fabric-tear.workspace-217406.chatgpt.site/media/poster.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script src="main.js" defer></script>
+</head>
+<body>
+<main id="main" class="wrap">
+  <section class="hero" aria-labelledby="headline">
+    <figure class="demo" aria-label="Fabric tear demonstration">
+      <video id="demo-video" width="640" height="640" controls muted loop playsinline preload="metadata" poster="media/poster.webp"
+        aria-label="Silent Blender demo showing nylon, cotton, denim and a glove cuff being pulled and torn">
+        <source src="media/quick-fabric-tear.mp4" type="video/mp4">
+        <a href="media/quick-fabric-tear.mp4">Download the demonstration video</a>
+      </video>
+    </figure>
+    <div class="hero-copy tile">
+      <h1 id="headline">Pull fabric.<br>Leave a tear.</h1>
+      <p>Grab cloth in the Blender viewport and drag it outward. Quick Fabric Tear can keyframe the stretch and release, leaving a geometry opening with editable edge fibers.</p>
+      <div class="actions">
+        <a class="button" href="https://superhivemarket.com/creators/mambacg">Browse on Superhive</a>
+        <a href="#workflow">See the workflow</a>
+      </div>
+      <p class="compat">Blender 5.0+ <span aria-hidden="true">·</span> Geometry Nodes</p>
+    </div>
+  </section>
+
+  <section id="workflow" class="section" aria-labelledby="workflow-title">
+    <div class="section-heading">
+      <h2 id="workflow-title">One pull, three key poses.</h2>
+      <p>Select the garment mesh, choose a <strong>Fabric Behavior</strong>, set the start frame and turn on <strong>Keyframe Release</strong>. Then click <strong>Pull Tear</strong>.</p>
+    </div>
+    <ol class="timeline" aria-label="Pull Tear animation steps">
+      <li class="tile phase">
+        <img src="media/rest.webp" width="640" height="640" loading="eager" alt="The hand approaches nylon before the fabric stretches">
+        <div class="phase-copy"><span class="time">Start frame</span><h3>Grab the fabric</h3><p>Press and hold the left mouse button on the point you want to pull.</p><button class="step" data-time="0.1667" type="button" hidden>Show in video</button></div>
+      </li>
+      <li class="tile phase">
+        <img src="media/pull.webp" width="640" height="640" loading="eager" alt="The fishnet is stretched away from the leg at the pinch point">
+        <div class="phase-copy"><span class="time">Start + 8 frames</span><h3>Stretch it outward</h3><p>Drag away from the surface. The recorded pull peaks at this key.</p><button class="step" data-time="0.75" type="button" hidden>Show in video</button></div>
+      </li>
+      <li class="tile phase">
+        <img src="media/release.webp" width="640" height="640" loading="eager" alt="The hand has released the fabric and an opening remains in the fishnet">
+        <div class="phase-copy"><span class="time">Start + 12 frames</span><h3>Release and leave a tear</h3><p>Let go. The fabric returns toward its surface and the opening stays.</p><button class="step" data-time="1.0833" type="button" hidden>Show in video</button></div>
+      </li>
+    </ol>
+    <p class="timeline-note">Retiming the shot? Move the generated keys in the <strong>Dope Sheet</strong>. For another tear, choose a new start frame and repeat the gesture.</p>
+  </section>
+
+  <section id="materials" class="section" aria-labelledby="materials-title">
+    <div class="section-heading">
+      <h2 id="materials-title">Different fabrics. Different edges.</h2>
+      <p>Pick a behavior for the garment you already have. The profiles set the stretch response and edge-fiber defaults, so you can start with a material that fits the shot.</p>
+    </div>
+    <div class="specimens">
+      <figure class="tile"><img src="media/nylon.webp" width="640" height="640" loading="lazy" alt="Several openings in torn fishnet nylon on the showcase character"><figcaption><h3>Nylon</h3><p>Elastic knit with fine fibers around the opening.</p></figcaption></figure>
+      <figure class="tile"><img src="media/denim.webp" width="640" height="640" loading="lazy" alt="A rigged hand pulling the outer edge of charcoal denim shorts"><figcaption><h3>Denim</h3><p>A firmer pull, with threads that can bridge the tear.</p></figcaption></figure>
+      <figure class="tile"><img src="media/cotton.webp" width="640" height="640" loading="lazy" alt="A frayed hole in the lower hem of a cotton jersey shirt"><figcaption><h3>Cotton</h3><p>Soft deformation and a frayed knit edge.</p></figcaption></figure>
+      <figure class="tile"><img src="media/custom.webp" width="640" height="640" loading="lazy" alt="Torn black glove cuff with fine fibers spanning the opening"><figcaption><h3>Custom</h3><p>General-purpose settings for your own fabric or shader.</p></figcaption></figure>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="control-title">
+    <div class="feature-board">
+      <div class="feature-intro tile">
+        <h2 id="control-title">Direct the damage.</h2>
+        <p>Stage a close-up around a single snag, or build up several tears on the same garment as the shot plays out.</p>
+      </div>
+      <div class="feature-list">
+        <article class="tile"><h3>Open the mesh on cue</h3><p>Use <strong>Add Fabric Tear</strong> and keyframe <strong>Tear Amount</strong> for an opening that grows in place. Use <strong>Pull Tear</strong> when the shot needs a visible tug before the break.</p></article>
+        <article class="tile"><h3>Control what the camera sees</h3><p>Adjust opening size, roughness and stretch. Tune edge-fiber density, length and direction, or let strands bridge the gap.</p></article>
+        <article class="tile"><h3>Work with your garment</h3><p>Keep its current material and UVs, create a procedural Nylon, Denim or Cotton material, or add edge shading with a local hybrid material copy.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" class="section faq" aria-labelledby="faq-title">
+    <h2 id="faq-title">Before you animate</h2>
+    <details class="tile"><summary>Does it animate the hand in the demo?</summary><p>The add-on records the fabric effect. The hand and its rig are animated separately to follow the pull, then open as the fabric releases.</p></details>
+    <details class="tile"><summary>Does this work on a rigged character?</summary><p>Use a separate garment mesh and place the <strong>QT Fabric</strong> modifier after the deformation and before <strong>Solidify</strong>. Check the grab point as the character moves, since the mesh can deform relative to the controller.</p></details>
+    <details class="tile"><summary>How do I get a clean small tear?</summary><p>Use a garment with enough faces around the opening. Increase <strong>Subdivide</strong> where needed, then adjust <strong>Size</strong> and <strong>Cut Threshold</strong> for the shot.</p></details>
+    <details class="tile"><summary>Can I adjust the effect after animating it?</summary><p>Yes. Edit the tear parameters and move the animation keys. Individual pulls have their own settings and can be removed separately.</p></details>
+  </section>
+
+  <section class="section closing tile" aria-labelledby="closing-title">
+    <div><h2 id="closing-title">Give your next shot a real break.</h2><p>Quick Fabric Tear for Blender 5.0+</p></div>
+    <a class="button" href="https://superhivemarket.com/creators/mambacg">Visit the Superhive store</a>
+  </section>
+</main>
+</body>
+</html>
