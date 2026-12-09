@@ -1,0 +1,1195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Quick X-Ray Glass — X-Ray Scanner &amp; Hologram Effect for Blender | MambaCG</title>
+  <meta name="description" content="Blender add-on: drag a scanner glass over any character and the body behind it turns into an animated hologram. 12 looks, 8 shapes, 12 motion presets. Blender 4.2+.">
+  <meta name="keywords" content="Blender x-ray effect, Blender scanner effect, x-ray glass Blender, hologram shader Blender, body scanner Blender add-on, sci-fi scanner, Blender add-on, Cycles hologram, MambaCG">
+  <link rel="canonical" href="https://mamba-cg.github.io/addons/quick-xray-glass/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#0b0e13">
+  <meta property="og:type" content="product">
+  <meta property="og:site_name" content="MambaCG">
+  <meta property="og:title" content="Quick X-Ray Glass — X-ray scanner glass for Blender">
+  <meta property="og:description" content="Blender add-on: drag a scanner glass over any character and the body behind it turns into an animated hologram. 12 looks, 8 shapes, 12 motion presets. Blender 4.2+.">
+  <meta property="og:url" content="https://mamba-cg.github.io/addons/quick-xray-glass/">
+  <meta property="og:image" content="https://mamba-cg.github.io/addons/quick-xray-glass/media/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Quick X-Ray Glass for Blender">
+  <meta name="twitter:description" content="Blender add-on: drag a scanner glass over any character and the body behind it turns into an animated hologram. 12 looks, 8 shapes, 12 motion presets. Blender 4.2+.">
+  <meta name="twitter:image" content="https://mamba-cg.github.io/addons/quick-xray-glass/media/og-image.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="media/hero.webp">
+  <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Quick X-Ray Glass", "alternateName": "Quick X-Ray Glass for Blender", "applicationCategory": "MultimediaApplication", "applicationSubCategory": "Blender add-on", "operatingSystem": "Windows, macOS, Linux", "softwareRequirements": "Blender 4.2 or newer", "softwareVersion": "1.1.0", "url": "https://mamba-cg.github.io/addons/quick-xray-glass/", "image": "https://mamba-cg.github.io/addons/quick-xray-glass/media/og-image.jpg", "screenshot": ["https://mamba-cg.github.io/addons/quick-xray-glass/media/looks/medical.webp", "https://mamba-cg.github.io/addons/quick-xray-glass/media/looks/security.webp", "https://mamba-cg.github.io/addons/quick-xray-glass/media/looks/thermal.webp", "https://mamba-cg.github.io/addons/quick-xray-glass/media/looks/night.webp", "https://mamba-cg.github.io/addons/quick-xray-glass/media/looks/cyberpunk.webp", "https://mamba-cg.github.io/addons/quick-xray-glass/media/looks/crt.webp"], "description": "Blender add-on that adds a moving x-ray scanner glass to any character. Clothing behind the glass turns transparent and the body glows as an animated hologram. 12 looks, 8 shapes and 12 motion presets.", "author": {"@type": "Organization", "name": "MambaCG", "url": "https://mamba-cg.github.io/"}, "publisher": {"@type": "Organization", "name": "MambaCG", "url": "https://mamba-cg.github.io/"}, "featureList": ["One-click character setup with automatic clothing and body roles", "Scanner glass with frame, generated from the model size", "12 glass look presets", "8 glass shape presets", "12 motion presets", "Animated hologram with scanlines, rim light, thermal, contour and glitch modes", "Works with rigged and animated characters", "Reveal follows the camera view"]}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does it work with my own character?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Select an armature or mesh, then run Setup Character. Adjust roles in Parts."}}, {"@type": "Question", "name": "Does the character need a special rig?", "acceptedAnswer": {"@type": "Answer", "text": "No. It works with Rigify, Auto-Rig Pro, Mixamo, custom rigs and unrigged meshes."}}, {"@type": "Question", "name": "What does the body look like behind the glass?", "acceptedAnswer": {"@type": "Answer", "text": "A stylised hologram with scanlines and rim light. Choose solid, thermal, contour or glitch."}}, {"@type": "Question", "name": "Can I change a preset after applying it?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Preset settings remain editable and can be keyframed."}}, {"@type": "Question", "name": "Can I animate the glass by hand?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Use Manual Sweep or keyframe the glass and the Reveal setting directly."}}, {"@type": "Question", "name": "What happens when the camera moves behind the model?", "acceptedAnswer": {"@type": "Answer", "text": "If the glass sits behind the character from the camera’s view, the character appears unchanged."}}, {"@type": "Question", "name": "Which Blender version and render engine do I need?", "acceptedAnswer": {"@type": "Answer", "text": "Blender 4.2 or newer. Install as an extension or legacy add-on. Looks are tuned for Cycles."}}, {"@type": "Question", "name": "Does it change my original materials?", "acceptedAnswer": {"@type": "Answer", "text": "The effect adds a node group. Remove Effect restores the original materials."}}, {"@type": "Question", "name": "I made a scene with version 1.0. Can I use the new presets?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Press Update Glass or apply any look to rebuild the shaders."}}]}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "MambaCG", "item": "https://mamba-cg.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Add-ons", "item": "https://mamba-cg.github.io/addons/"}, {"@type": "ListItem", "position": 3, "name": "Quick X-Ray Glass", "item": "https://mamba-cg.github.io/addons/quick-xray-glass/"}]}]</script>
+  <style>
+    :root {
+      --bg: #0b0e13; --bg2: #11151c; --card: #151a22; --line: rgba(255,255,255,.08);
+      --text: #e9edf3; --muted: #a3adbb; --dim: #6f7a8a;
+      --cyan: #5ac8ff; --mint: #78ebbe; --amber: #ffbe46; --pink: #ff5cbf;
+      --radius: 18px; --max: 1180px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--bg); color: var(--text); font: 17px/1.65 Inter, system-ui, -apple-system, "Segoe UI", sans-serif; -webkit-font-smoothing: antialiased; }
+    img { max-width: 100%; height: auto; display: block; }
+    a { color: var(--cyan); }
+    .wrap { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
+    .eyebrow { display: inline-block; font-size: 13px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--cyan); }
+    h1, h2, h3 { line-height: 1.15; margin: 0; letter-spacing: -.02em; }
+    h2 { font-size: clamp(30px, 4vw, 46px); font-weight: 800; }
+    h3 { font-size: 20px; font-weight: 700; }
+    p { margin: 0; }
+    .lead { color: var(--muted); font-size: 19px; max-width: 760px; }
+    section { padding: 96px 0; border-top: 1px solid var(--line); }
+    .section-head { display: grid; gap: 16px; margin-bottom: 44px; }
+    .btn { display: inline-flex; align-items: center; gap: 10px; padding: 15px 26px; border-radius: 999px; font-weight: 700; font-size: 16px; text-decoration: none; transition: transform .15s, box-shadow .15s, background .15s; }
+    .btn-primary { background: linear-gradient(135deg, #5ac8ff, #3d8bff); color: #06101c; box-shadow: 0 10px 30px rgba(90,200,255,.28); }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 14px 38px rgba(90,200,255,.4); }
+    .btn-ghost { border: 1px solid rgba(255,255,255,.22); color: var(--text); }
+    .btn-ghost:hover { background: rgba(255,255,255,.06); }
+
+    /* header */
+    header.top { position: sticky; top: 0; z-index: 50; background: rgba(11,14,19,.82); backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
+    header.top .wrap { display: flex; align-items: center; gap: 28px; height: 64px; }
+    .brand { font-weight: 800; color: var(--text); text-decoration: none; letter-spacing: -.01em; }
+    .brand span { color: var(--cyan); }
+    nav.links { display: flex; gap: 22px; margin-left: auto; }
+    nav.links a { color: var(--muted); text-decoration: none; font-size: 15px; font-weight: 500; }
+    nav.links a:hover { color: var(--text); }
+    header.top .btn { padding: 10px 18px; font-size: 14px; }
+    @media (max-width: 860px) { nav.links { display: none; } header.top .btn { margin-left: auto; } }
+
+    /* hero */
+    .hero { position: relative; padding: 72px 0 40px; border-top: 0; overflow: hidden; }
+    .hero::before { content: ""; position: absolute; inset: -20% -10% auto; height: 620px; background: radial-gradient(closest-side, rgba(90,200,255,.18), transparent); pointer-events: none; }
+    .hero-grid { display: grid; grid-template-columns: 1.05fr 1fr; gap: 56px; align-items: center; position: relative; }
+    .hero h1 { font-size: clamp(38px, 5.4vw, 64px); font-weight: 800; margin: 18px 0 22px; }
+    .hero h1 em { font-style: normal; background: linear-gradient(90deg, var(--cyan), #9b8cff); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 32px; }
+    .reqs { display: grid; grid-template-columns: 92px minmax(0, 1fr) minmax(0, 1fr); grid-template-areas: "version format format" "cycles rig rig" "counts counts counts"; align-items: center; gap: 14px 18px; margin: 28px 0 0; padding: 18px; list-style: none; border-radius: 18px; background: var(--bg2); }
+    .reqs li { min-width: 0; color: var(--text); }
+    .req-version { grid-area: version; display: flex; flex-direction: column; align-items: flex-start; line-height: 1; }
+    .req-version strong { color: var(--cyan); font-family: inherit; font-size: 34px; font-weight: 700; line-height: .9; font-stretch: condensed; letter-spacing: -.065em; }
+    .req-version span { margin-top: 5px; color: var(--muted); font-size: 12px; }
+    .req-format { grid-area: format; display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px; font-family: inherit; font-size: 17px; font-weight: 600; line-height: 1.25; font-stretch: condensed; letter-spacing: -.055em; }
+    .req-format span:nth-child(2) { color: var(--cyan); }
+    .req-cycles { grid-area: cycles; color: var(--cyan) !important; font-family: inherit; font-size: 15px; font-weight: 700; line-height: 1.2; font-stretch: condensed; letter-spacing: -.025em; }
+    .req-rig { grid-area: rig; color: var(--muted) !important; font-size: 14px; line-height: 1.25; }
+    .req-counts { grid-area: counts; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; padding: 12px 14px; border-radius: 12px; background: var(--bg); }
+    .req-counts span { display: flex; align-items: baseline; gap: 6px; color: var(--muted); font-family: inherit; font-size: 13px; font-weight: 500; line-height: 1.2; font-stretch: condensed; letter-spacing: -.035em; white-space: nowrap; }
+    .req-counts b { color: var(--text); font-family: inherit; font-size: 25px; font-weight: 700; line-height: .9; font-stretch: condensed; letter-spacing: -.065em; }
+    @media (max-width: 520px) { .reqs { grid-template-columns: 78px minmax(0, 1fr); grid-template-areas: "version format" "cycles rig" "counts counts"; gap: 14px 12px; padding: 15px; } .req-version strong { font-size: 31px; } .req-format { font-size: 15px; } .req-rig { font-size: 13px; } .req-counts { gap: 6px; padding: 11px 9px; } .req-counts span { gap: 4px; font-size: 12px; } .req-counts b { font-size: 23px; } }
+    .hero-img { background: #0b0e13; border-radius: 22px; overflow: hidden; border: 1px solid var(--line); box-shadow: 0 30px 80px rgba(0,0,0,.55); }
+    @media (max-width: 920px) { .hero-grid { grid-template-columns: 1fr; } }
+
+    /* video */
+    .video-box { position: relative; border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line); background: #000; aspect-ratio: 16/9; box-shadow: 0 30px 80px rgba(0,0,0,.5); }
+    .video-box video, .video-box iframe { width: 100%; height: 100%; display: block; border: 0; }
+    .video-fallback { position: absolute; inset: 0; display: none; place-items: center; text-align: center; background: center/cover no-repeat url(media/poster.webp); }
+    .video-fallback div { background: rgba(8,10,14,.78); padding: 22px 30px; border-radius: 14px; border: 1px solid var(--line); }
+    .video-box.no-video .video-fallback { display: grid; }
+    .chapters { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin: 26px 0 0; padding: 0; list-style: none; }
+    .chapters li { display: grid; grid-template-columns: minmax(120px, .8fr) minmax(0, 1fr); align-items: center; gap: 20px; min-height: 210px; padding: 20px; border-radius: 18px; background: var(--card); color: var(--muted); }
+    .chapter-visual { display: grid; place-items: center; min-width: 0; }
+    .chapter-visual img { width: 100%; max-height: 168px; aspect-ratio: 4 / 3; object-fit: contain; }
+    .chapter-copy h3 { margin: 0 0 9px; color: var(--text); font-size: 21px; line-height: 1.2; }
+    .chapter-copy p { color: var(--muted); font-size: 15px; line-height: 1.5; }
+    @media (max-width: 900px) { .chapters { grid-template-columns: 1fr; gap: 14px; } .chapters li { grid-template-columns: minmax(150px, .5fr) minmax(0, 1fr); min-height: 190px; } }
+    @media (max-width: 520px) { .chapters li { grid-template-columns: minmax(88px, .38fr) minmax(0, 1fr); gap: 14px; min-height: 0; padding: 16px; } .chapter-visual img { max-height: 132px; } .chapter-copy h3 { font-size: 18px; margin-bottom: 7px; } .chapter-copy p { font-size: 14px; } }
+
+    /* why */
+    .cards3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 28px; }
+    .card h3 { margin-bottom: 10px; }
+    .card p { color: var(--muted); font-size: 16px; }
+    .icon { width: 64px; height: 64px; display: grid; place-items: center; margin-bottom: 16px; color: var(--cyan); }
+    .icon svg { width: 100%; height: 100%; overflow: visible; fill: none; stroke: currentColor; stroke-width: 1.65; stroke-linecap: round; stroke-linejoin: round; }
+    .icon .accent { color: var(--mint); stroke: var(--mint); }
+    @media (max-width: 900px) { .cards3 { grid-template-columns: 1fr; } }
+
+    /* steps */
+    .steps { display: grid; gap: 28px; }
+    .step { display: grid; grid-template-columns: 420px 1fr; gap: 40px; align-items: center; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; }
+    .step img { border-radius: 12px; }
+    .step .k { font-size: 13px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--cyan); }
+    .step h3 { font-size: 28px; margin: 8px 0 12px; }
+    .step p { color: var(--muted); }
+    .step code { background: rgba(255,255,255,.07); padding: 2px 7px; border-radius: 6px; font-size: 15px; color: var(--text); }
+    @media (max-width: 860px) { .step { grid-template-columns: 1fr; } }
+
+    /* galleries */
+    .howto { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 6px; padding: 0; list-style: none; }
+    .howto li { font-size: 14px; color: var(--text); background: rgba(255,255,255,.05); border: 1px solid var(--line); border-radius: 999px; padding: 7px 14px; }
+    .howto li b { color: var(--accent, var(--cyan)); margin-right: 6px; }
+    .look-howto { margin-top: 18px; padding: 20px 22px 22px; border-radius: 18px; background: var(--card); }
+    .look-howto-label { display: flex; align-items: baseline; gap: 9px; }
+    .look-howto-label span { color: var(--muted); font-size: 14px; }
+    .look-howto-label strong { color: var(--text); font-size: 18px; }
+    .look-howto-visual { margin: 0 auto; max-width: 1080px; }
+    .look-howto-visual img { display: block; width: 100%; height: auto; }
+    .look-howto ol { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; margin: -2px 0 0; padding: 0; list-style: none; }
+    .look-howto li { display: flex; align-items: baseline; gap: 8px; min-width: 0; }
+    .look-howto li b { flex: 0 0 auto; color: var(--cyan); font-size: 16px; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; }
+    .look-howto li span { color: var(--text); font-size: 14px; line-height: 1.35; }
+    @media (max-width: 700px) { .look-howto { padding: 18px; } .look-howto-visual { margin: 8px -8px 0; } .look-howto ol { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 22px; row-gap: 12px; } }
+    .shape-howto { --accent: var(--mint); margin-top: 18px; padding: 20px 22px 22px; border-radius: 18px; background: var(--card); }
+    .shape-howto-label { display: flex; align-items: baseline; gap: 9px; }
+    .shape-howto-label span { color: var(--muted); font-size: 14px; }
+    .shape-howto-label strong { color: var(--text); font-size: 18px; }
+    .shape-howto-visual { max-width: 1080px; margin: 0 auto; }
+    .shape-howto-visual img { display: block; width: 100%; height: auto; }
+    .shape-howto ol { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin: -2px 0 0; padding: 0; list-style: none; }
+    .shape-howto li { display: flex; align-items: baseline; gap: 8px; min-width: 0; }
+    .shape-howto li b { flex: 0 0 auto; color: var(--accent); font-size: 16px; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; }
+    .shape-howto li span { color: var(--text); font-size: 14px; line-height: 1.35; }
+    @media (max-width: 700px) { .shape-howto { padding: 18px; } .shape-howto-visual { margin: 8px -8px 0; } .shape-howto ol { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 18px; row-gap: 12px; } .shape-howto li:last-child { grid-column: 1 / -1; } }
+    .motion-howto { --accent: var(--amber); margin-top: 18px; padding: 20px 22px 22px; border-radius: 18px; background: var(--card); }
+    .motion-howto-label { display: flex; align-items: baseline; gap: 9px; }
+    .motion-howto-label span { color: var(--muted); font-size: 14px; }
+    .motion-howto-label strong { color: var(--text); font-size: 18px; }
+    .motion-howto-visual { max-width: 1080px; margin: 0 auto; }
+    .motion-howto-visual img { display: block; width: 100%; height: auto; }
+    .motion-howto ol { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin: -2px 0 0; padding: 0; list-style: none; }
+    .motion-howto li { display: flex; align-items: baseline; gap: 8px; min-width: 0; }
+    .motion-howto li b { flex: 0 0 auto; color: var(--accent); font-size: 16px; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; }
+    .motion-howto li span { color: var(--text); font-size: 14px; line-height: 1.35; }
+    @media (max-width: 700px) { .motion-howto { padding: 18px; } .motion-howto-visual { margin: 8px -8px 0; } .motion-howto ol { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 18px; row-gap: 12px; } .motion-howto li:last-child { grid-column: 1 / -1; } }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 22px; }
+    .tile { margin: 0; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; transition: transform .2s, border-color .2s; }
+    .tile:hover { transform: translateY(-4px); border-color: rgba(90,200,255,.35); }
+    .tile-img { position: relative; display: block; width: 100%; padding: 0; border: 0; background: #000; cursor: zoom-in; }
+    .tile-img img { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; }
+    .tile .num { position: absolute; top: 12px; left: 12px; font-size: 13px; font-weight: 700; background: rgba(8,10,14,.75); color: var(--accent, var(--cyan)); padding: 4px 10px; border-radius: 999px; }
+    .tile figcaption { padding: 18px 20px 20px; }
+    .tile h3 { font-size: 19px; margin-bottom: 8px; }
+    .tile p { color: var(--muted); font-size: 15px; line-height: 1.55; }
+    .chips { display: grid; gap: 7px; margin: 14px 0 0; padding: 0; list-style: none; }
+    .chips li { display: flex; align-items: flex-start; gap: 9px; color: var(--muted); font-size: 13px; line-height: 1.35; }
+    .chips li::before { content: ""; flex: 0 0 2px; height: 11px; margin-top: 3px; background: var(--accent, var(--cyan)); }
+    #looks { --accent: var(--cyan); }
+    #shapes { --accent: var(--mint); }
+    #motion { --accent: var(--amber); }
+    .motion-lab { margin-top: 34px; overflow: hidden; border: 1px solid var(--line); border-radius: 22px; background: linear-gradient(135deg, #151a22, #10151c 70%); }
+    .motion-stage { position: relative; padding: clamp(18px, 4vw, 36px) clamp(18px, 4vw, 42px) 20px; }
+    .motion-stage-head { display: flex; justify-content: space-between; gap: 16px; color: var(--dim); font-size: 11px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; }
+    .motion-stage-head span:last-child { color: var(--amber); letter-spacing: .08em; }
+    .motion-scene { display: block; width: 100%; height: auto; max-height: 340px; margin: 4px auto 0; overflow: visible; }
+    .motion-scene text { font-family: inherit; }
+    .motion-glass { transform-box: fill-box; transform-origin: center; animation: scanner-sweep 9.6s cubic-bezier(.45,0,.55,1) infinite; }
+    @keyframes scanner-sweep { 0%, 100% { transform: translateX(-132px); } 50% { transform: translateX(132px); } }
+    .motion-timeline { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 14px; margin: 0 2% 2px; color: var(--muted); font-size: 12px; }
+    .motion-track { position: relative; height: 2px; background: rgba(255,255,255,.13); }
+    .motion-track::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 100%; background: linear-gradient(90deg, var(--amber), rgba(255,190,70,.15)); }
+    .motion-track i { position: absolute; top: 50%; width: 7px; height: 7px; border: 1px solid var(--amber); border-radius: 50%; background: var(--bg2); transform: translate(-50%,-50%); }
+    .motion-track i:nth-child(1) { left: 0; } .motion-track i:nth-child(2) { left: 33.333%; } .motion-track i:nth-child(3) { left: 66.666%; } .motion-track i:nth-child(4) { left: 100%; }
+    .motion-track b { position: absolute; top: 50%; left: 0; width: 9px; height: 9px; border-radius: 50%; background: var(--amber); box-shadow: 0 0 12px rgba(255,190,70,.8); transform: translate(-50%,-50%); animation: timeline-playhead 9.6s linear infinite; }
+    @keyframes timeline-playhead { 0%, 100% { left: 0; } 50% { left: 100%; } }
+    .motion-settings { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--line); }
+    .motion-setting { padding: 20px clamp(16px, 3vw, 32px) 23px; }
+    .motion-setting + .motion-setting { border-left: 1px solid var(--line); }
+    .motion-setting b, .motion-mode b { display: block; margin-bottom: 5px; color: var(--amber); font-size: 15px; }
+    .motion-setting span, .motion-mode span { display: block; color: var(--muted); font-size: 13px; line-height: 1.5; }
+    .motion-modes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; padding: 20px clamp(16px, 3vw, 32px) 24px; border-top: 1px solid var(--line); background: rgba(255,255,255,.025); }
+    .motion-mode { position: relative; padding-left: 15px; }
+    .motion-mode::before { content: ""; position: absolute; inset: 3px auto 3px 0; width: 2px; background: var(--amber); opacity: .8; }
+    @media (max-width: 700px) { .motion-settings { grid-template-columns: 1fr; } .motion-setting { padding: 14px 18px; } .motion-setting + .motion-setting { border-left: 0; border-top: 1px solid var(--line); } .motion-modes { grid-template-columns: 1fr; gap: 16px; padding: 18px; } .motion-stage-head { font-size: 9px; } .motion-timeline { gap: 9px; font-size: 10px; } }
+    @media (prefers-reduced-motion: reduce) { .motion-glass, .motion-track b { animation: none; } .motion-glass { transform: none; } .motion-track b { left: 50%; } }
+
+    /* camera */
+    .split { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; margin-top: 10px; }
+    .split figure { margin: 0; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+    .split figcaption { padding: 14px 18px; color: var(--muted); font-size: 15px; }
+    @media (max-width: 800px) { .split { grid-template-columns: 1fr; } }
+
+    /* features */
+    .feature-heading {
+      margin: 0 0 24px;
+      text-wrap: balance;
+    }
+    .feature-overview {
+      display: grid;
+      grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+      gap: clamp(24px, 5vw, 64px);
+      align-items: center;
+    }
+    .feature-comparison { margin: 0; min-width: 0; }
+    .comparison-image {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      position: relative;
+      overflow: hidden;
+      border-radius: 14px;
+      background: var(--card);
+    }
+    .comparison-image img { width: 100%; aspect-ratio: 1; object-fit: cover; }
+    .comparison-image.is-interactive {
+      display: block;
+      --split: 50%;
+      cursor: ew-resize;
+      touch-action: pan-y;
+      user-select: none;
+    }
+    .comparison-image.is-interactive img {
+      aspect-ratio: 4 / 3;
+      object-position: center 42%;
+    }
+    .comparison-image.is-interactive .comparison-before {
+      position: absolute;
+      inset: 0;
+      height: 100%;
+      clip-path: inset(0 calc(100% - var(--split)) 0 0);
+    }
+    .comparison-range {
+      position: absolute;
+      z-index: 1;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      opacity: 0;
+      pointer-events: none;
+    }
+    .comparison-divider {
+      position: absolute;
+      inset: 0 auto 0 var(--split);
+      width: 2px;
+      background: #fff;
+      transform: translateX(-50%);
+      pointer-events: none;
+    }
+    .comparison-handle {
+      position: absolute;
+      top: 50%;
+      left: clamp(22px, var(--split), calc(100% - 22px));
+      width: 44px;
+      height: 44px;
+      border: 2px solid #fff;
+      border-radius: 50%;
+      background: var(--bg2);
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+    }
+    .comparison-handle::before, .comparison-handle::after {
+      content: "";
+      position: absolute;
+      top: 15px;
+      width: 8px;
+      height: 8px;
+      border-top: 2px solid #fff;
+      border-left: 2px solid #fff;
+      transform: rotate(-45deg);
+    }
+    .comparison-handle::before { left: 10px; }
+    .comparison-handle::after { right: 10px; transform: rotate(135deg); }
+    .comparison-range:focus-visible ~ .comparison-handle {
+      outline: 3px solid var(--cyan);
+      outline-offset: 3px;
+    }
+    .comparison-caption {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 8px;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .comparison-caption span:last-child { color: var(--cyan); }
+    .comparison-playback {
+      padding: 0 4px;
+      border: 0;
+      background: transparent;
+      color: var(--text);
+      font: inherit;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      cursor: pointer;
+    }
+    .feature-summary { margin: 0; }
+    .feature-summary > div {
+      padding: 11px 0;
+      border-top: 1px solid var(--line);
+    }
+    .feature-summary dt { font-weight: 700; line-height: 1.3; }
+    .feature-summary dd {
+      margin: 4px 0 0;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.45;
+    }
+    .feature-specs {
+      margin: 24px 0 0;
+      padding: 0;
+      background: transparent;
+      border: 0;
+      border-top: 1px solid var(--line);
+      border-radius: 0;
+    }
+    .feature-specs summary { padding: 12px 0; font-size: 14px; align-items: center; }
+    .feature-specs summary::after { line-height: 1; }
+    .feature-specs ul {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px 24px;
+      margin: 0;
+      padding: 4px 0 16px;
+      list-style: none;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.5;
+    }
+    .feature-specs strong { color: var(--text); }
+    @media (max-width: 760px) {
+      .feature-overview { grid-template-columns: 1fr; gap: 16px; }
+      .feature-heading { margin-bottom: 18px; }
+    }
+    @media (max-width: 520px) {
+      .feature-specs ul { grid-template-columns: 1fr; }
+    }
+
+    /* faq */
+    details { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 0 22px; margin-bottom: 12px; }
+    summary { cursor: pointer; padding: 20px 0; font-weight: 600; font-size: 18px; list-style: none; display: flex; justify-content: space-between; gap: 20px; }
+    summary::-webkit-details-marker { display: none; }
+    summary::after { content: "+"; color: var(--cyan); font-size: 24px; line-height: 1; }
+    details[open] summary::after { content: "–"; }
+    details p { color: var(--muted); padding-bottom: 20px; }
+
+    /* final cta */
+    .final { text-align: center; background: radial-gradient(60% 80% at 50% 0%, rgba(90,200,255,.16), transparent), var(--bg2); }
+    .final h2 { max-width: 820px; margin: 0 auto 18px; }
+    .final .lead { margin: 0 auto 34px; }
+    .final .reqs { justify-content: center; }
+    .final img { border-radius: var(--radius); border: 1px solid var(--line); margin: 48px auto 0; }
+    footer { padding: 36px 0; color: var(--dim); font-size: 14px; border-top: 1px solid var(--line); }
+    footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
+    footer a { color: var(--muted); text-decoration: none; }
+
+    /* sticky buy bar on mobile */
+    .buybar { position: fixed; left: 12px; right: 12px; bottom: 12px; z-index: 60; display: none; }
+    .buybar .btn { width: 100%; justify-content: center; }
+    @media (max-width: 700px) { .buybar { display: block; } body { padding-bottom: 80px; } }
+
+    /* lightbox */
+    .lb { position: fixed; inset: 0; z-index: 100; background: rgba(5,7,10,.94); display: none; align-items: center; justify-content: center; padding: 40px 80px; }
+    .lb.open { display: flex; }
+    .lb figure { margin: 0; max-width: min(1080px, 92vw); }
+    .lb img { max-height: 78vh; width: auto; margin: 0 auto; border-radius: 12px; }
+    .lb figcaption { text-align: center; margin-top: 16px; }
+    .lb figcaption b { font-size: 20px; }
+    .lb figcaption span { display: block; color: var(--muted); font-size: 15px; max-width: 720px; margin: 6px auto 0; }
+    .lb button { position: absolute; background: rgba(255,255,255,.08); color: #fff; border: 1px solid var(--line); width: 52px; height: 52px; border-radius: 50%; font-size: 24px; cursor: pointer; }
+    .lb .close { top: 20px; right: 20px; }
+    .lb .prev { left: 18px; top: 50%; transform: translateY(-50%); }
+    .lb .next { right: 18px; top: 50%; transform: translateY(-50%); }
+  </style>
+</head>
+<body>
+
+
+
+<main>
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">Blender add-on · Quick X-Ray Glass</span>
+        <h1>Slide a glass over your character. <em>Watch it scan.</em></h1>
+        <p class="lead">Move a scanner window across your Blender character. Inside the glass, clothing fades to reveal an animated hologram.</p>
+        <ul class="reqs" aria-label="Blender compatibility and features">
+          <li class="req-version"><strong>4.2+</strong><span>Blender</span></li>
+          <li class="req-format"><span>Extension</span><span aria-hidden="true">+</span><span>legacy add-on</span></li>
+          <li class="req-cycles">Cycles</li>
+          <li class="req-rig">Rigged &amp; animated characters</li>
+          <li class="req-counts"><span><b>12</b> looks</span><span><b>8</b> shapes</span><span><b>12</b> motions</span></li>
+        </ul>
+      </div>
+      <div class="hero-img">
+        <img src="media/hero.webp" alt="Quick X-Ray Glass in Blender: thermal, medical, cyberpunk and night vision scanner glass over the same character" width="1200" height="1200" fetchpriority="high">
+      </div>
+    </div>
+  </section>
+
+  <section id="features">
+    <div class="wrap">
+      <h2 class="feature-heading">From character to X-ray scan</h2>
+      <div class="feature-overview">
+        <figure class="feature-comparison">
+          <div class="comparison-image">
+            <img class="comparison-before" src="media/step-model.webp" alt="The character in the original outfit" width="800" height="800" loading="lazy" decoding="async">
+            <img src="media/step-glass.webp" alt="The same character with a blue hologram visible through the glass" width="800" height="800" loading="lazy" decoding="async">
+            <input class="comparison-range" type="range" min="0" max="100" value="50" aria-label="Compare the original model and the X-ray scan" hidden>
+            <span class="comparison-divider" aria-hidden="true" hidden></span>
+            <span class="comparison-handle" aria-hidden="true" hidden></span>
+          </div>
+          <figcaption class="comparison-caption">
+            <span>Before · Original</span>
+            <button class="comparison-playback" type="button" aria-label="Pause automatic comparison" hidden>Pause</button>
+            <span>After · X-ray scan</span>
+          </figcaption>
+        </figure>
+        <dl class="feature-summary">
+          <div><dt>Automatic roles</dt><dd>Detect body and clothing. Override any role.</dd></div>
+          <div><dt>Editable glass &amp; frame</dt><dd>Resize the glass and adjust its corners and frame.</dd></div>
+          <div><dt>Hologram &amp; glass effects</dt><dd>Thermal, contour, glitch, scanlines and more.</dd></div>
+          <div><dt>Reveal on cue</dt><dd>Keyframe the reveal. Shadows pass through the glass.</dd></div>
+        </dl>
+      </div>
+      <details class="feature-specs">
+        <summary>Full feature list</summary>
+        <ul>
+          <li><strong>Roles.</strong> Body, clothing and ignored parts. Override by object or material.</li>
+          <li><strong>Geometry Nodes.</strong> Width, height, corner radius, frame width and depth.</li>
+          <li><strong>Hologram.</strong> Solid, thermal, contour and glitch. Flicker, grain and horizontal or vertical scanlines.</li>
+          <li><strong>Glass.</strong> Six grids, tint, darkening, vignette, frost, moving scan line, gradient and iridescent edges.</li>
+          <li><strong>Remove Effect.</strong> Restore the original materials.</li>
+          <li><strong>Update Glass.</strong> Update the shaders in scenes made with version 1.0.</li>
+          <li><strong>Use cases.</strong> Game trailers, fashion demos, explainers and social loops.</li>
+        </ul>
+      </details>
+    </div>
+  </section>
+
+  <section id="demo">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Demo</span>
+        <h2>From a plain character to a scanner shot in two minutes</h2>
+      </div>
+      <!--
+      <div class="video-box" id="videoBox">
+        <!-- Put your video at media/quick-xray-glass.mp4, or replace this <video> with a YouTube <iframe>.        <video controls preload="metadata" playsinline poster="media/poster.webp">
+          <source src="media/quick-xray-glass.mp4" type="video/mp4">
+        </video>
+        <div class="video-fallback"><div><b>Demo video coming soon</b><br><span style="color:var(--muted)">Meanwhile, scroll down to see every preset.</span></div></div>
+      </div>
+    -->
+      <ol class="chapters">
+        <li>
+          <div class="chapter-visual"><img src="media/steps/01-setup-character.png" alt="A rigged character ready for setup" width="1448" height="1086" loading="lazy"></div>
+          <div class="chapter-copy"><h3>1 · Set up the model</h3><p>Select the character. Run <code>Setup Character</code> and check the roles.</p></div>
+        </li>
+        <li>
+          <div class="chapter-visual"><img src="media/steps/02-add-scanner-glass.png" alt="Scanner glass revealing a hologram on the character" width="1448" height="1086" loading="lazy"></div>
+          <div class="chapter-copy"><h3>2 · Add the glass</h3><p>The glass sizes itself to your character.</p></div>
+        </li>
+        <li>
+          <div class="chapter-visual"><img src="media/steps/03-choose-look-shape.png" alt="Three scanner glass looks and shapes to choose from" width="1448" height="1086" loading="lazy"></div>
+          <div class="chapter-copy"><h3>3 · Choose a look &amp; shape</h3><p>Apply a preset and adjust the finish.</p></div>
+        </li>
+        <li>
+          <div class="chapter-visual"><img src="media/steps/04-animate-render.png" alt="Animated scanner orbiting a character before rendering" width="1448" height="1086" loading="lazy"></div>
+          <div class="chapter-copy"><h3>4 · Animate &amp; render</h3><p>Pick a motion preset or set your own keyframes.</p></div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="why">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Why Quick X-Ray Glass</span>
+        <h2>The x-ray scanner shot without the node spaghetti</h2>
+      </div>
+      <div class="cards3">
+        <div class="card">
+          <div class="icon" aria-hidden="true"><svg viewBox="0 0 64 64"><circle cx="34" cy="35" r="21"></circle><path d="M34 8v6M28 8h12M34 24v11l9 6M8 25h8M5 34h7"></path><path class="accent" d="m52 8-7 11h7l-6 10"></path></svg></div>
+          <h3>Minutes, not evenings</h3><p>Set up the character, add glass and apply a look in three clicks.</p>
+        </div>
+        <div class="card">
+          <div class="icon" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M8 44c6-16 17-28 31-28 10 0 17 6 17 15 0 12-10 21-24 21"></path><rect x="25" y="21" width="17" height="25" rx="2"></rect><circle class="accent" cx="15" cy="45" r="2.5"></circle><circle class="accent" cx="55" cy="31" r="2.5"></circle><path d="M21 53h18"></path></svg></div>
+          <h3>Built for animation</h3><p>The reveal follows the glass on Mixamo, Rigify and custom rigs.</p>
+        </div>
+        <div class="card">
+          <div class="icon" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M11 16h42M11 32h42M11 48h42"></path><circle cx="25" cy="16" r="4.5"></circle><circle class="accent" cx="42" cy="32" r="4.5"></circle><circle cx="30" cy="48" r="4.5"></circle></svg></div>
+          <h3>Presets that stay editable</h3><p>Start with 32 presets. Tweak sliders or keyframes directly.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="how">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">How it works</span>
+        <h2>Three steps. Everything in one sidebar tab.</h2>
+        <p class="lead">Open <b>Quick X-ray</b> in the 3D Viewport sidebar (<kbd>N</kbd>).</p>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <img src="media/step-model.webp" alt="Character ready for Quick X-Ray Glass setup in Blender" width="800" height="800" loading="lazy">
+          <div>
+            <span class="k">Step 1 · Model</span>
+            <h3>Pick your character</h3>
+            <p>Select an armature or mesh and press <code>Setup Character</code>. Check the assigned roles in <b>Parts</b>.</p>
+          </div>
+        </div>
+        <div class="step">
+          <img src="media/step-glass.webp" alt="Scanner glass revealing a blue hologram body in Blender" width="800" height="800" loading="lazy">
+          <div>
+            <span class="k">Step 2 · Glass</span>
+            <h3>Add the scanner glass</h3>
+            <p>Press <code>Add Scanner Glass</code>. The frame fits the model and faces the camera.</p>
+          </div>
+        </div>
+        <div class="step">
+          <img src="media/looks/cyberpunk-thumb.webp" alt="Cyberpunk Neon glass look preset with hexagon grid" width="600" height="600" loading="lazy">
+          <div>
+            <span class="k">Step 3 · Style &amp; motion</span>
+            <h3>Choose a look, a shape and a motion</h3>
+            <p>Choose presets in <b>Glass Look</b>, <b>Scanner Glass</b> and <b>Animation</b>. Apply and fine-tune them below each gallery.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="looks">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">12 glass looks</span>
+        <h2>One click changes the whole mood</h2>
+        <p class="lead">Each look styles the glass, hologram and frame together.</p>
+        <div class="look-howto" role="group" aria-label="Glass Look workflow">
+          <div class="look-howto-label"><span>Panel</span><strong>Glass Look</strong></div>
+          <figure class="look-howto-visual"><img src="media/steps/glass-look-workflow.png" alt="Four connected visuals: choose a glass look, preview it on the scanner, apply the hologram, then adjust sliders" width="2172" height="724" loading="lazy" decoding="async"></figure>
+          <ol>
+            <li><b>1</b><span>Click the gallery</span></li>
+            <li><b>2</b><span>Pick a look</span></li>
+            <li><b>3</b><span>Apply Look</span></li>
+            <li><b>4</b><span>Tweak any slider below</span></li>
+          </ol>
+        </div>
+      </div>
+      <div class="grid">
+      <figure class="tile" data-full="media/looks/medical.webp" data-title="Medical Scan">
+        <button class="tile-img" type="button" aria-label="Open Medical Scan full size">
+          <img src="media/looks/medical-thumb.webp" alt="Quick X-Ray Glass glass look preset Medical Scan in Blender" width="600" height="600" loading="lazy" decoding="async">
+          <span class="num">01</span>
+        </button>
+        <figcaption>
+          <h3>Medical Scan</h3>
+          <ul class="chips"><li>Cyan tint with + grid</li><li>Soft blue edge glow</li><li>Blue hologram, fine scanlines</li></ul>
+        </figcaption>
+      </figure>
+      <figure class="tile" data-full="media/looks/security.webp" data-title="Security Checkpoint">
+        <button class="tile-img" type="button" aria-label="Open Security Checkpoint full size">
+          <img src="media/looks/security-thumb.webp" alt="Quick X-Ray Glass glass look preset Security Checkpoint in Blender" width="600" height="600" loading="lazy" decoding="async">
+          <span class="num">02</span>
+        </button>
+        <figcaption>
+          <h3>Security Checkpoint</h3>
+          <ul class="chips"><li>Animated scan line</li><li>Smoked glass filter</li><li>White-blue hologram</li></ul>
+        </figcaption>
+      </figure>
+      <figure class="tile" data-full="media/looks/thermal.webp" data-title="Thermal Vision">
+        <button class="tile-img" type="button" aria-label="Open Thermal Vision full size">
+          <img src="media/looks/thermal-thumb.webp" alt="Quick X-Ray Glass glass look preset Thermal Vision in Blender" width="600" height="600" loading="lazy" decoding="async">
+          <span class="num">03</span>
+        </button>
+        <figcaption>
+          <h3>Thermal Vision</h3>
+          <ul class="chips"><li>Thermal colour map</li><li>Dark filtered glass</li><li>Hot orange edge</li></ul>
+        </figcaption>
+      </figure>
+      <figure class="tile" data-full="media/looks/night.webp" data-title="Night Vision">
+        <button class="tile-img" type="button" aria-label="Open Night Vision full size">
+          <img src="media/looks/night-thumb.webp" alt="Quick X-Ray Glass glass look preset Night Vision in Blender" width="600" height="600" loading="lazy" decoding="async">
+          <span class="num">04</span>
+        </button>
+        <figcaption>
+          <h3>Night Vision</h3>
+          <ul class="chips"><li>Green phosphor filter</li><li>Film grain</li><li>Vignette</li></ul>
+        </figcaption>
+      </figure>
+      <figure class="tile" data-full="media/looks/cyberpunk.webp" data-title="Cyberpunk Neon">
+        <button class="tile-img" type="button" aria-label="Open Cyberpunk Neon full size">
+          <img src="media/looks/cyberpunk-thumb.webp" alt="Quick X-Ray Glass glass look preset Cyberpunk Neon in Blender" width="600" height="600" loading="lazy" decoding="async">
+          <span class="num">05</span>
+        </button>
+        <figcaption>
+          <h3>Cyberpunk Neon</h3>
+          <ul class="chips"><li>Hexagon grid</li><li>Pink → cyan gradient edge</li><li>Pink hologram, cyan rim</li></ul>
+        </figcaption>
+      </figure>
+      <figure class="tile" data-full="media/looks/crt.webp" data-title="Retro CRT">
+        <button class="tile-img" type="button" aria-label="Open Retro CRT full size">
+          <img src="media/looks/crt-thumb.webp" alt="Quick X-Ray Glass glass look preset Retro CRT in Blender" width="600" height="600" loading="lazy" decoding="async">
+          <span class="num">06</span>
+        </button>
+        <figcaption>
+          <h3>Retro CRT</h3>
+          <ul class="chips"><li>Amber filter</li><li>Thick scanlines</li><li>Grain and vignette</li></ul>
+        </figcaption>
+      </figure>
+      <figure class="tile" data-full="media/looks/scifi.webp" data-title="Sci-Fi Hologram">
+        <button class="tile-img" type="button" aria-label="Open Sci-Fi Hologram full size">
+          <img src="media/looks/scifi-thumb.webp" alt="Quick X-Ray Glass glass look preset Sci-Fi Hologram in Blender" width="600" height="600" loading="lazy" decoding="async">
+          <span class="num">07</span>
+        </button>
+        <figcaption>
+          <h3>Sci-Fi Hologram</h3>
+          <ul class="chips"><li>Nearly invisible glass</li><li>Thin light frame</li><li>Vertical scan streaks</li></ul>
+        </figcaption>
+      </figure>
+      <figure class="tile" data-full="media/looks/blueprint.webp" data-title="Blueprint">
+        <button class="tile-img" type="button" aria-label="Open Blueprint full size">
+          <img src="media/looks/blueprint-thumb.webp" alt="Quick X-Ray Glass glass look preset Blueprint in Blender" width="600" height="600" loading="lazy" decoding="async">
+          <span class="num">08</span>
+        </button>
+        <figcaption>
+          <h3>Blueprint</h3>
+          <ul class="chips"><li>Navy filter</li><li>Square line grid</li><li>Contour-only hologram</li></ul>
+        </figcaption>
+      </figure>
+      <figure class="tile" data-full="media/looks/frosted.webp" data-title="Frosted Lab">
+        <button class="tile-img" type="button" aria-label="Open Frosted Lab full size">
+          <img src="media/looks/frosted-thumb.webp" alt="Quick X-Ray Glass glass look preset Frosted Lab in Blender" width="600" height="600" loading="lazy" decoding="async">
+          <span class="num">09</span>
+        </button>
+        <figcaption>
+          <h3>Frosted Lab</h3>
+          <ul class="chips"><li>Frosted diffusion</li><li>No emission glare</li><li>Soft pale silhouette</li></ul>
+        </figcaption>
+      </figure>
+      <figure class="tile" data-full="media/looks/alien.webp" data-title="Alien Tech">
+        <button class="tile-img" type="button" aria-label="Open Alien Tech full size">
+          <img src="media/looks/alien-thumb.webp" alt="Quick X-Ray Glass glass look preset Alien Tech in Blender" width="600" height="600" loading="lazy" decoding="async">
+          <span class="num">10</span>
+        </button>
+        <figcaption>
+          <h3>Alien Tech</h3>
+          <ul class="chips"><li>Iridescent edge</li><li>Organic cell pattern</li><li>Teal hologram, violet rim</li></ul>
+        </figcaption>
+      </figure>
+      <figure class="tile" data-full="media/looks/gold.webp" data-title="Gold Luxury">
+        <button class="tile-img" type="button" aria-label="Open Gold Luxury full size">
+          <img src="media/looks/gold-thumb.webp" alt="Quick X-Ray Glass glass look preset Gold Luxury in Blender" width="600" height="600" loading="lazy" decoding="async">
+          <span class="num">11</span>
+        </button>
+        <figcaption>
+          <h3>Gold Luxury</h3>
+          <ul class="chips"><li>Polished gold frame</li><li>Diamond grid</li><li>Champagne tint</li></ul>
+        </figcaption>
+      </figure>
+      <figure class="tile" data-full="media/looks/glitch.webp" data-title="Glitch Scanner">
+        <button class="tile-img" type="button" aria-label="Open Glitch Scanner full size">
+          <img src="media/looks/glitch-thumb.webp" alt="Quick X-Ray Glass glass look preset Glitch Scanner in Blender" width="600" height="600" loading="lazy" decoding="async">
+          <span class="num">12</span>
+        </button>
+        <figcaption>
+          <h3>Glitch Scanner</h3>
+          <ul class="chips"><li>Random glitch bands</li><li>Cyan / red split edge</li><li>Flicker and grain</li></ul>
+        </figcaption>
+      </figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="shapes">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">8 glass shapes</span>
+        <h2>The right window for every shot</h2>
+        <p class="lead">Pick a window shape. It scales to the model’s height and defines where the effect appears.</p>
+        <div class="shape-howto" role="group" aria-label="Scanner Glass shape workflow">
+          <div class="shape-howto-label"><span>Panel</span><strong>Scanner Glass</strong></div>
+          <figure class="shape-howto-visual"><img src="media/steps/scanner-glass-workflow.png" alt="Four scanner glass shapes, a selected panel over a character, and adjustment sliders" width="2172" height="724" loading="lazy" decoding="async"></figure>
+          <ol>
+            <li><b>1</b><span>Pick a shape</span></li>
+            <li><b>2</b><span>Apply Shape</span></li>
+            <li><b>3</b><span>Adjust Width, Height, Corner Radius, Frame</span></li>
+          </ol>
+        </div>
+      </div>
+      <div class="grid">
+      <figure class="tile" data-full="media/shapes/panel.webp" data-title="Rounded Panel">
+        <button class="tile-img" type="button" aria-label="Open Rounded Panel full size">
+          <img src="media/shapes/panel-thumb.webp" alt="Quick X-Ray Glass glass shape preset Rounded Panel in Blender" width="600" height="600" loading="lazy" decoding="async">
+          <span class="num">01</span>
+        </button>
+        <figcaption>
+          <h3>Rounded Panel</h3>
+          <ul class="chips"><li>Default shape</li><li>Wide, rounded corners</li><li>Sized from the model height</li></ul>
+        </figcaption>
+      </figure>
+      <figure class="tile" data-full="media/shapes/sharp.webp" data-title="Sharp Panel">
+        <button class="tile-img" type="button" aria-label="Open Sharp Panel full size">
+          <img src="media/shapes/sharp-thumb.webp" alt="Quick X-Ray Glass glass shape preset Sharp Panel in Blender" width="600" height="600" loading="lazy" decoding="async">
+          <span class="num">02</span>
+        </button>
+        <figcaption>
+          <h3>Sharp Panel</h3>
+          <ul class="chips"><li>Square corners</li><li>Industrial look</li><li>Same size as Rounded Panel</li></ul>
+        </figcaption>
+      </figure>
+      <figure class="tile" data-full="media/shapes/strip.webp" data-title="Wide Strip">
+        <button class="tile-img" type="button" aria-label="Open Wide Strip full size">
+          <img src="media/shapes/strip-thumb.webp" alt="Quick X-Ray Glass glass shape preset Wide Strip in Blender" width="600" height="600" loading="lazy" decoding="async">
+          <span class="num">03</span>
+        </button>
+        <figcaption>
+          <h3>Wide Strip</h3>
+          <ul class="chips"><li>Narrow and long</li><li>Best with sweeps</li><li>Reveals a thin slice</li></ul>
+        </figcaption>
+      </figure>
+      <figure class="tile" data-full="media/shapes/tall.webp" data-title="Tall Panel">
+        <button class="tile-img" type="button" aria-label="Open Tall Panel full size">
+          <img src="media/shapes/tall-thumb.webp" alt="Quick X-Ray Glass glass shape preset Tall Panel in Blender" width="600" height="600" loading="lazy" decoding="async">
+          <span class="num">04</span>
+        </button>
+        <figcaption>
+          <h3>Tall Panel</h3>
+          <ul class="chips"><li>Portrait proportions</li><li>Best with Vertical Scan</li><li>Covers torso and hips</li></ul>
+        </figcaption>
+      </figure>
+      <figure class="tile" data-full="media/shapes/square.webp" data-title="Square">
+        <button class="tile-img" type="button" aria-label="Open Square full size">
+          <img src="media/shapes/square-thumb.webp" alt="Quick X-Ray Glass glass shape preset Square in Blender" width="600" height="600" loading="lazy" decoding="async">
+          <span class="num">05</span>
+        </button>
+        <figcaption>
+          <h3>Square</h3>
+          <ul class="chips"><li>Compact window</li><li>Soft corners</li><li>Easy to move around</li></ul>
+        </figcaption>
+      </figure>
+      <figure class="tile" data-full="media/shapes/circle.webp" data-title="Circle">
+        <button class="tile-img" type="button" aria-label="Open Circle full size">
+          <img src="media/shapes/circle-thumb.webp" alt="Quick X-Ray Glass glass shape preset Circle in Blender" width="600" height="600" loading="lazy" decoding="async">
+          <span class="num">06</span>
+        </button>
+        <figcaption>
+          <h3>Circle</h3>
+          <ul class="chips"><li>Perfect circle</li><li>Lens / scope style</li><li>Works with every look</li></ul>
+        </figcaption>
+      </figure>
+      <figure class="tile" data-full="media/shapes/capsule.webp" data-title="Capsule">
+        <button class="tile-img" type="button" aria-label="Open Capsule full size">
+          <img src="media/shapes/capsule-thumb.webp" alt="Quick X-Ray Glass glass shape preset Capsule in Blender" width="600" height="600" loading="lazy" decoding="async">
+          <span class="num">07</span>
+        </button>
+        <figcaption>
+          <h3>Capsule</h3>
+          <ul class="chips"><li>Fully rounded ends</li><li>Modern device look</li><li>Wide like a panel</li></ul>
+        </figcaption>
+      </figure>
+      <figure class="tile" data-full="media/shapes/full.webp" data-title="Full Body">
+        <button class="tile-img" type="button" aria-label="Open Full Body full size">
+          <img src="media/shapes/full-thumb.webp" alt="Quick X-Ray Glass glass shape preset Full Body in Blender" width="600" height="600" loading="lazy" decoding="async">
+          <span class="num">08</span>
+        </button>
+        <figcaption>
+          <h3>Full Body</h3>
+          <ul class="chips"><li>Head-to-toe frame</li><li>Full reveal</li><li>Great for slow sweeps</li></ul>
+        </figcaption>
+      </figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="motion">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">12 motion presets</span>
+        <h2>Animated in one click, or keyed by you</h2>
+        <p class="lead">Presets keyframe the glass along its own axes. Most loop across the timeline.</p>
+        <div class="motion-howto" role="group" aria-label="Animation workflow">
+          <div class="motion-howto-label"><span>Panel</span><strong>Animation</strong></div>
+          <figure class="motion-howto-visual"><img src="media/steps/animation-workflow.png" alt="Motion paths, a timed keyframe cycle, and scanner glass moving around a character" width="2172" height="724" loading="lazy" decoding="async"></figure>
+          <ol>
+            <li><b>1</b><span>Pick a motion</span></li>
+            <li><b>2</b><span>Set Start, Cycle, ranges, Loop</span></li>
+            <li><b>3</b><span>Apply Motion</span></li>
+          </ol>
+        </div>
+      </div>
+      <div class="grid">
+      <figure class="tile" data-full="media/motions/classic.webp" data-title="Classic Sweep">
+        <button class="tile-img" type="button" aria-label="Open Classic Sweep full size">
+          <img src="media/motions/classic-thumb.webp" alt="Quick X-Ray Glass motion preset Classic Sweep in Blender" width="600" height="600" loading="lazy" decoding="async">
+          <span class="num">01</span>
+        </button>
+        <figcaption>
+          <h3>Classic Sweep</h3>
+          <ul class="chips"><li>Side to side, ping-pong</li><li>Ease in / ease out</li><li>Loops for the whole timeline</li></ul>
+        </figcaption>
+      </figure>
+      <figure class="tile" data-full="media/motions/inspect.webp" data-title="Center Inspect">
+        <button class="tile-img" type="button" aria-label="Open Center Inspect full size">
+          <img src="media/motions/inspect-thumb.webp" alt="Quick X-Ray Glass motion preset Center Inspect in Blender" width="600" height="600" loading="lazy" decoding="async">
+          <span class="num">02</span>
+        </button>
+        <figcaption>
+          <h3>Center Inspect</h3>
+          <ul class="chips"><li>Entry and hold</li><li>Up · down · up inspection</li><li>Exit and return</li></ul>
+        </figcaption>
+      </figure>
+      <figure class="tile" data-full="media/motions/vertical.webp" data-title="Vertical Scan">
+        <button class="tile-img" type="button" aria-label="Open Vertical Scan full size">
+          <img src="media/motions/vertical-thumb.webp" alt="Quick X-Ray Glass motion preset Vertical Scan in Blender" width="600" height="600" loading="lazy" decoding="async">
+          <span class="num">03</span>
+        </button>
+        <figcaption>
+          <h3>Vertical Scan</h3>
+          <ul class="chips"><li>Vertical only</li><li>Chest ↔ knees</li><li>Pairs with Tall Panel</li></ul>
+        </figcaption>
+      </figure>
+      <figure class="tile" data-full="media/motions/figure8.webp" data-title="Figure Eight">
+        <button class="tile-img" type="button" aria-label="Open Figure Eight full size">
+          <img src="media/motions/figure8-thumb.webp" alt="Quick X-Ray Glass motion preset Figure Eight in Blender" width="600" height="600" loading="lazy" decoding="async">
+          <span class="num">04</span>
+        </button>
+        <figcaption>
+          <h3>Figure Eight</h3>
+          <ul class="chips"><li>Continuous flowing path</li><li>X sine + Z double sine</li><li>Seamless loop</li></ul>
+        </figcaption>
+      </figure>
+      <figure class="tile" data-full="media/motions/step.webp" data-title="Step Scan">
+        <button class="tile-img" type="button" aria-label="Open Step Scan full size">
+          <img src="media/motions/step-thumb.webp" alt="Quick X-Ray Glass motion preset Step Scan in Blender" width="600" height="600" loading="lazy" decoding="async">
+          <span class="num">05</span>
+        </button>
+        <figcaption>
+          <h3>Step Scan</h3>
+          <ul class="chips"><li>Move · pause · move</li><li>Five stops each way</li><li>Mechanical feel</li></ul>
+        </figcaption>
+      </figure>
+      <figure class="tile" data-full="media/motions/reveal.webp" data-title="Slow Reveal">
+        <button class="tile-img" type="button" aria-label="Open Slow Reveal full size">
+          <img src="media/motions/reveal-thumb.webp" alt="Quick X-Ray Glass motion preset Slow Reveal in Blender" width="600" height="600" loading="lazy" decoding="async">
+          <span class="num">06</span>
+        </button>
+        <figcaption>
+          <h3>Slow Reveal</h3>
+          <ul class="chips"><li>Very slow entry</li><li>Long hold in the centre</li><li>Cinematic pacing</li></ul>
+        </figcaption>
+      </figure>
+      <figure class="tile" data-full="media/motions/zigzag.webp" data-title="Zigzag Scan">
+        <button class="tile-img" type="button" aria-label="Open Zigzag Scan full size">
+          <img src="media/motions/zigzag-thumb.webp" alt="Quick X-Ray Glass motion preset Zigzag Scan in Blender" width="600" height="600" loading="lazy" decoding="async">
+          <span class="num">07</span>
+        </button>
+        <figcaption>
+          <h3>Zigzag Scan</h3>
+          <ul class="chips"><li>Row by row</li><li>Three levels</li><li>Full coverage</li></ul>
+        </figcaption>
+      </figure>
+      <figure class="tile" data-full="media/motions/drift.webp" data-title="Floating Drift">
+        <button class="tile-img" type="button" aria-label="Open Floating Drift full size">
+          <img src="media/motions/drift-thumb.webp" alt="Quick X-Ray Glass motion preset Floating Drift in Blender" width="600" height="600" loading="lazy" decoding="async">
+          <span class="num">08</span>
+        </button>
+        <figcaption>
+          <h3>Floating Drift</h3>
+          <ul class="chips"><li>Low-frequency drift</li><li>Subtle tilt</li><li>Never repeats exactly</li></ul>
+        </figcaption>
+      </figure>
+      <figure class="tile" data-full="media/motions/glance.webp" data-title="Quick Glance">
+        <button class="tile-img" type="button" aria-label="Open Quick Glance full size">
+          <img src="media/motions/glance-thumb.webp" alt="Quick X-Ray Glass motion preset Quick Glance in Blender" width="600" height="600" loading="lazy" decoding="async">
+          <span class="num">09</span>
+        </button>
+        <figcaption>
+          <h3>Quick Glance</h3>
+          <ul class="chips"><li>Fast entry</li><li>Overshoot and settle</li><li>Quick exit</li></ul>
+        </figcaption>
+      </figure>
+      <figure class="tile" data-full="media/motions/orbit.webp" data-title="Orbit Scan">
+        <button class="tile-img" type="button" aria-label="Open Orbit Scan full size">
+          <img src="media/motions/orbit-thumb.webp" alt="Quick X-Ray Glass motion preset Orbit Scan in Blender" width="600" height="600" loading="lazy" decoding="async">
+          <span class="num">10</span>
+        </button>
+        <figcaption>
+          <h3>Orbit Scan</h3>
+          <ul class="chips"><li>360° around the model</li><li>Always faces the centre</li><li>Reveal follows the glass</li></ul>
+        </figcaption>
+      </figure>
+      <figure class="tile" data-full="media/motions/pendulum.webp" data-title="Pendulum Swing">
+        <button class="tile-img" type="button" aria-label="Open Pendulum Swing full size">
+          <img src="media/motions/pendulum-thumb.webp" alt="Quick X-Ray Glass motion preset Pendulum Swing in Blender" width="600" height="600" loading="lazy" decoding="async">
+          <span class="num">11</span>
+        </button>
+        <figcaption>
+          <h3>Pendulum Swing</h3>
+          <ul class="chips"><li>Arc path</li><li>Tilts with the swing</li><li>Slow at the ends</li></ul>
+        </figcaption>
+      </figure>
+      <figure class="tile" data-full="media/motions/pulse.webp" data-title="Pulse Scan">
+        <button class="tile-img" type="button" aria-label="Open Pulse Scan full size">
+          <img src="media/motions/pulse-thumb.webp" alt="Quick X-Ray Glass motion preset Pulse Scan in Blender" width="600" height="600" loading="lazy" decoding="async">
+          <span class="num">12</span>
+        </button>
+        <figcaption>
+          <h3>Pulse Scan</h3>
+          <ul class="chips"><li>Depth motion</li><li>Glow pulses</li><li>Heartbeat rhythm</li></ul>
+        </figcaption>
+      </figure>
+      </div>
+      <div class="motion-lab" aria-label="How motion settings control the scanner glass">
+        <div class="motion-stage">
+          <div class="motion-stage-head"><span>Motion preview</span><span>Side range</span></div>
+          <svg class="motion-scene" viewBox="0 0 900 390" role="img" aria-labelledby="motion-diagram-title motion-diagram-desc">
+            <title id="motion-diagram-title">Scanner glass moving across a character</title>
+            <desc id="motion-diagram-desc">The glass travels between two range limits. A timeline below marks the start and one complete cycle.</desc>
+            <defs>
+              <linearGradient id="motionGlassFill" x1="0" x2="1"><stop offset="0" stop-color="#5ac8ff" stop-opacity=".04"/><stop offset=".5" stop-color="#5ac8ff" stop-opacity=".22"/><stop offset="1" stop-color="#5ac8ff" stop-opacity=".04"/></linearGradient>
+              <filter id="motionGlassGlow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="5" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+            </defs>
+            <path d="M150 232H750" fill="none" stroke="#ffbe46" stroke-opacity=".38" stroke-width="1.5" stroke-dasharray="5 8"/>
+            <path d="M150 221v22M750 221v22" fill="none" stroke="#ffbe46" stroke-width="2"/>
+            <circle cx="150" cy="232" r="4" fill="#ffbe46"/><circle cx="750" cy="232" r="4" fill="#ffbe46"/>
+            <g fill="none" stroke="#9aa7b7" stroke-opacity=".75" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="450" cy="54" r="23"/><path d="M438 80v19m24-19v19M450 99l-61 30 28 82m33-112 61 30-28 82M389 129l-35 77m157-77 35 77M417 211l-17 108m83-108 17 108M400 319l-14 16m114-16 14 16"/>
+              <path d="M421 104q29-13 58 0l17 75q-46 17-92 0z" stroke-opacity=".36"/>
+            </g>
+            <path d="M450 36v293" stroke="#fff" stroke-opacity=".08" stroke-dasharray="3 8"/>
+            <g class="motion-glass" filter="url(#motionGlassGlow)">
+              <rect x="344" y="145" width="212" height="92" rx="8" fill="url(#motionGlassFill)" stroke="#5ac8ff" stroke-width="2.5"/>
+              <path d="M350 152h200v78H350z" fill="none" stroke="#5ac8ff" stroke-opacity=".28"/>
+              <path d="M345 190h210" stroke="#8fe0ff" stroke-width="2" stroke-opacity=".72"/>
+              <path d="M355 159v64m190-64v64" stroke="#8fe0ff" stroke-width="1" stroke-opacity=".45"/>
+            </g>
+          </svg>
+          <div class="motion-timeline" aria-label="Timeline from the motion start through one cycle">
+            <span>Start</span><div class="motion-track" aria-hidden="true"><i></i><i></i><i></i><i></i><b></b></div><span>1 cycle</span>
+          </div>
+        </div>
+        <div class="motion-settings">
+          <div class="motion-setting"><b>Start</b><span>Choose the first frame of the motion.</span></div>
+          <div class="motion-setting"><b>Cycle</b><span>More frames per cycle slow the scan.</span></div>
+          <div class="motion-setting"><b>Side / up-down range</b><span>Set how far the glass travels.</span></div>
+        </div>
+        <div class="motion-modes">
+          <div class="motion-mode"><b>Loop</b><span>Repeat with a Cycles modifier.</span></div>
+          <div class="motion-mode"><b>Manual Sweep</b><span>Set endpoints, easing and repeat mode.</span></div>
+          <div class="motion-mode"><b>Your own keys</b><span>Keyframe the glass and Reveal.</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="camera">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Camera aware</span>
+        <h2>Orbit the camera. The scan behaves like real glass.</h2>
+        <p class="lead">The reveal follows the camera. When the glass sits behind the character, the effect disappears from view.</p>
+      </div>
+      <div class="split">
+        <figure><img src="media/orbit-side.webp" alt="Camera orbiting a character with Quick X-Ray Glass, side view" width="576" height="324" loading="lazy"><figcaption>Side view · angled frame</figcaption></figure>
+        <figure><img src="media/orbit-back.webp" alt="Camera behind the character, scanner glass visible behind the body" width="576" height="324" loading="lazy"><figcaption>Rear view · original character</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">FAQ</span>
+        <h2>Before you buy</h2>
+      </div>
+      <details>
+        <summary>Does it work with my own character?</summary>
+        <p>Yes. Select an armature or mesh, then run Setup Character. Adjust roles in Parts.</p>
+      </details>
+      <details>
+        <summary>Does the character need a special rig?</summary>
+        <p>No. It works with Rigify, Auto-Rig Pro, Mixamo, custom rigs and unrigged meshes.</p>
+      </details>
+      <details>
+        <summary>What does the body look like behind the glass?</summary>
+        <p>A stylised hologram with scanlines and rim light. Choose solid, thermal, contour or glitch.</p>
+      </details>
+      <details>
+        <summary>Can I change a preset after applying it?</summary>
+        <p>Yes. Preset settings remain editable and can be keyframed.</p>
+      </details>
+      <details>
+        <summary>Can I animate the glass by hand?</summary>
+        <p>Yes. Use Manual Sweep or keyframe the glass and the Reveal setting directly.</p>
+      </details>
+      <details>
+        <summary>What happens when the camera moves behind the model?</summary>
+        <p>If the glass sits behind the character from the camera’s view, the character appears unchanged.</p>
+      </details>
+      <details>
+        <summary>Which Blender version and render engine do I need?</summary>
+        <p>Blender 4.2 or newer. Install as an extension or legacy add-on. Looks are tuned for Cycles.</p>
+      </details>
+      <details>
+        <summary>Does it change my original materials?</summary>
+        <p>The effect adds a node group. Remove Effect restores the original materials.</p>
+      </details>
+      <details>
+        <summary>I made a scene with version 1.0. Can I use the new presets?</summary>
+        <p>Yes. Press Update Glass or apply any look to rebuild the shaders.</p>
+      </details>
+    </div>
+  </section>
+</main>
+
+
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Preset preview">
+  <button class="close" type="button" aria-label="Close">×</button>
+  <button class="prev" type="button" aria-label="Previous">‹</button>
+  <figure><img id="lbImg" src="" alt=""><figcaption><b id="lbTitle"></b><span id="lbText"></span></figcaption></figure>
+  <button class="next" type="button" aria-label="Next">›</button>
+</div>
+
+<script>
+  const comparisonRange = document.querySelector('.comparison-range');
+  const comparisonImage = comparisonRange.parentElement;
+  const comparisonPlayback = document.querySelector('.comparison-playback');
+  const comparisonPhotos = Array.from(comparisonImage.querySelectorAll('img'));
+  const reducedComparisonMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  const comparisonSweepDuration = 2400;
+  const comparisonDuration = comparisonSweepDuration * 2;
+  let comparisonVisible = false;
+  let comparisonHovered = false;
+  let comparisonManual = false;
+  let comparisonElapsed = 0;
+  let comparisonLastFrame = null;
+  let comparisonFrame = null;
+
+  const updateComparison = () => {
+    comparisonImage.style.setProperty('--split', comparisonRange.value + '%');
+    comparisonRange.setAttribute('aria-valuetext', (100 - comparisonRange.valueAsNumber) + '% X-ray scan visible');
+  };
+
+  const syncComparisonPlayback = () => {
+    const shouldPlay = comparisonVisible && !comparisonHovered && !comparisonManual &&
+      !reducedComparisonMotion.matches && !document.hidden &&
+      comparisonPhotos.every(photo => photo.complete && photo.naturalWidth > 0) &&
+      document.activeElement !== comparisonRange;
+    if (shouldPlay && comparisonFrame === null) {
+      comparisonFrame = requestAnimationFrame(animateComparison);
+    } else if (!shouldPlay && comparisonFrame !== null) {
+      cancelAnimationFrame(comparisonFrame);
+      comparisonFrame = null;
+      comparisonLastFrame = null;
+    }
+  };
+
+  const animateComparison = (now) => {
+    comparisonFrame = null;
+    if (comparisonLastFrame !== null) comparisonElapsed += now - comparisonLastFrame;
+    comparisonLastFrame = now;
+    comparisonElapsed %= comparisonDuration;
+    const progress = comparisonElapsed / comparisonSweepDuration;
+    comparisonRange.valueAsNumber = Math.round(100 * (1 - Math.abs(1 - progress)));
+    updateComparison();
+    syncComparisonPlayback();
+  };
+
+  const setComparisonManual = (manual) => {
+    comparisonManual = manual;
+    comparisonPlayback.textContent = manual ? 'Play' : 'Pause';
+    comparisonPlayback.setAttribute('aria-label', manual ? 'Play automatic comparison' : 'Pause automatic comparison');
+    syncComparisonPlayback();
+  };
+
+  comparisonPlayback.addEventListener('click', () => {
+    setComparisonManual(!comparisonManual);
+  });
+  const storeComparisonPosition = () => {
+    comparisonElapsed = comparisonRange.valueAsNumber / 100 * comparisonSweepDuration;
+    updateComparison();
+  };
+  comparisonRange.addEventListener('input', () => {
+    setComparisonManual(true);
+    storeComparisonPosition();
+  });
+  comparisonRange.addEventListener('focus', syncComparisonPlayback);
+  comparisonRange.addEventListener('blur', () => queueMicrotask(syncComparisonPlayback));
+  for (const photo of comparisonPhotos) photo.addEventListener('load', syncComparisonPlayback);
+  comparisonImage.addEventListener('pointerenter', (event) => {
+    if (event.pointerType === 'touch') return;
+    comparisonHovered = true;
+    syncComparisonPlayback();
+  });
+  comparisonImage.addEventListener('pointerleave', (event) => {
+    if (event.pointerType === 'touch') return;
+    comparisonHovered = false;
+    syncComparisonPlayback();
+  });
+  const moveComparison = (event) => {
+    const bounds = comparisonImage.getBoundingClientRect();
+    comparisonRange.valueAsNumber = Math.round(100 * (event.clientX - bounds.left) / bounds.width);
+    storeComparisonPosition();
+  };
+  comparisonImage.addEventListener('pointerdown', (event) => {
+    if (!event.isPrimary || event.button !== 0) return;
+    event.preventDefault();
+    setComparisonManual(true);
+    comparisonRange.focus({ preventScroll: true });
+    comparisonImage.setPointerCapture(event.pointerId);
+    moveComparison(event);
+  });
+  comparisonImage.addEventListener('pointermove', (event) => {
+    if (comparisonImage.hasPointerCapture(event.pointerId)) moveComparison(event);
+  });
+  comparisonImage.classList.add('is-interactive');
+  for (const control of comparisonImage.querySelectorAll('[hidden]')) control.hidden = false;
+  updateComparison();
+  const comparisonObserver = new IntersectionObserver(([entry]) => {
+    comparisonVisible = entry.intersectionRatio >= 0.35;
+    syncComparisonPlayback();
+  }, { threshold: 0.35 });
+  comparisonObserver.observe(comparisonImage);
+  const updateComparisonMotion = () => {
+    comparisonPlayback.hidden = reducedComparisonMotion.matches;
+    syncComparisonPlayback();
+  };
+  updateComparisonMotion();
+  reducedComparisonMotion.addEventListener('change', updateComparisonMotion);
+  document.addEventListener('visibilitychange', syncComparisonPlayback);
+
+  // video: show a placeholder if the file is not uploaded yet
+  (function () {
+    var box = document.getElementById('videoBox');
+    var v = box.querySelector('video');
+    var s = v && v.querySelector('source');
+    function fail() { box.classList.add('no-video'); if (v) v.style.visibility = 'hidden'; }
+    if (s) s.addEventListener('error', fail);
+    if (v) v.addEventListener('error', fail);
+  })();
+
+  // lightbox for all galleries
+  (function () {
+    var tiles = Array.prototype.slice.call(document.querySelectorAll('.tile'));
+    var lb = document.getElementById('lb'), img = document.getElementById('lbImg');
+    var title = document.getElementById('lbTitle'), text = document.getElementById('lbText');
+    var group = [], index = 0;
+    function show(i) {
+      index = (i + group.length) % group.length;
+      var t = group[index];
+      img.src = t.dataset.full; img.alt = t.dataset.title;
+      title.textContent = t.dataset.title;
+      text.textContent = Array.from(t.querySelectorAll('.chips li'), item => item.textContent).join(' · ');
+    }
+    tiles.forEach(function (t) {
+      t.querySelector('.tile-img').addEventListener('click', function () {
+        group = Array.prototype.slice.call(t.parentNode.querySelectorAll('.tile'));
+        show(group.indexOf(t)); lb.classList.add('open'); document.body.style.overflow = 'hidden';
+      });
+    });
+    function close() { lb.classList.remove('open'); document.body.style.overflow = ''; }
+    lb.querySelector('.close').onclick = close;
+    lb.querySelector('.prev').onclick = function () { show(index - 1); };
+    lb.querySelector('.next').onclick = function () { show(index + 1); };
+    lb.addEventListener('click', function (e) { if (e.target === lb) close(); });
+    document.addEventListener('keydown', function (e) {
+      if (!lb.classList.contains('open')) return;
+      if (e.key === 'Escape') close();
+      if (e.key === 'ArrowLeft') show(index - 1);
+      if (e.key === 'ArrowRight') show(index + 1);
+    });
+  })();
+</script>
+</body>
+</html>
