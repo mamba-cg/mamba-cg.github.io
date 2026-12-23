@@ -1,0 +1,18 @@
+﻿nav.collection-nav {
+  box-sizing: border-box;
+  width: min(100% - 32px, 1248px);
+  margin: clamp(32px, 5vw, 72px) auto 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 20px;
+  padding: 12px 20px;
+  background: #111e2c;
+  border-radius: 12px;
+  font: 600 15px/1.5 "Segoe UI", system-ui, sans-serif;
+}
+nav.collection-nav a { display: inline-flex; align-items: center; min-height: 44px; color: #f3f5f5; text-decoration: none; }
+nav.collection-nav a:first-child { margin-right: auto; font-size: 19px; }
+nav.collection-nav a:last-child { color: #ffc077; }
+nav.collection-nav a:hover { text-decoration: underline; }
+nav.collection-nav a:focus-visible { outline: 2px solid #ffc077; outline-offset: 3px; }
