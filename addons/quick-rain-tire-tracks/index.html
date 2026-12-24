@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Quick Rain & Tire Tracks – Wet Road Toolkit for Car Renders | Blender add-on | MambaCG</title>
+  <meta name="description" content="Blender add-on for car renders: one-click rain with 12 rain types, splashes and ripples, wet car paint and road, and animated tire tracks with 8 tire presets. Blender 4.5+.">
+  <meta name="keywords" content="Blender rain add-on, Blender tire tracks, wet road Blender, car render Blender, rain splash Blender, wet car paint, tyre marks, geometry nodes rain, MambaCG">
+  <link rel="canonical" href="https://mamba-cg.github.io/addons/quick-rain-tire-tracks/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#0b0e13">
+  <meta property="og:type" content="product">
+  <meta property="og:site_name" content="MambaCG">
+  <meta property="og:title" content="Quick Rain & Tire Tracks for Blender">
+  <meta property="og:description" content="Blender add-on for car renders: one-click rain with 12 rain types, splashes and ripples, wet car paint and road, and animated tire tracks with 8 tire presets. Blender 4.5+.">
+  <meta property="og:url" content="https://mamba-cg.github.io/addons/quick-rain-tire-tracks/">
+  <meta property="og:image" content="https://mamba-cg.github.io/addons/quick-rain-tire-tracks/media/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Quick Rain & Tire Tracks for Blender">
+  <meta name="twitter:description" content="Blender add-on for car renders: one-click rain with 12 rain types, splashes and ripples, wet car paint and road, and animated tire tracks with 8 tire presets. Blender 4.5+.">
+  <meta name="twitter:image" content="https://mamba-cg.github.io/addons/quick-rain-tire-tracks/media/og-image.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="media/hero.webp">
+  <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Quick Rain & Tire Tracks", "alternateName": "Quick Rain & Tire Tracks – Wet Road Toolkit for Car Renders", "applicationCategory": "MultimediaApplication", "applicationSubCategory": "Blender add-on", "operatingSystem": "Windows, macOS, Linux", "softwareRequirements": "Blender 4.5 or newer", "softwareVersion": "1.5.1", "url": "https://mamba-cg.github.io/addons/quick-rain-tire-tracks/", "image": "https://mamba-cg.github.io/addons/quick-rain-tire-tracks/media/og-image.jpg", "description": "Blender add-on for car renders: one-click rain with 12 rain types, splashes and ripples, wet car paint and road, and animated tire tracks with 8 tire presets. Blender 4.5+.", "author": {"@type": "Organization", "name": "MambaCG", "url": "https://mamba-cg.github.io/"}}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Which Blender version do I need?", "acceptedAnswer": {"@type": "Answer", "text": "Blender 4.5 LTS or newer. Install the zip as an extension (drag and drop) or as a legacy add-on."}}, {"@type": "Question", "name": "Cycles or EEVEE?", "acceptedAnswer": {"@type": "Answer", "text": "The look is tuned for Cycles. Rain, wet surfaces and tracks also work in EEVEE."}}, {"@type": "Question", "name": "Does the rain hit my objects?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Drops stop on the selected objects, splash into tiny droplets and leave ripples on the ground."}}, {"@type": "Question", "name": "Can I use only the tire tracks?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Tracks and wet surfaces work without a rain cloud."}}, {"@type": "Question", "name": "Do my materials stay intact?", "acceptedAnswer": {"@type": "Answer", "text": "Wet surfaces are added as a node group in front of your material output, and Remove Wet takes them off again."}}, {"@type": "Question", "name": "I made scenes with an older version. What now?", "acceptedAnswer": {"@type": "Answer", "text": "Select the cloud and press Update Rain Look. Your settings are kept."}}]}]</script>
+  <style>
+:root { --bg:#0b0e13; --bg2:#11151c; --card:#151a22; --line:rgba(255,255,255,.08); --text:#e9edf3; --muted:#a3adbb; --dim:#6f7a8a;
+  --cyan:#5ac8ff; --mint:#78ebbe; --radius:18px; --max:1180px; }
+* { box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body { margin:0; background:var(--bg); color:var(--text); font:17px/1.65 Inter, system-ui, -apple-system, "Segoe UI", sans-serif; -webkit-font-smoothing:antialiased; }
+img { max-width:100%; height:auto; display:block; }
+a { color:var(--cyan); }
+.wrap { max-width:var(--max); margin:0 auto; padding:0 24px; }
+.eyebrow { display:inline-block; font-size:13px; font-weight:600; letter-spacing:.16em; text-transform:uppercase; color:var(--cyan); }
+h1, h2, h3 { line-height:1.15; margin:0; letter-spacing:-.02em; }
+h2 { font-size:clamp(30px,4vw,46px); font-weight:800; }
+h3 { font-size:20px; font-weight:700; }
+p { margin:0; }
+.lead { color:var(--muted); font-size:19px; max-width:760px; }
+section { padding:88px 0; border-top:1px solid var(--line); }
+.section-head { display:grid; gap:14px; margin-bottom:40px; }
+.btn { display:inline-flex; align-items:center; gap:10px; padding:15px 26px; border-radius:999px; font-weight:700; font-size:16px; text-decoration:none; transition:transform .15s, box-shadow .15s, background .15s; }
+.btn-primary { background:linear-gradient(135deg,#5ac8ff,#3d8bff); color:#06101c; box-shadow:0 10px 30px rgba(90,200,255,.28); }
+.btn-primary:hover { transform:translateY(-2px); box-shadow:0 14px 38px rgba(90,200,255,.4); }
+.btn-ghost { border:1px solid rgba(255,255,255,.22); color:var(--text); }
+.btn-ghost:hover { background:rgba(255,255,255,.06); }
+header.top { position:sticky; top:0; z-index:50; background:rgba(11,14,19,.82); backdrop-filter:blur(12px); border-bottom:1px solid var(--line); }
+header.top .wrap { display:flex; align-items:center; gap:28px; height:64px; }
+.brand { font-weight:800; color:var(--text); text-decoration:none; letter-spacing:-.01em; }
+.brand span { color:var(--cyan); }
+nav.links { display:flex; gap:22px; margin-left:auto; }
+nav.links a { color:var(--muted); text-decoration:none; font-size:15px; font-weight:500; }
+nav.links a:hover { color:var(--text); }
+header.top .btn { padding:10px 18px; font-size:14px; }
+@media (max-width:860px) { nav.links { display:none; } header.top .btn { margin-left:auto; } }
+.hero { position:relative; padding:64px 0 40px; border-top:0; overflow:hidden; }
+.hero::before { content:""; position:absolute; inset:-20% -10% auto; height:620px; background:radial-gradient(closest-side, rgba(90,200,255,.16), transparent); pointer-events:none; }
+.hero-grid { display:grid; grid-template-columns:1fr 1.1fr; gap:52px; align-items:center; position:relative; }
+.hero h1 { font-size:clamp(38px,5.2vw,62px); font-weight:800; margin:18px 0 22px; }
+.hero h1 em { font-style:normal; background:linear-gradient(90deg,var(--cyan),#9b8cff); -webkit-background-clip:text; background-clip:text; color:transparent; }
+.cta-row { display:flex; flex-wrap:wrap; gap:14px; margin-top:30px; }
+.facts { display:flex; flex-wrap:wrap; gap:10px; margin:26px 0 0; padding:0; list-style:none; }
+.facts li { font-size:14px; background:var(--bg2); border:1px solid var(--line); border-radius:999px; padding:7px 14px; color:var(--muted); }
+.facts b { color:var(--text); margin-right:5px; }
+.hero-img { border-radius:22px; overflow:hidden; border:1px solid var(--line); box-shadow:0 30px 80px rgba(0,0,0,.55); }
+@media (max-width:920px) { .hero-grid { grid-template-columns:1fr; } }
+.cards { display:grid; grid-template-columns:repeat(4,1fr); gap:18px; }
+.cards.three { grid-template-columns:repeat(3,1fr); }
+.card { background:var(--card); border:1px solid var(--line); border-radius:var(--radius); overflow:hidden; }
+.card img { aspect-ratio:16/9; object-fit:cover; width:100%; }
+.card .c { padding:20px 22px 24px; }
+.card h3 { margin-bottom:8px; }
+.card p { color:var(--muted); font-size:15px; line-height:1.55; }
+@media (max-width:1000px) { .cards { grid-template-columns:repeat(2,1fr); } .cards.three { grid-template-columns:1fr; } }
+@media (max-width:560px) { .cards { grid-template-columns:1fr; } }
+.tiles { display:grid; grid-template-columns:repeat(6,1fr); gap:12px; }
+.tiles.three { grid-template-columns:repeat(2,minmax(0,1fr)); gap:24px; }
+.tiles.four { grid-template-columns:repeat(4,1fr); }
+.tile { margin:0; background:var(--card); border:1px solid var(--line); border-radius:14px; overflow:hidden; }
+.tile img { aspect-ratio:1; object-fit:cover; width:100%; }
+.tile figcaption { padding:9px 12px; font-size:14px; font-weight:600; }
+@media (max-width:900px) { .tiles { grid-template-columns:repeat(3,1fr); } .tiles.four { grid-template-columns:repeat(2,1fr); } }
+@media (max-width:700px) { .tiles.three { grid-template-columns:1fr; } }
+.video-card { display:flex; flex-direction:column; }
+.video-card video { display:block; width:100%; aspect-ratio:16/9; object-fit:cover; background:#080a0e; }
+.video-card .c { flex:1; padding:24px 26px 28px; }
+.video-card h3 { font-size:24px; margin-bottom:10px; }
+.video-card p { font-size:17px; line-height:1.55; }
+.steps { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; counter-reset:s; margin:0; padding:0; list-style:none; }
+.steps li { background:var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:24px; counter-increment:s; }
+.steps li::before { content:counter(s,decimal-leading-zero); display:block; color:var(--cyan); font-weight:800; font-size:14px; letter-spacing:.14em; margin-bottom:10px; }
+.steps h3 { margin-bottom:8px; }
+.steps p { color:var(--muted); font-size:15px; }
+.steps code { background:rgba(255,255,255,.07); padding:2px 7px; border-radius:6px; font-size:14px; color:var(--text); }
+@media (max-width:860px) { .steps { grid-template-columns:1fr; } }
+.split { display:grid; grid-template-columns:1.1fr 1fr; gap:44px; align-items:center; }
+.split img { border-radius:var(--radius); border:1px solid var(--line); }
+.split ul { margin:20px 0 0; padding-left:20px; color:var(--muted); }
+.split li { margin:6px 0; }
+.split li b { color:var(--text); }
+@media (max-width:900px) { .split { grid-template-columns:1fr; } }
+details { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:16px 20px; margin-bottom:10px; }
+summary { cursor:pointer; font-weight:700; }
+details p { color:var(--muted); margin-top:10px; font-size:16px; }
+.final { text-align:center; }
+.final .lead { margin:16px auto 0; }
+.final .cta-row { justify-content:center; }
+footer { padding:36px 0; color:var(--dim); font-size:14px; border-top:1px solid var(--line); }
+footer .wrap { display:flex; flex-wrap:wrap; justify-content:space-between; gap:12px; }
+footer a { color:var(--muted); text-decoration:none; }
+</style>
+</head>
+<body>
+<main>
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">Blender add-on · Wet road toolkit</span>
+        <h1>Rain, wet roads and tire tracks. <em>One panel.</em></h1>
+        <p class="lead">Select your car and road, press <b>Add Rain</b>. Drops hit the paint, splash on the asphalt and the wheels leave wet tracks behind.</p>
+
+        <ul class="facts">
+          <li><b>4.5+</b>Blender</li><li><b>12</b>rain types</li><li><b>8</b>tire presets</li><li><b>1</b>click setup</li>
+        </ul>
+      </div>
+      <div class="hero-img"><img src="media/hero.webp" alt="Car on a wet road in heavy rain with tire tracks, rendered in Blender with Quick Rain & Tire Tracks" width="1500" height="1000" fetchpriority="high"></div>
+    </div>
+  </section>
+  <section id="inside">
+    <div class="wrap">
+      <div class="section-head"><span class="eyebrow">What's inside</span><h2>Everything a rainy car shot needs</h2></div>
+      <div class="cards">
+        <article class="card"><img src="media/heavy-rain.webp" alt="Rain streaks over a car on a wet road in Blender" width="640" height="360" loading="lazy"><div class="c"><h3>Real rain</h3><p>Thin motion-blurred streaks that read in fog and against the sky. Wind, density and drop size per preset.</p></div></article>
+        <article class="card"><img src="media/storm.webp" alt="Rain splashes and ripples on wet asphalt in Blender" width="640" height="360" loading="lazy"><div class="c"><h3>Splashes &amp; ripples</h3><p>Drops stop on your objects, burst into droplets and ripple across the ground. Nothing lands inside the car.</p></div></article>
+        <article class="card"><img src="media/wet-car-heavy-rain.webp" alt="Wet car paint with water droplets in Blender" width="640" height="360" loading="lazy"><div class="c"><h3>Wet surfaces</h3><p>Road, Vehicle and Ground wet types: water film, puddles and beaded droplets on the paint.</p></div></article>
+        <article class="card"><img src="media/tracks.webp" alt="Wet tire tracks behind a car in Blender" width="640" height="360" loading="lazy"><div class="c"><h3>Tire tracks</h3><p>Pick the wheels, choose a tread and get animated wet tracks that follow the car and fade out.</p></div></article>
+      </div>
+    </div>
+  </section>
+  <section id="showcase">
+    <div class="wrap">
+      <div class="section-head"><span class="eyebrow">Showcase</span><h2>Cycles &amp; Eevee renders</h2><p class="lead">See the wet road, rain and tire tracks in both Blender render engines.</p></div>
+      <div class="tiles three">
+        <article class="card video-card">
+          <video controls autoplay loop muted playsinline preload="metadata" poster="media/cycles-poster.jpg" aria-label="Cycles render of wet tire tracks">
+            <source src="media/cycles.mp4" type="video/mp4">
+            Your browser does not support HTML video. <a href="media/cycles.mp4">Download the Cycles render</a>.
+          </video>
+          <div class="c"><h3>Cycles Render</h3><p>High-quality paths and reflections in Cycles.</p></div>
+        </article>
+        <article class="card video-card">
+          <video controls autoplay loop muted playsinline preload="metadata" poster="media/eevee-poster.jpg" aria-label="Eevee render of wet tire tracks">
+            <source src="media/eevee.mp4" type="video/mp4">
+            Your browser does not support HTML video. <a href="media/eevee.mp4">Download the Eevee render</a>.
+          </video>
+          <div class="c"><h3>Eevee Render</h3><p>Fast and real-time feedback in Eevee.</p></div>
+        </article>
+      </div>
+    </div>
+  </section>
+  <section id="rain">
+    <div class="wrap">
+      <div class="section-head"><span class="eyebrow">12 presets</span><h2>From drizzle to hurricane</h2><p class="lead">Every preset stays editable: density, wind, drop length, thickness, brightness and splash size.</p></div>
+      <div class="tiles">
+        <figure class="tile"><img src="media/rain/drizzle.webp" alt="Drizzle in Blender, Quick Rain & Tire Tracks" width="384" height="384" loading="lazy" decoding="async"><figcaption>Drizzle</figcaption></figure>
+        <figure class="tile"><img src="media/rain/mist.webp" alt="Misty Rain in Blender, Quick Rain & Tire Tracks" width="384" height="384" loading="lazy" decoding="async"><figcaption>Misty Rain</figcaption></figure>
+        <figure class="tile"><img src="media/rain/light.webp" alt="Light Rain in Blender, Quick Rain & Tire Tracks" width="384" height="384" loading="lazy" decoding="async"><figcaption>Light Rain</figcaption></figure>
+        <figure class="tile"><img src="media/rain/moderate.webp" alt="Moderate Rain in Blender, Quick Rain & Tire Tracks" width="384" height="384" loading="lazy" decoding="async"><figcaption>Moderate Rain</figcaption></figure>
+        <figure class="tile"><img src="media/rain/summer.webp" alt="Summer Shower in Blender, Quick Rain & Tire Tracks" width="384" height="384" loading="lazy" decoding="async"><figcaption>Summer Shower</figcaption></figure>
+        <figure class="tile"><img src="media/rain/heavy.webp" alt="Heavy Rain in Blender, Quick Rain & Tire Tracks" width="384" height="384" loading="lazy" decoding="async"><figcaption>Heavy Rain</figcaption></figure>
+        <figure class="tile"><img src="media/rain/downpour.webp" alt="Downpour in Blender, Quick Rain & Tire Tracks" width="384" height="384" loading="lazy" decoding="async"><figcaption>Downpour</figcaption></figure>
+        <figure class="tile"><img src="media/rain/monsoon.webp" alt="Monsoon in Blender, Quick Rain & Tire Tracks" width="384" height="384" loading="lazy" decoding="async"><figcaption>Monsoon</figcaption></figure>
+        <figure class="tile"><img src="media/rain/windy.webp" alt="Windy Rain in Blender, Quick Rain & Tire Tracks" width="384" height="384" loading="lazy" decoding="async"><figcaption>Windy Rain</figcaption></figure>
+        <figure class="tile"><img src="media/rain/storm.webp" alt="Storm in Blender, Quick Rain & Tire Tracks" width="384" height="384" loading="lazy" decoding="async"><figcaption>Storm</figcaption></figure>
+        <figure class="tile"><img src="media/rain/hurricane.webp" alt="Hurricane in Blender, Quick Rain & Tire Tracks" width="384" height="384" loading="lazy" decoding="async"><figcaption>Hurricane</figcaption></figure>
+        <figure class="tile"><img src="media/rain/cinematic.webp" alt="Cinematic Rain in Blender, Quick Rain & Tire Tracks" width="384" height="384" loading="lazy" decoding="async"><figcaption>Cinematic Rain</figcaption></figure>
+      </div>
+    </div>
+  </section>
+  <section id="tires">
+    <div class="wrap">
+      <div class="section-head"><span class="eyebrow">8 tire presets</span><h2>Tracks with the right tread</h2><p class="lead">Street, sport, slick, rain, winter, all-terrain, mud and truck patterns. Change the tire at any frame.</p></div>
+      <div class="tiles four">
+        <figure class="tile"><img src="media/tires/street.webp" alt="Street Touring in Blender, Quick Rain & Tire Tracks" width="384" height="384" loading="lazy" decoding="async"><figcaption>Street Touring</figcaption></figure>
+        <figure class="tile"><img src="media/tires/sport.webp" alt="Sport in Blender, Quick Rain & Tire Tracks" width="384" height="384" loading="lazy" decoding="async"><figcaption>Sport</figcaption></figure>
+        <figure class="tile"><img src="media/tires/slick.webp" alt="Racing Slick in Blender, Quick Rain & Tire Tracks" width="384" height="384" loading="lazy" decoding="async"><figcaption>Racing Slick</figcaption></figure>
+        <figure class="tile"><img src="media/tires/rain.webp" alt="Rain Tire in Blender, Quick Rain & Tire Tracks" width="384" height="384" loading="lazy" decoding="async"><figcaption>Rain Tire</figcaption></figure>
+        <figure class="tile"><img src="media/tires/winter.webp" alt="Winter in Blender, Quick Rain & Tire Tracks" width="384" height="384" loading="lazy" decoding="async"><figcaption>Winter</figcaption></figure>
+        <figure class="tile"><img src="media/tires/all_terrain.webp" alt="All-Terrain in Blender, Quick Rain & Tire Tracks" width="384" height="384" loading="lazy" decoding="async"><figcaption>All-Terrain</figcaption></figure>
+        <figure class="tile"><img src="media/tires/mud.webp" alt="Mud Terrain in Blender, Quick Rain & Tire Tracks" width="384" height="384" loading="lazy" decoding="async"><figcaption>Mud Terrain</figcaption></figure>
+        <figure class="tile"><img src="media/tires/truck.webp" alt="Truck in Blender, Quick Rain & Tire Tracks" width="384" height="384" loading="lazy" decoding="async"><figcaption>Truck</figcaption></figure>
+      </div>
+    </div>
+  </section>
+  <section id="how">
+    <div class="wrap">
+      <div class="section-head"><span class="eyebrow">How it works</span><h2>Three clicks to a rainy shot</h2></div>
+      <ol class="steps">
+        <li><h3>Add Rain</h3><p>Select the car and road, pick a rain type and press <code>Add Rain</code>. A cloud appears above them.</p></li>
+        <li><h3>Make it wet</h3><p>Select what should look wet, pick Road, Vehicle or Ground and press <code>Make Selected Wet</code>.</p></li>
+        <li><h3>Add tracks</h3><p>Select the wheels, choose a tire, press <code>Add Wheel Tracks</code> and <code>Bake Tracks</code>. Render.</p></li>
+      </ol>
+    </div>
+  </section>
+  <section id="faq">
+    <div class="wrap">
+      <div class="section-head"><span class="eyebrow">FAQ</span><h2>Questions</h2></div>
+      <details><summary>Which Blender version do I need?</summary><p>Blender 4.5 LTS or newer. Install the zip as an extension (drag and drop) or as a legacy add-on.</p></details>
+      <details><summary>Cycles or EEVEE?</summary><p>The look is tuned for Cycles. Rain, wet surfaces and tracks also work in EEVEE.</p></details>
+      <details><summary>Does the rain hit my objects?</summary><p>Yes. Drops stop on the selected objects, splash into tiny droplets and leave ripples on the ground.</p></details>
+      <details><summary>Can I use only the tire tracks?</summary><p>Yes. Tracks and wet surfaces work without a rain cloud.</p></details>
+      <details><summary>Do my materials stay intact?</summary><p>Wet surfaces are added as a node group in front of your material output, and Remove Wet takes them off again.</p></details>
+      <details><summary>I made scenes with an older version. What now?</summary><p>Select the cloud and press Update Rain Look. Your settings are kept.</p></details>
+    </div>
+  </section>
+  <section class="final">
+    <div class="wrap">
+      <h2>Make it rain on your next car render</h2>
+      <p class="lead">Quick Rain & Tire Tracks – Wet Road Toolkit for Car Renders. Blender 4.5+, Cycles and EEVEE.</p>
+    </div>
+  </section>
+</main>
+</body>
+</html>
