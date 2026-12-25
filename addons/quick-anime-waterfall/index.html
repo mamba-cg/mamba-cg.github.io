@@ -11,13 +11,15 @@
 <body id="top">
 <main>
   <section class="hero" aria-labelledby="name">
+    <div class="hero-copy">
+      <h1 id="name">Quick Anime Waterfall</h1>
+      <p>Add an animated waterfall to your Blender scene in one click.</p>
+      <div class="action"><a href="#presets">Explore 30 presets ↓</a><span>Blender 5.0+ · Geometry Nodes</span></div>
+    </div>
     <div class="hero-film">
       <video width="640" height="640" playsinline muted loop preload="metadata" poster="assets/spiral_falls.webp" src="assets/spiral_falls.mp4" aria-label="Three turquoise streams twist into a pool in Spiral Falls"></video>
       <button class="toggle" hidden type="button" aria-label="Play Spiral Falls">Play</button>
     </div>
-    <h1 id="name">Quick Anime Waterfall</h1>
-    <p>Add an animated waterfall to your Blender scene in one click.</p>
-    <div class="action"><span>Blender 5.0+</span><a href="#presets">Explore 30 presets ↓</a><span>Geometry Nodes</span></div>
   </section>
 
   <section class="gallery pad" id="presets">
@@ -35,9 +37,7 @@
           <p id="look">Petal Drift · Sakura Pink</p>
         </div>
         <div class="pager"><button type="button" id="prev" aria-label="Previous preset">←</button><span id="position">18 / 30</span><button type="button" id="next" aria-label="Next preset">→</button></div>
-      </div>
-    </div>
-    <div class="strip" aria-label="Waterfall thumbnails"><button type="button" class="plate" data-key="hero_plunge" data-movie="1"
+        <div class="strip" aria-label="Waterfall thumbnails"><button type="button" class="plate" data-key="hero_plunge" data-movie="1"
         data-title="Hero Plunge" data-summary="Plunge fall with crest foam, diorama pool, splashes, foam, mist and rainbow" data-look="Sunlit Curve · Clear Teal"
         aria-pressed="false" aria-label="Hero Plunge, animated">
         <img src="assets/hero_plunge.webp" width="120" height="120" alt="" loading="lazy">
@@ -187,6 +187,8 @@
         aria-pressed="false" aria-label="Chibi Splash">
         <img src="assets/chibi_splash.webp" width="120" height="120" alt="" loading="lazy">
         <span>Chibi Splash</span></button></div>
+      </div>
+    </div>
     <noscript>Open the individual preview files in the assets folder to view them full size.</noscript>
   </section>
   <section class="looks pad" id="styles">
@@ -247,17 +249,26 @@
     </div>
     <div class="panel"><img width="1280" height="920" loading="lazy" src="assets/ui.png" alt="Blender's Quick Waterfall sidebar with Sakura Dream selected"></div>
   </section>
-  <section id="setup" class="setup pad">
-    <div>
-      <h2>Installation</h2>
-      <ol>
-        <li>Choose one ZIP for Blender 5.0 or later. Use the Extension package for Blender’s extension manager or Legacy for a classic add-on installation.</li>
-        <li>Go to <strong>Edit → Preferences → Add-ons</strong>. Open the menu at the top right, choose <strong>Install from Disk</strong> and select the ZIP. Enable Quick Anime Waterfall.</li>
-        <li>In the 3D Viewport, press <strong>N</strong>, open <strong>Quick Waterfall</strong>, pick a preset and click <strong>Add Waterfall</strong>. It appears at the 3D cursor.</li>
-        <li>Switch to Material Preview or Rendered and press the spacebar. After changing cameras, use <strong>Render → Sync Camera</strong> to face the particles toward the active camera.</li>
-      </ol>
+  <section id="setup" class="setup pad" aria-labelledby="setup-title">
+    <div class="intro">
+      <h2 id="setup-title">Installation</h2>
+      <p>For Blender <strong>5.0+</strong>, choose one ZIP. Use <strong>Extension</strong> for Blender’s extension manager or <strong>Legacy</strong> for a classic add-on installation.</p>
     </div>
-    <div class="menu"><img src="assets/menu.png" loading="lazy" width="1280" height="920" alt="The preset picker in Blender with waterfall previews and names"></div>
+    <ol class="setup-steps" role="list">
+      <li><h3>Install from Disk</h3><p>Open <strong>Edit → Preferences → Add-ons</strong>. From the top-right menu, choose <strong>Install from Disk</strong>, select your ZIP and enable Quick Anime Waterfall.</p></li>
+      <li><h3>Add a waterfall</h3><p>In the 3D Viewport, press <kbd>N</kbd> and open <strong>Quick Waterfall</strong>. Pick a preset and click <strong>Add Waterfall</strong> to place it at the 3D cursor.</p></li>
+      <li><h3>Preview the animation</h3><p>Switch to <strong>Material Preview</strong> or <strong>Rendered</strong>, then press <kbd>Space</kbd> to play the timeline.</p></li>
+    </ol>
+    <div class="setup-preview">
+      <figure>
+        <div class="menu"><img src="assets/menu.png" loading="lazy" width="1280" height="920" alt="The Quick Waterfall preset picker in Blender with Sakura Dream selected"></div>
+        <figcaption>Preset picker in Blender</figcaption>
+      </figure>
+      <aside class="setup-camera">
+        <h3>After changing cameras</h3>
+        <p>Choose <strong>Render → Sync Camera</strong> in the Quick Waterfall sidebar to turn the particles toward the active camera.</p>
+      </aside>
+    </div>
   </section>
 </main>
 

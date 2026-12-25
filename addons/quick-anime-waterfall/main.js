@@ -102,5 +102,5 @@ const entrance = new IntersectionObserver(entries => {
     entrance.unobserve(entry.target);
   }
 });
-document.querySelectorAll('.intro, .print, .notes, .panel, .guide-copy, .menu, .setup > div, .studio, .textures figure, .cover, .palette-tip')
+document.querySelectorAll('.intro, .print, .notes, .panel, .guide-copy, .menu, .setup > div, .textures figure, .palette-tip')
   .forEach(element => entrance.observe(element));
