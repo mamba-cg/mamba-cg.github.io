@@ -1,0 +1,176 @@
+@font-face {
+  font-family: Cabinet;
+  src: url("assets/cabinet-400.woff2") format("woff2");
+  font-display: swap;
+}
+@font-face {
+  font-family: Cabinet;
+  src: url("assets/cabinet-500.woff2") format("woff2");
+  font-weight: 500;
+  font-display: swap;
+}
+@font-face {
+  font-family: Cabinet;
+  src: url("assets/cabinet-800.woff2") format("woff2");
+  font-weight: 800;
+  font-display: swap;
+}
+:root {
+  --night: #101f31;
+  --deep: #091726;
+  --paper: #f3f5ec;
+  --petal: #ffb6a1;
+  --aqua: #96ede0;
+  --edge: clamp(18px, 2.4vw, 32px);
+  --space: clamp(72px, 10vw, 165px);
+  --body: clamp(1.0625rem, 1rem + .24vw, 1.2rem);
+  --lead: clamp(1.28rem, 2.1vw, 2rem);
+  --head: clamp(2.75rem, 6.6vw, 8rem);
+  --title: 8.3vw;
+}
+* { box-sizing: border-box }
+body, h1, h2, h3, figure, p { margin: 0 }
+body { color: var(--paper); background: var(--night); font: 500 var(--body)/1.48 Cabinet, sans-serif }
+a, button { color: inherit; text-decoration: none }
+button, summary { cursor: pointer; font: inherit }
+button { border: 0; background: none; padding: 0 }
+:focus-visible { outline: 3px solid currentColor; outline-offset: 3px }
+img, video { display: block; width: 100%; height: auto }
+[hidden] { display: none !important }
+h1, h2, h3, .brand, .studio { font-weight: 800; letter-spacing: -.042em; line-height: .96 }
+h1 { font-size: var(--title) }
+h2 { font-size: var(--head) }
+h3 { font-size: clamp(2.3rem, 4vw, 5rem) }
+strong { font-weight: 800 }
+header, footer div, nav, .action, .pager, .intro { display: flex; align-items: center }
+header, footer div, .intro { justify-content: space-between }
+header { padding: 0 var(--edge); height: 76px }
+nav { gap: clamp(1.4rem, 3.2vw, 4rem) }
+.brand { font-size: var(--lead) }
+header a:hover, footer div a:hover, .toggle:hover { text-decoration: underline; text-underline-offset: .26em }
+.hero {
+  min-height: calc(100svh - 76px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 0 var(--edge) 6vh;
+}
+.hero-film { position: relative; width: min(41vw, 48svh, 720px); margin-bottom: 1.5vh }
+.hero p { font-size: var(--lead); margin: 1.7vh 0 3.3vh; line-height: 1.25 }
+.action { gap: 38px }
+.action span { width: 150px; text-align: left }
+.action span:first-child { text-align: right }
+.action a { background: var(--petal); color: var(--deep); font-weight: 800; padding: .92em 1.8em }
+.action a:hover { background: var(--aqua) }
+.toggle { position: absolute; right: 0; bottom: 0; min-height: 44px; padding: .35em .6em; color: var(--paper); background: var(--night) }
+.hero-film .toggle { right: -10%; color: var(--aqua) }
+.hero-film video { clip-path: ellipse(42% 49%) }
+.cover figcaption { margin: 14px var(--edge) 0 }
+.pad { padding: var(--space) var(--edge) }
+.intro { gap: 4vw; align-items: flex-end; margin-bottom: clamp(32px, 4vw, 72px) }
+.intro p { width: min(43%, 490px) }
+.spread {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  align-items: center;
+  gap: 8vw;
+  max-width: 1330px;
+  margin: 0 auto 4vw;
+}
+.print { position: relative; background: var(--night); transform: rotate(-3deg); margin: 3% 6%; outline: 8px solid var(--paper) }
+.print video { position: absolute; inset: 0 }
+.notes p { max-width: 32ch; margin-top: 16px; font-size: var(--lead); line-height: 1.3 }
+.notes #look { color: var(--aqua); font-size: var(--body) }
+.pager { gap: 1em; margin-top: 36px }
+.pager button { background: var(--paper); color: var(--deep); width: 54px; height: 54px; font-size: var(--lead) }
+.pager button:hover { background: var(--petal) }
+.strip {
+  display: grid;
+  grid-template-columns: repeat(7,minmax(0,1fr));
+  gap: 12px;
+  padding: 14px 6px 25px;
+  touch-action: pan-y;
+}
+.plate { position: relative; text-align: left; align-self: flex-start; line-height: 1.15; overflow-wrap: anywhere }
+.plate img { margin-bottom: 10px }
+.plate[aria-pressed=true] img { outline: 4px solid var(--petal) }
+.plate[aria-pressed=true], .plate:hover { color: var(--petal) }
+.plate[data-movie="1"]::after { content: '▷'; position: absolute; top: 0; right: 4px; color: var(--petal) }
+.looks { color: var(--deep); background: var(--paper) }
+.textures { display: grid; grid-template-columns: repeat(8,1fr); gap: 28px 8px }
+.textures figcaption { margin-top: .5em; line-height: 1.12 }
+.palette-tip { margin-top: 56px; max-width: 46ch; font-size: var(--lead) }
+details { margin-top: 22px; background: var(--aqua); padding: 20px var(--edge) }
+summary { font-size: var(--lead); font-weight: 800 }
+.colors { display: grid; grid-template-columns: repeat(5,1fr); gap: 24px; padding: 25px 0 }
+.swatch { display: flex; gap: 0; margin-bottom: 6px }
+.swatch i { height: 44px; flex: 1 }
+.guide, .setup { display: grid; grid-template-columns: 1.1fr 1fr; gap: 7vw; align-items: center }
+.guide { max-width: 1380px; margin: auto }
+.guide-copy p { margin-top: 1.15em; max-width: 45ch }
+.guide-copy p, li { font-weight: 400 }
+.panel { width: min(100%, 410px); margin: auto; aspect-ratio: 406/705; overflow: hidden }
+.panel img { width: 315.27%; transform: translate(-50%,-12.5%) }
+.setup { background: var(--deep); grid-template-columns: 1fr 1.3fr; gap: 4vw }
+ol { padding-left: 1.2em; max-width: 48ch; margin: 32px 0 0 }
+li { padding-left: 8px; margin-top: 1em }
+li::marker { color: var(--petal); font-weight: 800 }
+.menu { overflow: hidden; aspect-ratio: 1172/540 }
+.menu img { width: 109.22%; transform: translate(-7.4%,-40%) }
+footer { background: var(--petal); color: var(--deep); padding: 28px var(--edge) }
+.studio { display: block; font-size: 15.5vw; margin: .64em 0 .4em }
+.studio:hover { color: var(--night); transform: translateX(1vw) }
+@media (max-width: 960px) {
+  .strip { grid-template-columns: repeat(5,minmax(0,1fr)) }
+  .hero-film { width: min(62vw, 45svh) }
+  .textures { grid-template-columns: repeat(6,1fr) }
+  .guide { gap: 4vw }
+  .setup { grid-template-columns: 1fr }
+  .setup ol { columns: 2; column-gap: 48px; max-width: none }
+  li { break-inside: avoid }
+  .colors { grid-template-columns: repeat(4,1fr) }
+}
+@media (max-width: 680px) {
+  :root { --title: min(15vw, 12svh) }
+  header { height: 66px }
+  nav { gap: 15px }
+  .shop { display: none }
+  .hero { min-height: calc(94svh - 66px); padding: 2svh var(--edge) 6svh }
+  .hero-film { width: min(76vw, 38svh); margin-bottom: 3svh }
+  .hero-film .toggle { right: -9% }
+  .hero p { max-width: 29ch; margin: 18px 0 26px }
+  .action { display: grid; width: 100%; gap: 14px; grid-template-columns: 1fr 1fr }
+  .action span, .action span:first-child { width: auto; text-align: center }
+  .action a { grid-column: 1/-1; grid-row: 1 }
+  .cover img { height: 58svh; object-fit: cover; object-position: 54% center }
+  .intro { display: block }
+  .intro p { width: auto; margin-top: 20px }
+  .spread, .guide { grid-template-columns: 1fr; gap: 32px }
+  .print { margin: 3% auto; width: min(84%, 38svh) }
+  .notes { position: relative }
+  .notes p { font-size: var(--body); margin: 10px 0 0 }
+  .pager { margin-top: 20px; justify-content: space-between }
+  .strip { grid-template-columns: repeat(3,minmax(0,1fr)) }
+  .textures { grid-template-columns: repeat(4,1fr); gap: 20px 6px }
+  .colors { grid-template-columns: repeat(2,1fr) }
+  .setup ol { columns: 1 }
+  footer div { flex-wrap: wrap; gap: 8px 20px }
+  .studio { margin: 1em 0 }
+}
+@media (max-width: 460px) {
+  .textures { grid-template-columns: repeat(3,1fr) }
+  .textures figcaption { overflow-wrap: anywhere }
+}
+@media (prefers-reduced-motion:no-preference) {
+  html { scroll-behavior: smooth }
+  .hero-film, h1, .hero p, .action { animation: arrive .8s both }
+  h1 { animation-delay: .08s }
+  .hero p { animation-delay: .16s }
+  .action { animation-delay: .24s }
+  .enter { animation: arrive .72s both }
+  .plate img, .studio, .action a, .pager button { transition: transform .24s, background-color .24s }
+  .plate:hover img { transform: translateY(-5px) }
+  @keyframes arrive { from { opacity: 0; translate: 0 16px } to { opacity: 1; translate: 0 } }
+}

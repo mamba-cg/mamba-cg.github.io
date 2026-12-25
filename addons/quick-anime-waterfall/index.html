@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Quick Anime Waterfall · Blender add-on by MambaCG</title>
+  <meta name="description" content="Browse 30 animated waterfall presets for Blender 5.0 and up. Shape streams with curves, mix 24 water styles with 20 palettes and add petals, foam or fireflies.">
+  <link rel="stylesheet" href="main.css">
+  <script defer src="main.js"></script>
+</head>
+<body id="top">
+<main>
+  <section class="hero" aria-labelledby="name">
+    <div class="hero-film">
+      <video width="640" height="640" playsinline muted loop preload="metadata" poster="assets/spiral_falls.webp" src="assets/spiral_falls.mp4" aria-label="Three turquoise streams twist into a pool in Spiral Falls"></video>
+      <button class="toggle" hidden type="button" aria-label="Play Spiral Falls">Play</button>
+    </div>
+    <h1 id="name">Quick Anime Waterfall</h1>
+    <p>Add an animated waterfall to your Blender scene in one click.</p>
+    <div class="action"><span>Blender 5.0+</span><a href="#presets">Explore 30 presets ↓</a><span>Geometry Nodes</span></div>
+  </section>
+
+  <section class="gallery pad" id="presets">
+    <div class="intro"><h2>30 waterfalls</h2><p>Choose a thumbnail to see the preset with its original water style and palette. Six include motion previews.</p></div>
+    <div class="spread">
+      <div class="print">
+        <img id="still" width="768" height="768" src="assets/sakura_dream.webp" alt="Sakura Dream" loading="lazy">
+        <video id="motion" width="640" height="640" playsinline loop muted preload="none" poster="assets/sakura_dream.webp" src="assets/sakura_dream.mp4" aria-label="Sakura Dream animation"></video>
+        <button class="toggle" hidden type="button" aria-label="Play Sakura Dream">Play</button>
+      </div>
+      <div class="notes">
+        <div aria-live="polite">
+          <h3 id="title">Sakura Dream</h3>
+          <p id="description">A pink fan under a shower of petals</p>
+          <p id="look">Petal Drift · Sakura Pink</p>
+        </div>
+        <div class="pager"><button type="button" id="prev" aria-label="Previous preset">←</button><span id="position">18 / 30</span><button type="button" id="next" aria-label="Next preset">→</button></div>
+      </div>
+    </div>
+    <div class="strip" aria-label="Waterfall thumbnails"><button type="button" class="plate" data-key="hero_plunge" data-movie="1"
+        data-title="Hero Plunge" data-summary="Plunge fall with crest foam, diorama pool, splashes, foam, mist and rainbow" data-look="Sunlit Curve · Clear Teal"
+        aria-pressed="false" aria-label="Hero Plunge, animated">
+        <img src="assets/hero_plunge.webp" width="120" height="120" alt="" loading="lazy">
+        <span>Hero Plunge</span></button>
+<button type="button" class="plate" data-key="mossy_horsetail" data-movie="0"
+        data-title="Mossy Horsetail" data-summary="Narrow water hugging a steep slope, long slow streaks" data-look="Quiet Pool · Forest Jade"
+        aria-pressed="false" aria-label="Mossy Horsetail">
+        <img src="assets/mossy_horsetail.webp" width="120" height="120" alt="" loading="lazy">
+        <span>Mossy Horsetail</span></button>
+<button type="button" class="plate" data-key="grand_curtain" data-movie="0"
+        data-title="Grand Curtain" data-summary="Very wide, heavy cataract with a wall of mist and a large rainbow" data-look="Cliff Curtain · Deep Blue"
+        aria-pressed="false" aria-label="Grand Curtain">
+        <img src="assets/grand_curtain.webp" width="120" height="120" alt="" loading="lazy">
+        <span>Grand Curtain</span></button>
+<button type="button" class="plate" data-key="twin_ribbons" data-movie="0"
+        data-title="Twin Ribbons" data-summary="Separate ribbon streams from one lip" data-look="Sakura Ribbons · Clear Teal"
+        aria-pressed="false" aria-label="Twin Ribbons">
+        <img src="assets/twin_ribbons.webp" width="120" height="120" alt="" loading="lazy">
+        <span>Twin Ribbons</span></button>
+<button type="button" class="plate" data-key="stair_cascade" data-movie="0"
+        data-title="Stair Cascade" data-summary="Three short drops, each into its own small pool" data-look="TV Cel · Clear Teal"
+        aria-pressed="false" aria-label="Stair Cascade">
+        <img src="assets/stair_cascade.webp" width="120" height="120" alt="" loading="lazy">
+        <span>Stair Cascade</span></button>
+<button type="button" class="plate" data-key="silk_fan" data-movie="0"
+        data-title="Silk Fan" data-summary="Narrow at the lip, wide at the base, thin and glassy" data-look="Pink Utopia · Morning Mist"
+        aria-pressed="false" aria-label="Silk Fan">
+        <img src="assets/silk_fan.webp" width="120" height="120" alt="" loading="lazy">
+        <span>Silk Fan</span></button>
+<button type="button" class="plate" data-key="mist_veil" data-movie="0"
+        data-title="Mist Veil" data-summary="Tall, thin and see-through, dissolves into mist" data-look="90s Cel · Morning Mist"
+        aria-pressed="false" aria-label="Mist Veil">
+        <img src="assets/mist_veil.webp" width="120" height="120" alt="" loading="lazy">
+        <span>Mist Veil</span></button>
+<button type="button" class="plate" data-key="hidden_grotto" data-movie="0"
+        data-title="Hidden Grotto" data-summary="Narrow chute into a wide round pool with strong ripples" data-look="Emerald Tiers · Moonlit Night"
+        aria-pressed="false" aria-label="Hidden Grotto">
+        <img src="assets/hidden_grotto.webp" width="120" height="120" alt="" loading="lazy">
+        <span>Hidden Grotto</span></button>
+<button type="button" class="plate" data-key="sky_island" data-movie="0"
+        data-title="Sky Island Fall" data-summary="Water pours off a floating island edge and fades into clouds" data-look="Sunset Glow · Sunset Glow"
+        aria-pressed="false" aria-label="Sky Island Fall">
+        <img src="assets/sky_island.webp" width="120" height="120" alt="" loading="lazy">
+        <span>Sky Island Fall</span></button>
+<button type="button" class="plate" data-key="bamboo_spring" data-movie="0"
+        data-title="Bamboo Spring" data-summary="A short, quiet garden spout" data-look="Bamboo Silk · Bamboo"
+        aria-pressed="false" aria-label="Bamboo Spring">
+        <img src="assets/bamboo_spring.webp" width="120" height="120" alt="" loading="lazy">
+        <span>Bamboo Spring</span></button>
+<button type="button" class="plate" data-key="mountain_torrent" data-movie="0"
+        data-title="Mountain Torrent" data-summary="A fast chute with a heavy spray crown" data-look="Whitewater · Alpine"
+        aria-pressed="false" aria-label="Mountain Torrent">
+        <img src="assets/mountain_torrent.webp" width="120" height="120" alt="" loading="lazy">
+        <span>Mountain Torrent</span></button>
+<button type="button" class="plate" data-key="five_sisters" data-movie="0"
+        data-title="Five Sisters" data-summary="Five separate falls of unequal height" data-look="Bamboo Silk · Cloud Nine"
+        aria-pressed="false" aria-label="Five Sisters">
+        <img src="assets/five_sisters.webp" width="120" height="120" alt="" loading="lazy">
+        <span>Five Sisters</span></button>
+<button type="button" class="plate" data-key="silver_thread" data-movie="0"
+        data-title="Silver Thread" data-summary="A filament of silver in a crosswind" data-look="Moon Gauze · Silver"
+        aria-pressed="false" aria-label="Silver Thread">
+        <img src="assets/silver_thread.webp" width="120" height="120" alt="" loading="lazy">
+        <span>Silver Thread</span></button>
+<button type="button" class="plate" data-key="forest_cascade" data-movie="0"
+        data-title="Forest Cascade" data-summary="Five uneven terraces with shallow pools" data-look="Sunlit Curve · Forest Jade"
+        aria-pressed="false" aria-label="Forest Cascade">
+        <img src="assets/forest_cascade.webp" width="120" height="120" alt="" loading="lazy">
+        <span>Forest Cascade</span></button>
+<button type="button" class="plate" data-key="broken_curtain" data-movie="0"
+        data-title="Broken Curtain" data-summary="A wide shelf with torn edges and open gaps" data-look="Fracture · Alpine"
+        aria-pressed="false" aria-label="Broken Curtain">
+        <img src="assets/broken_curtain.webp" width="120" height="120" alt="" loading="lazy">
+        <span>Broken Curtain</span></button>
+<button type="button" class="plate" data-key="arch_falls" data-movie="0"
+        data-title="Arch Falls" data-summary="A long airborne arc with a narrow landing" data-look="Sunlit Curve · Ice Prism"
+        aria-pressed="false" aria-label="Arch Falls">
+        <img src="assets/arch_falls.webp" width="120" height="120" alt="" loading="lazy">
+        <span>Arch Falls</span></button>
+<button type="button" class="plate" data-key="dragon_tail" data-movie="0"
+        data-title="Dragon Tail" data-summary="A winding, editable mountain stream" data-look="Emerald Tiers · Dragon Jade"
+        aria-pressed="false" aria-label="Dragon Tail">
+        <img src="assets/dragon_tail.webp" width="120" height="120" alt="" loading="lazy">
+        <span>Dragon Tail</span></button>
+<button type="button" class="plate" data-key="sakura_dream" data-movie="1"
+        data-title="Sakura Dream" data-summary="A pink fan under a shower of petals" data-look="Petal Drift · Sakura Pink"
+        aria-pressed="true" aria-label="Sakura Dream, animated">
+        <img src="assets/sakura_dream.webp" width="120" height="120" alt="" loading="lazy">
+        <span>Sakura Dream</span></button>
+<button type="button" class="plate" data-key="spirit_falls" data-movie="0"
+        data-title="Spirit Falls" data-summary="Mint flames and rising fireflies" data-look="Spirit Flame · Spirit Mint"
+        aria-pressed="false" aria-label="Spirit Falls">
+        <img src="assets/spirit_falls.webp" width="120" height="120" alt="" loading="lazy">
+        <span>Spirit Falls</span></button>
+<button type="button" class="plate" data-key="celestial_river" data-movie="0"
+        data-title="Celestial River" data-summary="Floating constellations over a cosmic river" data-look="Stardust · Cosmos"
+        aria-pressed="false" aria-label="Celestial River">
+        <img src="assets/celestial_river.webp" width="120" height="120" alt="" loading="lazy">
+        <span>Celestial River</span></button>
+<button type="button" class="plate" data-key="crystal_cascade" data-movie="0"
+        data-title="Crystal Cascade" data-summary="Faceted translucent steps with sharp glints" data-look="Prism · Ice Prism"
+        aria-pressed="false" aria-label="Crystal Cascade">
+        <img src="assets/crystal_cascade.webp" width="120" height="120" alt="" loading="lazy">
+        <span>Crystal Cascade</span></button>
+<button type="button" class="plate" data-key="reverse_waterfall" data-movie="1"
+        data-title="Reverse Waterfall" data-summary="An upward stream with ascending droplets" data-look="Spirit Flame · Orchid"
+        aria-pressed="false" aria-label="Reverse Waterfall, animated">
+        <img src="assets/reverse_waterfall.webp" width="120" height="120" alt="" loading="lazy">
+        <span>Reverse Waterfall</span></button>
+<button type="button" class="plate" data-key="spiral_falls" data-movie="1"
+        data-title="Spiral Falls" data-summary="Three ribbons winding around a hollow core" data-look="Bamboo Silk · Spirit Mint"
+        aria-pressed="false" aria-label="Spiral Falls, animated">
+        <img src="assets/spiral_falls.webp" width="120" height="120" alt="" loading="lazy">
+        <span>Spiral Falls</span></button>
+<button type="button" class="plate" data-key="floating_islands" data-movie="1"
+        data-title="Floating Islands" data-summary="Three suspended rocky pools linked by falls" data-look="Pink Utopia · Cloud Nine"
+        aria-pressed="false" aria-label="Floating Islands, animated">
+        <img src="assets/floating_islands.webp" width="120" height="120" alt="" loading="lazy">
+        <span>Floating Islands</span></button>
+<button type="button" class="plate" data-key="moonlight_veil" data-movie="0"
+        data-title="Moonlight Veil" data-summary="Gauzy moonlight over concentric ripples" data-look="Moon Gauze · Moonlit Night"
+        aria-pressed="false" aria-label="Moonlight Veil">
+        <img src="assets/moonlight_veil.webp" width="120" height="120" alt="" loading="lazy">
+        <span>Moonlight Veil</span></button>
+<button type="button" class="plate" data-key="manga_ink" data-movie="0"
+        data-title="Manga Ink" data-summary="Black ink, halftone and scratchy speed lines" data-look="Ink Screen · India Ink"
+        aria-pressed="false" aria-label="Manga Ink">
+        <img src="assets/manga_ink.webp" width="120" height="120" alt="" loading="lazy">
+        <span>Manga Ink</span></button>
+<button type="button" class="plate" data-key="retro_anime" data-movie="1"
+        data-title="Retro Anime" data-summary="Hand-painted motion held at eight frames per second" data-look="90s Cel · Clear Teal"
+        aria-pressed="false" aria-label="Retro Anime, animated">
+        <img src="assets/retro_anime.webp" width="120" height="120" alt="" loading="lazy">
+        <span>Retro Anime</span></button>
+<button type="button" class="plate" data-key="watercolor_dream" data-movie="0"
+        data-title="Watercolor Dream" data-summary="A softly eroded peach wash" data-look="Gouache · Peach Wash"
+        aria-pressed="false" aria-label="Watercolor Dream">
+        <img src="assets/watercolor_dream.webp" width="120" height="120" alt="" loading="lazy">
+        <span>Watercolor Dream</span></button>
+<button type="button" class="plate" data-key="cyber_neon" data-movie="0"
+        data-title="Cyber Neon" data-summary="Glitch blocks and stepped electric streaks" data-look="Glitch · Neon"
+        aria-pressed="false" aria-label="Cyber Neon">
+        <img src="assets/cyber_neon.webp" width="120" height="120" alt="" loading="lazy">
+        <span>Cyber Neon</span></button>
+<button type="button" class="plate" data-key="chibi_splash" data-movie="0"
+        data-title="Chibi Splash" data-summary="A tiny, bouncy fall with giant soap bubbles" data-look="Bubble Pop · Soda"
+        aria-pressed="false" aria-label="Chibi Splash">
+        <img src="assets/chibi_splash.webp" width="120" height="120" alt="" loading="lazy">
+        <span>Chibi Splash</span></button></div>
+    <noscript>Open the individual preview files in the assets folder to view them full size.</noscript>
+  </section>
+  <section class="looks pad" id="styles">
+    <div class="intro"><h2>Water styles</h2><p>Each of these 24 renders uses the same sheet of water. Apply a style to change the streaks, gaps and highlights across every stream.</p></div>
+    <div class="textures"><figure><img src="assets/style_cliff_curtain.png" width="320" height="320" alt="Dense parallel streams with fine streaks" loading="lazy"><figcaption>Cliff Curtain</figcaption></figure>
+<figure><img src="assets/style_quiet_pool.png" width="320" height="320" alt="Single soft sheet, bright centre" loading="lazy"><figcaption>Quiet Pool</figcaption></figure>
+<figure><img src="assets/style_sunlit_curve.png" width="320" height="320" alt="Painterly brush streaks" loading="lazy"><figcaption>Sunlit Curve</figcaption></figure>
+<figure><img src="assets/style_emerald_tiers.png" width="320" height="320" alt="Bold bands with spray, turquoise-to-emerald colour sheet" loading="lazy"><figcaption>Emerald Tiers</figcaption></figure>
+<figure><img src="assets/style_five_streams.png" width="320" height="320" alt="Five separate streams" loading="lazy"><figcaption>Five Streams</figcaption></figure>
+<figure><img src="assets/style_tv_cel.png" width="320" height="320" alt="Flat cel sheet with hard white dashes" loading="lazy"><figcaption>TV Cel</figcaption></figure>
+<figure><img src="assets/style_sakura_ribbons.png" width="320" height="320" alt="Three thin ribbons" loading="lazy"><figcaption>Sakura Ribbons</figcaption></figure>
+<figure><img src="assets/style_cel_90s.png" width="320" height="320" alt="Hand-painted cel with wavy foam bands" loading="lazy"><figcaption>90s Cel</figcaption></figure>
+<figure><img src="assets/style_neon_drip.png" width="320" height="320" alt="Glowing drips, cyan and yellow colour sheet" loading="lazy"><figcaption>Neon Drip</figcaption></figure>
+<figure><img src="assets/style_pink_utopia.png" width="320" height="320" alt="Soft glowing core, hazy edges" loading="lazy"><figcaption>Pink Utopia</figcaption></figure>
+<figure><img src="assets/style_brush_sketch.png" width="320" height="320" alt="Loose dry-brush strokes" loading="lazy"><figcaption>Brush Sketch</figcaption></figure>
+<figure><img src="assets/style_sunset_glow.png" width="320" height="320" alt="Thin sparkling streams, gold-to-blue colour sheet" loading="lazy"><figcaption>Sunset Glow</figcaption></figure>
+<figure><img src="assets/style_bamboo_silk.png" width="320" height="320" alt="Fine silk threads with long tapered glints" loading="lazy"><figcaption>Bamboo Silk</figcaption></figure>
+<figure><img src="assets/style_whitewater.png" width="320" height="320" alt="Dense broken foam and churning white caps" loading="lazy"><figcaption>Whitewater</figcaption></figure>
+<figure><img src="assets/style_fracture.png" width="320" height="320" alt="Interrupted columns divided by deep fissures" loading="lazy"><figcaption>Fracture</figcaption></figure>
+<figure><img src="assets/style_petal_drift.png" width="320" height="320" alt="Soft ripples and drifting petal marks" loading="lazy"><figcaption>Petal Drift</figcaption></figure>
+<figure><img src="assets/style_spirit_flame.png" width="320" height="320" alt="Flame-shaped cores with luminous edges" loading="lazy"><figcaption>Spirit Flame</figcaption></figure>
+<figure><img src="assets/style_stardust.png" width="320" height="320" alt="Tiny stars and constellations on dark water" loading="lazy"><figcaption>Stardust</figcaption></figure>
+<figure><img src="assets/style_prism.png" width="320" height="320" alt="Angular facets and hard refracted bands" loading="lazy"><figcaption>Prism</figcaption></figure>
+<figure><img src="assets/style_moon_gauze.png" width="320" height="320" alt="Flowing translucent veils with fine silver filaments" loading="lazy"><figcaption>Moon Gauze</figcaption></figure>
+<figure><img src="assets/style_ink_screen.png" width="320" height="320" alt="Raked brush strokes and manga halftone" loading="lazy"><figcaption>Ink Screen</figcaption></figure>
+<figure><img src="assets/style_gouache.png" width="320" height="320" alt="Granulated washes with a bleeding edge" loading="lazy"><figcaption>Gouache</figcaption></figure>
+<figure><img src="assets/style_glitch.png" width="320" height="320" alt="Staggered digital blocks and scan lines" loading="lazy"><figcaption>Glitch</figcaption></figure>
+<figure><img src="assets/style_bubble_pop.png" width="320" height="320" alt="Oversized cartoon bubbles and scalloped bands" loading="lazy"><figcaption>Bubble Pop</figcaption></figure></div>
+    <p class="palette-tip">In <strong>Style &amp; Palette</strong>, choose <strong>Apply Palette</strong> to recolor the water, pool and foam together.</p>
+    <details open><summary>20 color palettes</summary><div class="colors"><div><span class="swatch"><i style="background-color:#1F7F7A"></i><i style="background-color:#3FBFB0"></i><i style="background-color:#8FF0E0"></i><i style="background-color:#F4FFFC"></i></span>Clear Teal</div>
+<div><span class="swatch"><i style="background-color:#1A4E8C"></i><i style="background-color:#3C8DDB"></i><i style="background-color:#9ED4FF"></i><i style="background-color:#FFFFFF"></i></span>Deep Blue</div>
+<div><span class="swatch"><i style="background-color:#1E5E4A"></i><i style="background-color:#3E9B74"></i><i style="background-color:#9EDDB5"></i><i style="background-color:#F2FFF6"></i></span>Forest Jade</div>
+<div><span class="swatch"><i style="background-color:#5A8FB8"></i><i style="background-color:#9CC8E6"></i><i style="background-color:#D3EEFF"></i><i style="background-color:#FFFFFF"></i></span>Morning Mist</div>
+<div><span class="swatch"><i style="background-color:#6B3A6E"></i><i style="background-color:#E2797A"></i><i style="background-color:#FFC48C"></i><i style="background-color:#FFF6E8"></i></span>Sunset Glow</div>
+<div><span class="swatch"><i style="background-color:#0F2440"></i><i style="background-color:#2A5C8F"></i><i style="background-color:#7FC4F0"></i><i style="background-color:#E8F6FF"></i></span>Moonlit Night</div>
+<div><span class="swatch"><i style="background-color:#B0487A"></i><i style="background-color:#E68AB4"></i><i style="background-color:#FFC6DE"></i><i style="background-color:#FFF4F8"></i></span>Sakura Pink</div>
+<div><span class="swatch"><i style="background-color:#3A0F5C"></i><i style="background-color:#00B8D9"></i><i style="background-color:#5CF2FF"></i><i style="background-color:#FFF35C"></i></span>Neon</div>
+<div><span class="swatch"><i style="background-color:#133C39"></i><i style="background-color:#378D65"></i><i style="background-color:#A6DD89"></i><i style="background-color:#FEFACF"></i></span>Bamboo</div>
+<div><span class="swatch"><i style="background-color:#143363"></i><i style="background-color:#2673AA"></i><i style="background-color:#6AE9F6"></i><i style="background-color:#F3FCFF"></i></span>Alpine</div>
+<div><span class="swatch"><i style="background-color:#343D61"></i><i style="background-color:#657C9B"></i><i style="background-color:#B5CCE1"></i><i style="background-color:#FDFAFF"></i></span>Silver</div>
+<div><span class="swatch"><i style="background-color:#123558"></i><i style="background-color:#087979"></i><i style="background-color:#50E4B7"></i><i style="background-color:#FDFFA4"></i></span>Dragon Jade</div>
+<div><span class="swatch"><i style="background-color:#07344B"></i><i style="background-color:#009A91"></i><i style="background-color:#51FFD1"></i><i style="background-color:#E1FFF4"></i></span>Spirit Mint</div>
+<div><span class="swatch"><i style="background-color:#21134F"></i><i style="background-color:#5644B6"></i><i style="background-color:#D782FF"></i><i style="background-color:#FFE7A3"></i></span>Cosmos</div>
+<div><span class="swatch"><i style="background-color:#38518E"></i><i style="background-color:#7F97EE"></i><i style="background-color:#85EDFF"></i><i style="background-color:#FFFFFF"></i></span>Ice Prism</div>
+<div><span class="swatch"><i style="background-color:#4C2259"></i><i style="background-color:#C24193"></i><i style="background-color:#FF96BC"></i><i style="background-color:#FFF2AB"></i></span>Orchid</div>
+<div><span class="swatch"><i style="background-color:#35589C"></i><i style="background-color:#58BAD6"></i><i style="background-color:#A1EDE3"></i><i style="background-color:#FFF7CE"></i></span>Cloud Nine</div>
+<div><span class="swatch"><i style="background-color:#090A10"></i><i style="background-color:#333540"></i><i style="background-color:#BDC2CA"></i><i style="background-color:#FFFFFF"></i></span>India Ink</div>
+<div><span class="swatch"><i style="background-color:#674F88"></i><i style="background-color:#C785AF"></i><i style="background-color:#FFC9AB"></i><i style="background-color:#FFFBDB"></i></span>Peach Wash</div>
+<div><span class="swatch"><i style="background-color:#235285"></i><i style="background-color:#13BCDC"></i><i style="background-color:#85F8FF"></i><i style="background-color:#FFFDEC"></i></span>Soda</div></div></details>
+  </section>
+  <section id="workflow" class="guide pad">
+    <div class="guide-copy">
+      <h2>Shape the flow</h2>
+      <p>In <strong>Layers</strong>, select a stream, add a second one or extend the cascade with <strong>Add Tier</strong>.</p>
+      <p>Open <strong>Fall Sheet</strong> and choose <strong>Create Flow Path</strong>. Move the Bézier points in Edit Mode. Keep the final point over the pool.</p>
+      <p>Set <strong>Step FPS</strong> to 8 for held drawings or 0 for smooth motion. A negative <strong>Flow Speed</strong> sends the streaks uphill.</p>
+      <p>Use <strong>Magic Particles → Particle Style</strong> to switch between petals, bubbles, stars, fireflies and sparkles.</p>
+    </div>
+    <div class="panel"><img width="1280" height="920" loading="lazy" src="assets/ui.png" alt="Blender's Quick Waterfall sidebar with Sakura Dream selected"></div>
+  </section>
+  <section id="setup" class="setup pad">
+    <div>
+      <h2>Installation</h2>
+      <ol>
+        <li>Choose one ZIP for Blender 5.0 or later. Use the Extension package for Blender’s extension manager or Legacy for a classic add-on installation.</li>
+        <li>Go to <strong>Edit → Preferences → Add-ons</strong>. Open the menu at the top right, choose <strong>Install from Disk</strong> and select the ZIP. Enable Quick Anime Waterfall.</li>
+        <li>In the 3D Viewport, press <strong>N</strong>, open <strong>Quick Waterfall</strong>, pick a preset and click <strong>Add Waterfall</strong>. It appears at the 3D cursor.</li>
+        <li>Switch to Material Preview or Rendered and press the spacebar. After changing cameras, use <strong>Render → Sync Camera</strong> to face the particles toward the active camera.</li>
+      </ol>
+    </div>
+    <div class="menu"><img src="assets/menu.png" loading="lazy" width="1280" height="920" alt="The preset picker in Blender with waterfall previews and names"></div>
+  </section>
+</main>
+
+</body>
+</html>
