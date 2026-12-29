@@ -3,7 +3,7 @@ const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const watcher = new IntersectionObserver(list => list.forEach(e => {
   if (e.isIntersecting && !calm) e.target.play().catch(() => {}); else e.target.pause();
 }), { threshold: .35 });
-document.querySelectorAll('video').forEach(video => {
+document.querySelectorAll('video:not(.film)').forEach(video => {
   if (calm) { video.autoplay = false; video.controls = true; }
   watcher.observe(video);
 });
