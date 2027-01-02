@@ -109,6 +109,8 @@ header .btn{min-height:44px;font-size:21px;padding:2px 24px 4px}
 .news{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:44px;margin-top:48px}.news .lit{padding:26px 26px 20px}
 .news ul,.base ul{list-style:none;margin:16px 0 0;padding:0}.news li{color:var(--mute);line-height:1.4;border-top:1px solid #33416a;padding:11px 0;font-size:16.5px}.news li strong{display:block;color:var(--ink);font-weight:600}
 .base{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.2fr);gap:14px 44px;margin-top:56px;padding-top:30px;border-top:1px solid #33416a}.base ul{margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 36px}.base li{padding-left:26px;position:relative;line-height:1.4}.base li::before{content:"";position:absolute;left:0;top:.5em;width:13px;height:7px;border:solid #7d9bff;border-width:0 0 3px 3px;transform:rotate(-45deg)}.base p{color:var(--mute)}.next{margin-top:40px}
+.reel figcaption+p{color:var(--mute);margin-top:6px}
+.both{margin-top:64px}.both table{width:100%;border-collapse:collapse}.both th,.both td{padding:13px 10px;border-top:1px solid #33416a;text-align:center;font-weight:600;width:19%}.both th:first-child{text-align:left;padding-left:0;width:auto}.both tbody th{font-weight:400}.both thead th{border:0;font:italic 800 clamp(21px,2.2vw,30px)/1 BC,sans-serif}.both .no{color:var(--mute);font-weight:400}
 .facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(36px,6vw,88px)}
 ol{margin:26px 0 0;padding:0;list-style:none;counter-reset:n}ol li{counter-increment:n;display:grid;grid-template-columns:52px 1fr;padding:13px 0;border-top:1px solid var(--line)}
 ol li::before{content:counter(n);font:italic 800 34px/1 BC,sans-serif;color:#7d9bff}
@@ -134,8 +136,6 @@ footer{padding:30px 0 44px;color:var(--mute);font-size:15px}footer .wrap{display
 @media(max-width:480px){.keys{gap:6px}.key{padding:8px 7px;font-size:13.5px}.key b{font-size:23px}.acts{gap:9px 10px}.acts li{font-size:15px;gap:8px}.acts b{min-width:50px;font-size:14px;padding:5px 4px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.fast{display:none}}
 </style></head><body>
-
-
 
 <main id="top">
 <section class="hero">
@@ -197,7 +197,16 @@ footer{padding:30px 0 44px;color:var(--mute);font-size:15px}footer .wrap{display
   <div class="lit"><h3>In the take</h3><ul><li><strong>Rewind</strong>Hold the button to go back, let go and drive that corner again.</li><li><strong>Drive On from Frame</strong>Keep the good beginning and drive the rest again. The speed carries over, and the old take stays.</li><li><strong>Slow motion and boost</strong>Both come and go smoothly.</li><li><strong>Tyre marks and smoke</strong>One press adds them where the tyres slide. They show in the viewport and in the render.</li></ul></div>
  </div>
  <div class="base"><h3>Already in the box</h3><ul><li>Any model direction, and different wheel sizes front and back</li><li>Calipers steer with the wheel and do not spin</li><li>Bodies made of many parts, with no need to join them</li><li>Takes of any length, and older takes are kept</li><li>Hills, ramps and bridges made of many objects</li><li>Trucks with six or more wheels, and motorcycles that lean</li><li>Plain keyframes and drivers, so the render matches the viewport</li><li>The rig survives the move to another file</li></ul></div>
- <div class="base next"><h3>On our list for later</h3><p>These are plans and not part of version 1.4: reversing and drifting on a route, trailers, one-button export to Unreal Engine, and suspension arms and springs that move.</p></div>
+</div></section>
+
+<section id="pro"><div class="wrap"><h2>Quick Driver Pro</h2><p class="lead">Everything in Quick Driver, and four tools for bigger scenes and game projects. You need only one of the two versions.</p>
+ <div class="reel">
+  <figure><div class="lit"><img src="img/pro_park.webp" width="1400" height="636" loading="lazy" alt="Purple car backing into a parking space along a curve, with the Manoeuvres panel open"></div><figcaption>Park, stop and drift on a route</figcaption><p>Back into a gap, wait, change the speed or slide through a bend. Ready-made routes give you a start.</p></figure>
+  <figure><div class="lit"><img src="img/pro_trailer.webp" width="1400" height="636" loading="lazy" alt="Purple car pulling a white box trailer through a bend, with the Trailer panel open"></div><figcaption>Hitch a trailer</figcaption><p>It gets a rig of its own, cuts the corners and folds when you back up too far.</p></figure>
+  <figure><div class="lit"><img src="img/pro_parts.webp" width="1400" height="636" loading="lazy" alt="See-through car body with springs, arms and axle visible, and the Suspension Parts panel open"></div><figcaption>Springs and arms that move</figcaption><p>Springs, dampers, arms, tie rods and axles follow the wheels. They have to be separate parts of your model.</p></figure>
+  <figure><div class="lit"><img src="img/pro_unreal.webp" width="1400" height="636" loading="lazy" alt="Car with the bones of its rig visible, and the Unreal Engine panel open"></div><figcaption>Export to Unreal</figcaption><p>The vehicle as a skeletal mesh and its takes as animations, in FBX files. It faces X and uses centimetres.</p></figure>
+ </div>
+ <div class="both"><table><thead><tr><th scope="col">What you get</th><th scope="col">Quick Driver</th><th scope="col">Pro</th></tr></thead><tbody><tr><th scope="row">Find wheels, rig, drive and record</th><td>Yes</td><td>Yes</td></tr><tr><th scope="row">Rewind, slow motion, tyre marks and smoke</th><td>Yes</td><td>Yes</td></tr><tr><th scope="row">Doors, drivers and riders *</th><td>Yes</td><td>Yes</td></tr><tr><th scope="row">Follow a route at a set speed</th><td>Yes</td><td>Yes</td></tr><tr><th scope="row">Stops, speed changes, drift and reverse on a route</th><td class=no>No</td><td>Yes</td></tr><tr><th scope="row">Trailers</th><td class=no>No</td><td>Yes</td></tr><tr><th scope="row">Moving springs, arms and axles</th><td class=no>No</td><td>Yes</td></tr><tr><th scope="row">FBX export for Unreal Engine</th><td class=no>No</td><td>Yes</td></tr></tbody></table><p class="note">* Drivers and riders need our separate add-on <a href="https://superhivemarket.com/products/quick-actor-character-animation">Quick Actor</a>.</p></div>
 </div></section>
 
 <section id="getin" style="background:var(--road)"><div class="wrap"><h2>One button, and they get in</h2><p class="lead">Select the character and the car, then press Get In. Quick Driver animates the walk, the hand on the handle, the door and the seat. A recorded drive waits until the door is shut.</p>
